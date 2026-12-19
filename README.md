@@ -2,11 +2,11 @@
 
 Coded evidence, analysis scripts, protocol, and the interactive **CTIpedia Intelligence Atlas** for
 
-> Müller, M., Pernul, G. *CTIpedia: What Makes Intelligence in Cyber Threat Intelligence? A Concept-Centric Review of Definitions, Processes, and Field Evolution.* Submitted to *Computers & Security*, 2026.
+> Müller, M., Pernul, G. *What Makes Intelligence in Cyber Threat Intelligence? A Concept-Centric Review of Definitions, Processes, and Field Evolution.* Submitted to *Computers & Security*, 2026.
 
 and its methods co-submission to *MethodsX* (the CTIpedia evidence pipeline).
 
-**Status:** private until submission; then public and archived on Zenodo with a DOI. Run: `full_v4_1` (results folder `full_v4_1_grobid`, Phase-4 outputs of 3 December 2026). Manuscript: round 24 (`socandiam-uni/CTIpedia_paperOnly`, commit `4d67000`).
+**Status:** private until submission; then public and archived on Zenodo with a DOI. Run: `full_v4_1` (results folder `full_v4_1_grobid`, Phase-4 outputs of 3 December 2026). Manuscript: round 28 (`socandiam-uni/CTIpedia_paperOnly`).
 
 ## Contents
 

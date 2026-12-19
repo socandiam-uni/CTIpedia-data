@@ -16,7 +16,7 @@ license: CC-BY-4.0
 repository-code: "https://github.com/socandiam-uni/CTIpedia-data"
 preferred-citation:
   type: article
-  title: "CTIpedia: What Makes Intelligence in Cyber Threat Intelligence? A Concept-Centric Review of Definitions, Processes, and Field Evolution"
+  title: "What Makes Intelligence in Cyber Threat Intelligence? A Concept-Centric Review of Definitions, Processes, and Field Evolution"
   authors:
     - family-names: Müller
       given-names: Mathis
