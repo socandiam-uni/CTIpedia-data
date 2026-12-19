@@ -1,0 +1,714 @@
+{
+  "codebook_version": "4.1",
+  "status": "frozen",
+  "release_candidate": "4.1",
+  "release_candidate_date": "2026-11-19",
+  "freeze_rule": "v4.0 is frozen with release candidate 4.0-rc9 (2026-11-10; rc8 of 2026-11-09 plus D41 from the preflight audit, before any S500 answer existed) for the S500 run and the full-corpus run. Basis: the 24-paper L7 runs (rc3, rc4), the A/B test on 20 fresh records with the J7 Other-rate audit of its unreviewed primary answers (decided in D40), and the recall check of RQ2 (D34-D39). Freeze record: protocol/Codebook_v4_rc9_freeze_2026-11-10.md (rc9), basis protocol/Codebook_v4_rc8_freeze_2026-11-09.md (rc8). A vocabulary or rule change after the freeze needs a new version number (4.1) and a rerun of the affected Phase-3 stage; the J7 audit of the S500 run is reported, its findings go into 4.1, not into the running v4.0. Version 4.1 (2026-11-19, freeze record protocol/Codebook_v4_1_freeze_2026-11-19.md) applies the S500 findings D42-D47 for the full-corpus run; the RQ2 extraction (prompt8_rc9) and the inclusion criteria I0-I2 are unchanged. A change after 4.1 needs version 4.2.",
+  "title": "CTIpedia Codebook v4.0 — Transparency, Provenance, and Fidelity",
+  "effective_date": "2026-10-07",
+  "supersedes": [
+    "Codebook_RQbalanced_v3_1"
+  ],
+  "normative_principles": {
+    "M1_version_contract": "One v4 semantic vocabulary is used across codebook, code, and manuscript. Legacy aliases may be read but are normalized before analytical output.",
+    "M2_pilot": "A 24-paper maximum-variation open-coding pilot is performed before final v4 freeze. The four development papers used to design v4 are excluded from the pilot.",
+    "M3_definition_gate": "Explicit CTI definitions pass directly. Strong implicit definitions require Object plus at least one substantive Form, Purpose, Process Link, Boundary, or Necessary Condition. Generic cybersecurity scope never supplies the second condition.",
+    "M4_cell_provenance": "Every coded definition value is linked to its own evidence atom(s) and support status: definition_stated, context_stated, or analytically_derived.",
+    "M5_genealogy": "Definition explicitness and definition provenance are orthogonal. Repeated citations of the same origin are analyzed both as instances and as unique definition families.",
+    "M6_levels": "Source-reported level labels are preserved losslessly, including technical; any tactical/operational/strategic projection is stored separately as an analytical derivation."
+  },
+  "rq1": {
+    "axes": {
+      "A1_object": [
+        "data",
+        "information",
+        "knowledge",
+        "intelligence_product",
+        "process",
+        "capability_service",
+        "system_platform",
+        "collection",
+        "analysis",
+        "representation",
+        "other"
+      ],
+      "A2_form": [
+        "ioc",
+        "ttp",
+        "report",
+        "feed",
+        "signature_rule",
+        "score_rating",
+        "graph_relationship",
+        "structured_object",
+        "taxonomy_ontology",
+        "playbook",
+        "other"
+      ],
+      "A3_subject": [
+        "generic_threat",
+        "threat_actor",
+        "campaign_operation",
+        "malware_tooling",
+        "vulnerability",
+        "infrastructure",
+        "incident_breach",
+        "tactics_behavior",
+        "risk_impact",
+        "other"
+      ],
+      "A4_purpose": [
+        "detection",
+        "prevention_hardening",
+        "response_mitigation",
+        "hunting",
+        "attribution",
+        "prioritization",
+        "decision_support",
+        "risk_management",
+        "situational_awareness",
+        "forecasting",
+        "other"
+      ],
+      "A5_consumer": [
+        "security_practitioner",
+        "business_stakeholder",
+        "soc_analyst",
+        "incident_response",
+        "threat_hunting",
+        "management_executive",
+        "risk_compliance",
+        "devsecops_engineering",
+        "mssp",
+        "government_cert_csirt",
+        "community_consortium",
+        "other"
+      ],
+      "A6_process_link": [
+        "collection",
+        "processing",
+        "analysis",
+        "production",
+        "dissemination_sharing",
+        "application_use",
+        "feedback_learning",
+        "other"
+      ],
+      "A7_scope": [
+        "cybersecurity_domain",
+        "organizational_internal",
+        "inter_organizational",
+        "sector_specific",
+        "strategic_level",
+        "operational_level",
+        "tactical_level",
+        "trust_governance_context",
+        "other"
+      ],
+      "A8_sources": [
+        "telemetry_logs",
+        "network_sensor",
+        "endpoint_edr",
+        "malware_samples",
+        "osint",
+        "vendor_feeds",
+        "community_sharing",
+        "human_sources_humint",
+        "incident_reports",
+        "vuln_databases",
+        "other"
+      ],
+      "A9_quality": [
+        "timely",
+        "relevant",
+        "accurate",
+        "validated_verifiable",
+        "contextualized",
+        "complete",
+        "consistent",
+        "trusted",
+        "provenance",
+        "ingestible",
+        "tailored",
+        "usable",
+        "confidence_uncertainty",
+        "other"
+      ],
+      "A10_actionability": [
+        "explicit",
+        "implicit",
+        "none"
+      ],
+      "A11_temporality": [
+        "predictive",
+        "current_near_real_time",
+        "retrospective",
+        "unspecified"
+      ],
+      "A12_derived_level": [
+        "tactical",
+        "operational",
+        "strategic",
+        "mixed",
+        "not_projected"
+      ],
+      "A13_boundary": [
+        "vs_threat_data",
+        "vs_security_analytics",
+        "vs_competitive_intelligence",
+        "vs_osint_only",
+        "vs_indicators_only",
+        "other"
+      ]
+    },
+    "intelligence_meaning": {
+      "epistemic_status": [
+        "raw_data",
+        "information",
+        "contextualized_information",
+        "knowledge",
+        "assessed_intelligence",
+        "representation",
+        "unclear",
+        "other"
+      ],
+      "agency": [
+        "human_analytic_judgment",
+        "automated_inference",
+        "human_ai_hybrid",
+        "organizational_capability",
+        "unspecified",
+        "other"
+      ],
+      "locus": [
+        "product",
+        "process",
+        "organization",
+        "capability_service",
+        "system_platform",
+        "representation",
+        "collection",
+        "analysis",
+        "consumer_context_relation",
+        "unspecified",
+        "other"
+      ],
+      "orientation": [
+        "detection",
+        "action",
+        "decision",
+        "anticipation",
+        "learning",
+        "situational_awareness",
+        "unspecified",
+        "other"
+      ],
+      "necessary_conditions": [
+        "context",
+        "validation",
+        "relevance",
+        "timeliness",
+        "consumer_fit",
+        "actionability",
+        "provenance",
+        "human_judgment",
+        "transformation_analysis",
+        "integration",
+        "none_stated",
+        "other"
+      ],
+      "boundary_claim": [
+        "data_is_intelligence",
+        "information_becomes_intelligence_through_context",
+        "analysis_or_judgment_required",
+        "use_or_decision_relevance_required",
+        "consumer_context_relation_required",
+        "actionability_required",
+        "quality_conditions_required",
+        "human_judgment_required",
+        "automation_can_produce_intelligence",
+        "unclear",
+        "other"
+      ]
+    },
+    "definition_gate_reasons": [
+      "explicit_definition",
+      "implicit_object_purpose",
+      "implicit_object_form",
+      "implicit_object_process",
+      "implicit_boundary_definition",
+      "implicit_object_condition",
+      "failed_no_substantive_characterization",
+      "failed_non_definition"
+    ],
+    "definition_explicitness": [
+      "explicit",
+      "strong_implicit"
+    ],
+    "definition_provenance": [
+      "current_paper_statement",
+      "cited_source",
+      "composite_synthesis",
+      "unresolved"
+    ],
+    "cell_support_status": [
+      "definition_stated",
+      "context_stated",
+      "analytically_derived",
+      "absent"
+    ],
+    "source_reported_levels": [
+      "technical",
+      "tactical",
+      "operational",
+      "strategic",
+      "other"
+    ],
+    "definition_gate_operationalization": {
+      "explicit_definition": "CTI (also written as an abbreviation or with an expansion in parentheses) is the grammatical subject and either (a) a definitional verb is used: is/can be defined, understood, described, characterized, conceptualized, seen, viewed, regarded, considered or referred to as; refers to; means; denotes; 'we/the authors/X define CTI'; or (b) a copula (is/are) assigns CTI to a nominal genus such as knowledge, information, data, intelligence, insight, evidence, product, process, practice, discipline, capability, service, function, activity, analysis, assessment, collection, provision, set, body, form, type, kind, subset, understanding, awareness, output, outcome, result, term, concept, notion or means.",
+      "not_explicit": "Compositional verbs (comprises, consists of, includes, involves, encompasses), evaluative or functional predicates ('is important', 'is used to'), and negated predicates ('is not merely data') are not explicit definitions; they can pass only through the strong-implicit path.",
+      "rationale": "Explicitness describes the form of the statement, not its richness. A thin explicit definition ('CTI is a cybersecurity capability') remains explicit; its thinness shows in the axis coverage. Copula definitions such as Gartner's ('Threat intelligence is evidence-based knowledge ...') are explicit.",
+      "source": "Review finding N8, decided in the M2 adjudication (2026-10-16).",
+      "grammatical_subject_rc3": "A non-restrictive relative clause on a CTI name counts as CTI being the subject ('CTI, which involves ...'; '... referred to as TI, which can be defined as ...'): explicit with a definitional verb or copula + genus, otherwise strong-implicit only. A CTI name that is the object of a preposition ('examples of CTI include'), the head of a level subtype ('strategic threat intelligence means') or a modifier of another noun ('threat intelligence sharing platforms', 'CTI teams') is not the subject.",
+      "characterizing_predicates_rc3": "'CTI focuses on / deals with / concerns / covers / describes / captures ...' states what CTI is about and opens the strong-implicit path; never explicit.",
+      "source_rc3": "First L7 pilot run (2026-10-23), decided 2026-10-24; protocol/Codebook_v4_rc3_L7_pilot_decisions.md."
+    },
+    "value_definitions_rc2": {
+      "A9_quality.confidence_uncertainty": "The definition or its explicitly linked context requires CTI to carry a statement of epistemic certainty, confidence or uncertainty about the intelligence itself (confidence levels, likelihood estimates, certainty scores). Not trust in a source (trusted), traceability of origin (provenance) or verification status (validated_verifiable). M2 evidence: 01786 p.7 separates the certainty of a piece of information from trust in its source; 02092 p.23; 02878 p.2.",
+      "other": "Escape value on A1–A9, A13 and the six intelligence_meaning dimensions. Used only when the passage states a characteristic on that axis that no listed value represents without semantic distortion; never for uncertainty, absence or an undecided value. Every 'other' requires an other_notes entry (axis, short description in the source's terms, evidence atom IDs). An un-noted 'other' is flagged and never supplies implicit-gate substance. A10 and A11 are closed scales and have no 'other'."
+    },
+    "decision_rules_rc2": {
+      "A2_behavior_models": "A shared model of adversary behaviour is A2 ttp, or structured_object when it is a formal machine-readable model. No separate model_representation value (M2-05).",
+      "A8_threat_reports": "Published vendor or APT threat reports and security blogs are A8 osint; subscription vendor intelligence is vendor_feeds; reports about the organisation's own incidents are incident_reports. No separate third_party_threat_reports value (M2-06).",
+      "A11_lifetime": "Indicator lifetime or decay is not a temporality. It is coded as A9 timely where the definition requires freshness and is otherwise left to the synthesis; A11 remains predictive / current_near_real_time / retrospective / unspecified (M2-07).",
+      "A10_actionability_basis": "No actionability_basis axis. The basis of actionability is represented by intelligence_meaning.locus=consumer_context_relation, necessary_conditions=consumer_fit and the RQ2 usage fields (M2-04)."
+    },
+    "decision_rules_rc3": {
+      "unit_definitions": "A definition of one unit of CTI ('a piece of CTI refers to ...') is a strong-implicit candidate, never explicit (L7: 00964).",
+      "level_typologies": "A statement that divides CTI into levels or types (strategic, operational, tactical, technical) is level information for source_reported_levels of the paper's definition (M6), not a definition of CTI, and does not on its own make a paper eligible for A1 (L7: 00030, 02878, 00820).",
+      "document_abbreviations": "An abbreviation the paper itself introduces for a CTI name ('actionable threat intelligence (TI)') counts as that name in that paper only, in RQ1 and RQ3, with the introducing passage recorded (cti_abbreviation_resolution); the wording is never changed; a bare 'TI' is never read as CTI globally (L7: 02887).",
+      "model_statement_type": "The model's candidate_statement_type is advisory. The deterministic rules decide; an accepted statement that the model calls a non-definition keeps model_class_conflict and is decided by a person in the review (L7: 01786; 00382 is excluded by the tool/platform rule).",
+      "coded_absence": "A10 and A11 need their own cell evidence like every value. A coded absence (none, none_stated, unspecified) without its entry is derived as support_status absent (cell_evidence_derived); a positive value is never derived (L7: 00027, 00337, 00445).",
+      "rejected_candidates": "Rejected candidates keep their full coding and all failed checks (rejection_reasons); they are shown in the RQ1 review (Rejected_Definitions) and pass the gate again only when a reviewer supplies the missing evidence.",
+      "definition_coverage": "An A1 record counts as covered only with an accepted definition. With only lineage or boundary instances it is NO_DEFINITION and its A1 route is adjudicated in the merged-master review (routed_no_definition)."
+    },
+    "candidate_rejection_reasons": [
+      "missing_definition_text_or_materialized_quote",
+      "definition_text_not_exact_substring_of_evidence",
+      "no_explicit_cti_link",
+      "study_scope_or_inclusion_criteria",
+      "tool_or_platform_is_definition_target",
+      "adjacent_concept_is_definition_target",
+      "method_contribution_or_result_statement",
+      "level_typology_not_cti_definition",
+      "no_cti_definition_predication",
+      "duplicate_definition_candidate",
+      "failed_no_substantive_characterization",
+      "cell_provenance_invalid"
+    ]
+  },
+  "rq2": {
+    "domains": [
+      "creation",
+      "sharing",
+      "usage",
+      "feedback"
+    ],
+    "pathway_types": [
+      "input_only",
+      "creation_only",
+      "sharing_only",
+      "usage_only",
+      "creation_sharing",
+      "sharing_usage",
+      "creation_usage",
+      "co_present_csu_unlinked",
+      "integrated_csu_verified",
+      "learning_loop_verified",
+      "partial_or_other"
+    ],
+    "feedback_status": [
+      "strict",
+      "partial",
+      "mention_only",
+      "absent"
+    ],
+    "contribution_modes": [
+      "applies_existing",
+      "extends",
+      "proposes_new",
+      "critiques",
+      "evaluates"
+    ],
+    "evaluation_scope": [
+      "none",
+      "self_evaluation_of_proposed_artifact",
+      "evaluation_of_existing_cti_process_or_model",
+      "comparative_evaluation",
+      "field_level_evaluation",
+      "unclear"
+    ],
+    "contribution_rule": "Self-evaluation or expert validation of a paper's own proposed artifact does not by itself constitute an 'evaluates' CTI contribution. 'evaluates' is reserved for substantive evaluation of existing CTI processes/models/workflows, comparative evaluation, or evaluation as an independent paper-level contribution.",
+    "outcomes": [
+      "improved_detection",
+      "faster_response",
+      "better_prioritization",
+      "improved_situational_awareness",
+      "risk_reduction",
+      "improved_prevention",
+      "improved_hunting",
+      "improved_attribution",
+      "improved_decision_making",
+      "improved_collaboration",
+      "reduced_false_positives",
+      "automation_support",
+      "unknown_or_unspecified"
+    ],
+    "relations": [
+      "directs",
+      "triggers",
+      "consumes",
+      "transforms",
+      "produces",
+      "shares",
+      "disseminates",
+      "exchanges",
+      "governs",
+      "constrains",
+      "uses",
+      "supports_decision",
+      "causes_action",
+      "produces_outcome",
+      "feeds_back_to",
+      "updates",
+      "validates",
+      "revokes",
+      "rescores"
+    ],
+    "feedback_rule": "Strict feedback requires source + mechanism + return target + an evidence-supported return relation that is not forward delivery: a feeds_back_to from an artifact to a system or actor (IoCs pushed into a firewall or SIEM) is forward use, not feedback (rc4, D14). Partial feedback is retained separately and never promoted to a learning loop.",
+    "input_only_rule": "input_only is an audit classification for CTI used solely as feed/dataset/feature/trigger; it is not retained as a deep RQ2 process instance unless additional process substance is present.",
+    "learning_loop_rule": "learning_loop_verified requires integrated_csu_verified in the same process instance and strict feedback whose return relation leads, along the directed information flow, back to a node of a creation, sharing or usage relation of that instance (rc3, rc4 D13). Strict feedback without an integrated pathway stays feedback_status=strict. A loop whose feedback_scope only corrects an artifact or calibrates a model/tool is reported as local_correction, otherwise process_level.",
+    "node_linking_rule": "Relations are linked through identical node names (case-insensitive); names are not matched approximately. Since rc4 the integrated pathway is checked on the directed information flow (flow_direction): the artifact of a creation relation must reach a sharing relation, and from the sharing target (or the shared artifact) a usage relation must be reachable; a relation whose typed ends fit only the reverse roles is turned round and logged (direction_normalized). co_present_csu_unlinked instances are checked in the RQ2 review.",
+    "node_types": [
+      "actor",
+      "activity",
+      "system",
+      "artifact",
+      "requirement",
+      "outcome",
+      "unspecified"
+    ],
+    "relation_roles": {
+      "produces": {
+        "source_types": [
+          "activity",
+          "actor",
+          "system"
+        ],
+        "target_types": [
+          "artifact"
+        ]
+      },
+      "transforms": {
+        "source_types": [
+          "activity",
+          "actor",
+          "system"
+        ],
+        "target_types": [
+          "artifact"
+        ]
+      },
+      "consumes": {
+        "source_types": [
+          "activity",
+          "actor",
+          "system"
+        ],
+        "target_types": [
+          "artifact"
+        ]
+      },
+      "uses": {
+        "source_types": [
+          "activity",
+          "actor",
+          "system"
+        ],
+        "target_types": [
+          "artifact"
+        ]
+      },
+      "validates": {
+        "source_types": [
+          "activity",
+          "actor",
+          "system"
+        ],
+        "target_types": [
+          "artifact",
+          "outcome"
+        ]
+      },
+      "updates": {
+        "source_types": [
+          "activity",
+          "actor",
+          "system"
+        ],
+        "target_types": [
+          "artifact"
+        ]
+      },
+      "revokes": {
+        "source_types": [
+          "activity",
+          "actor",
+          "system"
+        ],
+        "target_types": [
+          "artifact"
+        ]
+      },
+      "rescores": {
+        "source_types": [
+          "activity",
+          "actor",
+          "system"
+        ],
+        "target_types": [
+          "artifact"
+        ]
+      },
+      "supports_decision": {
+        "source_types": [
+          "activity",
+          "artifact"
+        ],
+        "target_types": [
+          "outcome"
+        ]
+      },
+      "causes_action": {
+        "source_types": [
+          "activity",
+          "artifact"
+        ],
+        "target_types": [
+          "outcome"
+        ]
+      },
+      "produces_outcome": {
+        "source_types": [
+          "activity",
+          "artifact"
+        ],
+        "target_types": [
+          "outcome"
+        ]
+      }
+    },
+    "flow_direction": {
+      "produces": "forward",
+      "transforms": "forward",
+      "consumes": "reverse",
+      "uses": "reverse",
+      "shares": "forward",
+      "disseminates": "forward",
+      "exchanges": "both",
+      "directs": "forward",
+      "triggers": "forward",
+      "supports_decision": "forward",
+      "causes_action": "forward",
+      "produces_outcome": "forward",
+      "feeds_back_to": "forward",
+      "updates": "forward",
+      "revokes": "forward",
+      "rescores": "forward",
+      "validates": null,
+      "governs": null,
+      "constrains": null
+    },
+    "feedback_scopes": [
+      "artifact_correction",
+      "model_or_tool_calibration",
+      "analyst_knowledge",
+      "requirements_or_planning",
+      "operational_tuning",
+      "governance_policy",
+      "unspecified",
+      "none"
+    ],
+    "local_feedback_scopes": [
+      "artifact_correction",
+      "model_or_tool_calibration"
+    ],
+    "claimed_benefits_rule": "D34: claimed_benefits holds the benefits a paper claims for its own proposed artifact, method or process, also when stated only in abstract, introduction or conclusion or only expected; same values as outcomes; a D30 field (cell evidence required). It is never the usage domain, never a structural outcome element and never concept_outcome; it has its own concept concept_claimed_benefit. outcomes stay effects reported for the process.",
+    "scope_rules_rc8": {
+      "D35": "Handing CTI or results to a system of the same organisation or pipeline is usage (uses/consumes), not sharing; dissemination to people or teams and transfer to other organisations stay sharing.",
+      "D36": "People checking, correcting, linking, curating, approving or publishing CTI inside a tool are process steps (transformation activities/modes, actor, validates/updates/transforms/produces); checking or curating is creation, not a decision; publishing to other users of a platform or community is sharing.",
+      "D37": "Performance figures (accuracy, precision, recall, F1, detection rate, runtime, coverage) are evaluation, not outcomes; a demonstration of the paper's own system and development-time tuning are evaluation, neither outcome nor feedback.",
+      "D38": "information_requirements and requirement_types are consumer information needs only; requirements on platforms, tools, formats or exchange are governance_conditions or barriers.",
+      "D39": "intended_consumers are the users or recipients the paper names for its own artifact or process, also when named only in the motivation."
+    },
+    "instance_origins": [
+      "own_contribution",
+      "referenced_work",
+      "background_description",
+      "unclear"
+    ],
+    "instance_origin_rule_rc9": "D41 (preflight audit 10.11.2026): every RQ2 process instance names its origin. own_contribution = a process the paper proposes, designs, implements, observes, surveys or evaluates as its own object of study (including the organisations or cases it studies and an existing process it evaluates itself); referenced_work = the process of a cited system, model, platform, standard or study that the paper describes but does not itself propose, implement, study or evaluate, including the systems a review describes (origin_reference = its name); background_description = a general description of CTI or of a kind of process without a specific source; unclear = the atoms do not tell, or an invalid value. Answers before rc9 carry no origin and count as before. Only own_contribution instances enter the RQ2 synthesis (Phase 4 matrices, pathways, edges, counts), the cross-RQ bridges, the concept vectors and the integration; the others are listed apart, referenced works grouped by name."
+  },
+  "rq3": {
+    "required_dimensions": [
+      "temporal_evolutionary_claim",
+      "methodological_contribution",
+      "thematic_field_contribution",
+      "technology_shift",
+      "community_practice_shift",
+      "relation_to_rq1_or_rq2"
+    ],
+    "gate_reasons": [
+      "no_cti_field_contribution",
+      "one_context_dimension",
+      "two_of_six_core",
+      "high_priority_secondary_or_standard"
+    ],
+    "rule": "RQ3 paper-level evaluation of a newly proposed artifact is not automatically evidence of CTI field evaluation or maturity. Field-level claims require explicit field evidence and the temporal/comparative gate.",
+    "secondary_study_rule": "A secondary study is a survey, review, systematization of knowledge (SoK), mapping or bibliometric study, not a questionnaire or interview study. Only is_secondary_study makes a paper a high-priority secondary study in the RQ3 gate; a disagreement with the Phase-2 flag S4 is flagged (secondary_study_flag_conflict) because S4 restricts A1 (rc3, L7: 00382, 00820, 01786).",
+    "evidence_origin": [
+      "own_data",
+      "reported_from_cited_study",
+      "mixed",
+      "not_applicable"
+    ],
+    "field_claim_kinds": [
+      "temporal_change",
+      "field_state"
+    ],
+    "evidence_origin_rule": "A result the paper reports from a cited study is not this paper's primary evidence: study_role becomes secondary_synthesis and evidence_role reported_secondary (rc4, D15).",
+    "temporal_rule": "Only an explicit field claim of change over time (field_claim_kind=temporal_change: temporal orientation with a temporal basis, or an explicit comparison with an earlier study, year or state) supplies the temporal dimension of the RQ3 gate; a claim about the current state of the field (field_state) does not. Publication years of the included papers are no temporal evidence (rc4, D15/D17).",
+    "operational_value_rule": "operational_value_evidence_present requires an evaluation object decision_quality, operational_outcome or organizational_value; analyst performance and sharing effectiveness are reported as user_or_sharing_evaluation (rc4).",
+    "synthesis_kinds": [
+      "CORPUS_PREVALENCE",
+      "RECURRING_FIELD_CLAIM",
+      "TEMPORAL_CHANGE"
+    ],
+    "synthesis_rule": "Corpus syntheses are kept apart: CORPUS_PREVALENCE (a value in at least three records, frequency only), RECURRING_FIELD_CLAIM (explicit field claims of at least two records involve the value), TEMPORAL_CHANGE (at least two records state a change over time, future proposals excluded, only on change dimensions claimed_shift, evolution_direction, field_maturity_signal). Every synthesis is pending author adjudication (rc4, D17).",
+    "research_methods": [
+      "qualitative_case_study",
+      "quantitative_observational",
+      "experiment",
+      "simulation",
+      "survey_questionnaire",
+      "interviews_focus_groups",
+      "mixed_methods",
+      "design_science",
+      "systematic_review",
+      "scoping_review",
+      "mapping_study",
+      "bibliometric",
+      "taxonomy_ontology",
+      "formal_modeling",
+      "benchmarking",
+      "standard_development",
+      "conceptual_argumentation",
+      "comparative_artifact_analysis",
+      "narrative_review",
+      "other",
+      "unclear"
+    ],
+    "claimed_shifts": [
+      "none",
+      "from_manual_to_automated",
+      "from_ioc_to_contextual_knowledge",
+      "from_unstructured_to_structured",
+      "from_detection_to_decision_support",
+      "from_product_to_process",
+      "from_linear_to_feedback_driven",
+      "from_isolated_to_ecosystem",
+      "from_human_only_to_hybrid_intelligence",
+      "from_reactive_to_proactive",
+      "other"
+    ],
+    "vocabulary_rule_4_1": "D46 (J7 on the S500 run: 22 of 24 research_method other were non-systematic literature reviews): research_method narrative_review = this paper reviews literature without a stated systematic search and selection (otherwise systematic_review, scoping_review or mapping_study). It does not count as a systematic secondary design for explicit field claims (as before, when it was other).",
+    "vocabulary_rule_rc8": "D40 (J7 on the A/B run): research_method conceptual_argumentation = this paper's own work is argument, conceptual analysis or a proposed concept or framework without collecting or analysing data; comparative_artifact_analysis = this paper compares existing tools, platforms, standards or formats on stated features or criteria; claimed_shift from_reactive_to_proactive = the atoms state a move from reacting to incidents to anticipating threats. other stays an escape value with a note."
+  },
+  "audit": {
+    "other_rate_threshold": 0.05,
+    "other_rate_formula": "instances_with_other_on_axis / instances_with_nonempty_axis",
+    "other_rule": "Every 'other' requires a note (other_notes). The Other-rate is instances_with_other_on_axis / instances_with_nonempty_axis per axis, for A1–A9, A13, the six intelligence_meaning dimensions and the RQ3 axes. A rate above 5% on any axis requires vocabulary review before freeze. Counts are always reported with the rate, because on sparsely populated axes a single 'other' can exceed 5%.",
+    "primary_definition_invariant": "If definitions exist, exactly one is primary.",
+    "provenance_required": [
+      "codebook_version",
+      "codebook_sha256",
+      "schema_sha256",
+      "prompt_version",
+      "prompt_sha256",
+      "retrieval_config_version",
+      "retrieval_config_sha256",
+      "pipeline_commit"
+    ],
+    "m2_adjudication_record": "protocol/M2_adjudication_record_v4_rc2.md",
+    "rc3_decision_record": "protocol/Codebook_v4_rc3_L7_pilot_decisions.md",
+    "rc4_decision_record": "protocol/Codebook_v4_rc4_pilot24_decisions.md",
+    "rc4_review_record": "protocol/CTIpedia_Pilot24_Review_rc4.md"
+  },
+  "routing_rules_rc3": {
+    "S4_secondary_study": "Protocol S4 covers surveys, reviews, mapping studies and SoK. A secondary study enters A1 only with its own new CTI definition; definitions it cites or adopts do not count (L7: 04963, 01786).",
+    "rq1_definition_substance": "A level typology alone is not definition substance (decision rule level_typologies)."
+  },
+  "review_provenance": {
+    "sources": {
+      "reviewer": "a person",
+      "author_override": "the author overruling a decision",
+      "ai_assisted": "an AI assistant prepared or made the decision (reviewer_name AI_ASSISTED:<tool>)",
+      "auto_accepted": "taken over by [A]"
+    },
+    "human_review": [
+      "reviewer",
+      "author_override"
+    ],
+    "modify_review_status": {
+      "reviewer": "HUMAN_MODIFIED",
+      "author_override": "HUMAN_MODIFIED",
+      "ai_assisted": "AI_ASSISTED_MODIFIED"
+    },
+    "rule": "ai_assisted is never human review or human gold. Phase-2 gate judgments are changed only through the review workbook or by re-extraction, never by editing pipeline files (L7: all 24 Phase-2 decisions, 04963, 00820)."
+  },
+  "cross_rq": {
+    "bridge_evidence_strength": {
+      "shared_atom": "one evidence atom supports both instances (direct evidence)",
+      "model_coded_relation": "an RQ3 relation code of the model; never direct evidence",
+      "rule_derived": "a documented deterministic rule (explicit A6 process link)"
+    },
+    "bridge_rule": "Pair-level bridges need a shared evidence atom; RQ3 relation codes target the record-level construct and are worded by what the RQ3 instance is (paper contribution, field claim, proposed future work) (rc4, D16).",
+    "integration_labels_rule": "outcome_linked, learning_linked and relationally_evidenced need one RQ2 process instance that links the dimensions (an intended consumer in an evidenced usage relation); values that only co-occur in a paper are labelled *_co_present (rc4, D18)."
+  },
+  "routing_rules_rc4": {
+    "zero_result": "A routed track that was extracted but gave no instance (or, for A1, no definition) is resolved in the merged-master review by MODIFY + REMOVE_ROUTE with the remaining routes; [A] may apply this deterministic consequence (AUTO_ZERO_RESULT_ROUTE_REMOVED, never counted as human review). A missing or invalid response stays REEXTRACT; a record whose every route would go needs a person (rc4, D12).",
+    "snowballing": "Citation searching on the full-text includes (ANALYTIC_KEEP), backward and forward, in waves (default 2); new records pass the same year gate, Phase 1, full-text acquisition and Phase 2 as the database records; a record without an accessible full text is EX9 (rc4, D20)."
+  },
+  "freeze_record": "protocol/Codebook_v4_1_freeze_2026-11-19.md",
+  "freeze_record_previous": "protocol/Codebook_v4_rc9_freeze_2026-11-10.md",
+  "decisions_4_1": {
+    "D42": "Phase-2 model gpt-6.1-terra for the full corpus: documented deviation from the pre-registered S500 check rule (KEEP, route agreement 0.83 < 0.85). Blinded review of the 35 disagreements: gpt-6.1-terra 0 false exclusions and 5 false inclusions, gpt-5.6-terra 5 false exclusions; for a systematic review a missed paper weighs more than one removable at a later gate. Sensitivity: the full run processes the S500 records again, so both models' Phase-2 decisions are reported for 468 records.",
+    "D43": "Phase-2 exclusion codes: EX2 = threat intelligence is present but not central (only a buzzword or background, or a CTI feed, dataset or IoC list used as a replaceable input of another system); EX3 = security technology or study without any threat-intelligence reference. I1 itself is unchanged; the codes differ only in the reported reason.",
+    "D44": "Phase 1: a record with only a title (abstract under five words, no keywords) is never excluded in Phase 1; it goes to the full-text check (deterministic guardrail after the model answer).",
+    "D45": "M3 candidate rules extended: past tense and attribution verbs followed by as plus a nominal genus (explicit, like the author-defines rule); an apposition between the CTI name and the definitional verb (explicit); known as / referred to as with a genus before or the content after, a genus apposition right after the CTI name, the participle referring to, the predicates entails and centers on, an adverb before the predicate and a relative clause after a dash (strong-implicit path); the extraction's broken abbreviation form \"- CTI)\" is read as \"(CTI)\" for the classification only. S500: 13 of 32 candidates rejected for lack of definitional predication would pass; all 44 accepted definitions stay accepted.",
+    "D46": "RQ3 research_method narrative_review (see vocabulary_rule_4_1).",
+    "D47": "Snowballing in the full run: one wave of backward and forward citation searching on the full-text includes; the new candidates are deduplicated against the corpus, counted and reported; whether they are screened is decided by the author after the counts (the main run continues to Phase 3 without them)."
+  },
+  "stated_only_rules_rc7": {
+    "D30": "RQ2/RQ3 values of the cell-guarded fields need cell_evidence (an atom stating the value); a value without valid evidence is removed at import and logged in auto_corrections.",
+    "D31": "RQ2 relations whose node types fit no role of the relation are removed at import (auto_corrections).",
+    "D32": "REEXTRACT at an API review gate only for a technical defect (cause named in review_rerun_params); content corrections are made in the review.",
+    "D33": "every other RQ2/RQ3 list value cites its atoms (value_atoms, soft: flagged, not removed)."
+  },
+  "changes_after_rc4": {
+    "rc5_rc6": "repair ledger, review carry-over, evidence limits (no later step cuts what an earlier review released): technical, no vocabulary change",
+    "rc7": "D30-D33 (protocol/Codebook_v4_rc7_stated_only_proposal.md), A/B test 05.-09.11.2026 (protocol/AB_Test_rc7_Models_2026-11-05.md)",
+    "rc8": "D34-D39 RQ2 scope rules from the recall check (protocol/Codebook_v4_rc8_recall_D34_D39.md), D40 RQ3 vocabulary from J7 (freeze record)",
+    "rc9": "D41 RQ2 instance origin (preflight audit 10.11.2026), freeze record addendum"
+  }
+}

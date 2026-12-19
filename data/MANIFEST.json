@@ -1,0 +1,119 @@
+{
+ "run": "full_v4_1",
+ "sources": {
+  "14_phase4_rq1_concept/rq1_definition_origins.xlsx": "1525e57e580096956e3e764a280f9205fe0892e875b32eb8edf3ca29064bbd19",
+  "14_phase4_rq1_concept/rq1_intelligence_meaning_typology.xlsx": "ab42d88125a2ac92f72fb0c1b228d45111c0b8b79843839eb9b641e507959218",
+  "14_phase4_rq1_concept/rq1_definition_families.xlsx": "98b9fca35301c6de9b8029908cdc6bbcfdba80682ca8b744fca3b1b226941122",
+  "15_phase4_rq2_production/rq2_creation_sharing_usage_feedback_matrix.xlsx": "c393704f6c5618cc2c93d5bcee6eccdac585d0e10e80b87277570fa756902bf4",
+  "15_phase4_rq2_production/rq2_process_relations.xlsx": "8c0f4d964869630239ecd4da138c5304bf09377608508250cc84070cc1ba12bd",
+  "15_phase4_rq2_production/rq2_feedback_evidence_matrix.xlsx": "145586ca5ac600c975436a4263dc68c947632620624dffcf5183fd882992c721",
+  "15_phase4_rq2_production/rq2_requirements_consumers_use_matrix.xlsx": "edea9e70280624af4f97aef72133d9615361895ad955048f6bc056b449f11c44",
+  "16_phase4_rq3_evolution/rq3_field_evolution_map.xlsx": "491b126133adb1d8b96b754fc29281fbd9d44a6066cf318eb5682e71291114d8",
+  "16_phase4_rq3_evolution/rq3_explicit_field_claims.xlsx": "75ce21476883323c7368be98955c3e77c986219755612537d7c632c2c3b73186",
+  "17_phase4_integrated/ctipedia_rq1_rq2_rq3_integration_matrix.xlsx": "099be6fd20415c968121396ef1a8f9cba6fbbc465da6cb29dbf5cb003911c189",
+  "17_phase4_integrated/ctipedia_relational_intelligence_evidence_matrix.xlsx": "9a14d5eb86dfe1a70b1e1d990243e1533a3591e3fed972c2d55938dc3773c5b9",
+  "updated_v1_sanitized.bib": "43795fe9630d2626b6cf5ed5653675edf2d44d16d4e4fa47087ce5550ab179d6"
+ },
+ "outputs": {
+  "rq1_definitions.csv": {
+   "rows": 877,
+   "sha256": "e0ed0b745835236fff6141bd72877c62536f78bb098ad7fd2dca11f905f2b7fd"
+  },
+  "rq1_meaning_typology.csv": {
+   "rows": 7269,
+   "sha256": "6c5662f35fe9223e89fdc967d1905987aa2f0245d2ed041ac4670d2457fe3260"
+  },
+  "rq1_definition_families.csv": {
+   "rows": 617,
+   "sha256": "97677daa8d4c8b6d4ec0570cae72cb28ae371df32874c6b77525389b5d5e2c1f"
+  },
+  "rq2_processes.csv": {
+   "rows": 3566,
+   "sha256": "6d84e4a1ae9a611d44e603866b8cf3446116f02bde69cf68e62506c29598880a"
+  },
+  "rq2_relations.csv": {
+   "rows": 22091,
+   "sha256": "f947ee5a54ea907efe0e0af9f26cd0289804f76ded8e7b77b5a257d5e01451ae"
+  },
+  "rq2_feedback.csv": {
+   "rows": 1091,
+   "sha256": "571f11b6c748bc5dc441759f779ea9851c99d79945c1268ef5c0d196f93c4c11"
+  },
+  "rq2_requirements_consumers.csv": {
+   "rows": 3566,
+   "sha256": "bd6ff5b08e122e2849dc87262944672333abb33b9c3d6121e41eef896ff30d1f"
+  },
+  "rq3_contributions.csv": {
+   "rows": 5549,
+   "sha256": "ff28b43f9fd3c57f56d07e321e9b48a30104617bd39e6752f13b2fe06fb503d5"
+  },
+  "rq3_field_claims.csv": {
+   "rows": 367,
+   "sha256": "a705e7463f29d8636bcf7e2f0d7ec551c743a6995c22ffc1b119b1c5c356f32f"
+  },
+  "synthesis_integration.csv": {
+   "rows": 2780,
+   "sha256": "ede50d331da61bc316ef40476d9f666cecb4b40634f4ac743597921058ac4c42"
+  },
+  "synthesis_relational_evidence.csv": {
+   "rows": 2780,
+   "sha256": "840ec0fd78ade661c13a7de3db71536c7fc39642d03151fdb389102e9c779cb9"
+  },
+  "studies.csv": {
+   "rows": 2780,
+   "sha256": "3623fa487288abf67406a78364904c44e889203649694e6b89582f3a6e87d935",
+   "title_checks": 0
+  }
+ },
+ "dropped_columns": {
+  "rq1_definitions.csv": [
+   "origin_candidates",
+   "definition_sentence_citations"
+  ],
+  "rq1_meaning_typology.csv": [],
+  "rq1_definition_families.csv": [],
+  "rq2_processes.csv": [
+   "evidence_atom_refs",
+   "instance_description"
+  ],
+  "rq2_relations.csv": [
+   "evidence_atom_refs",
+   "evidence_quote"
+  ],
+  "rq2_feedback.csv": [
+   "evidence_atom_refs"
+  ],
+  "rq2_requirements_consumers.csv": [
+   "evidence_atom_refs",
+   "information_requirements"
+  ],
+  "rq3_contributions.csv": [
+   "cell_evidence",
+   "claim",
+   "comparison_baseline",
+   "definitional_shift_claim",
+   "evidence_quote",
+   "notes",
+   "processual_shift_claim",
+   "rc4_rule_log",
+   "review_checks",
+   "standard_date_notes",
+   "uncited_values",
+   "value_atoms"
+  ],
+  "rq3_field_claims.csv": [
+   "cell_evidence",
+   "claim",
+   "comparison_baseline",
+   "definitional_shift_claim",
+   "evidence_quote",
+   "notes",
+   "processual_shift_claim",
+   "review_checks",
+   "uncited_values",
+   "value_atoms"
+  ],
+  "synthesis_integration.csv": [],
+  "synthesis_relational_evidence.csv": []
+ }
+}

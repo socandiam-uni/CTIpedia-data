@@ -1,0 +1,240 @@
+{
+  "package_version": "ctipedia_pipeline_v4_1_grobid_rc9_s500_2026-11-10",
+  "date": "2026-11-10",
+  "base_package": "HARDENED_V5_RIS_PATCH1_EXTRACTION_OCR_PATCH2_EX569_GATE",
+  "branch": "test/ab-rc7-models-20261105 -> feature/grobid-architecture (S500 runs on feature/grobid-architecture after the merge)",
+  "branch_base": "main 29f56e4 (PRs #1-#28 merged) with fix/text-layer-check-and-pwsh (PR #30) merged into this branch on 2026-10-26",
+  "fulltext_architecture": {
+    "name": "GROBID citation layer v2 (candidate for v4.1, not merged)",
+    "document": "protocol/GROBID_Citation_Layer_v2.md",
+    "grobid_version": "0.9.1",
+    "grobid_docker_image": "grobid/grobid:0.9.1-crf",
+    "grobid_colab_build": "github.com/grobidOrg/grobid tag 0.9.1, JDK 21, ./gradlew assemble, default CRF configuration",
+    "grobid_service": "processFulltextDocument",
+    "grobid_params_hash": "8979329bfdb037fa",
+    "consolidation": "off (no external calls)",
+    "components": {
+      "grobid_core": "ctipedia_grobid_core_v1_1",
+      "grobid_stage": "ctipedia_grobid_stage_v1_0",
+      "api_abstract_enrichment_00b": "ctipedia_abstract_enrichment_v1_0 (main, PR #25, unchanged)",
+      "document_abstract_enrichment_00d": "ctipedia_document_abstract_enrichment_v1_0",
+      "colab_runner": "ctipedia_colab_grobid_v1_0",
+      "l7_pretest": "ctipedia_grobid_l7_pretest_v2_0",
+      "review_guides": "ctipedia_review_guide_v8_rc4",
+      "citation_layer": "ctipedia_grobid_citation_layer_v1_0 (grobid_core.place_citations_on_chunks)"
+    },
+    "runner_steps": [
+      "00b_abstract_enrichment (main, PR #25: empty abstracts from bibliographic APIs)",
+      "00c_grobid_tei_phase1",
+      "00d_document_abstract_enrichment (only records still without a usable abstract after 00b)",
+      "00e_document_abstract_review",
+      "07b_grobid_tei_phase2",
+      "08_fulltext_chunks --pdf-backend auto --citation-layer grobid (classic chunks)",
+      "08c_fulltext_rescue --citation-layer grobid",
+      "11_atoms --fulltext-chunks-jsonl"
+    ],
+    "mode_variable": "CTIPEDIA_GROBID_STAGE_MODE = auto (default) | service | colab | off",
+    "run_folder_suffix": {
+      "grobid": "_grobid",
+      "off": "_grobid_off"
+    },
+    "tei_cache": "results/_grobid_cache (by PDF SHA-256, not in Git)",
+    "prompts_models_schemas": "unchanged against main (codebook 4.0-rc3); chunks, atoms and the Phase-2/3 requests are the same as on main",
+    "shared_with_main_via_pr24": [
+      "one sentence rule slr_core.split_sentences (no break after 'et al.', 'e.g.', 'Fig.', initials) for Phase-1 abstract units, classic chunks, atoms, TEI paragraphs without <s> and the RQ1 definition sentence",
+      "RQ1 definition families: a bare reference number such as '[1]' is record-local; one DOI is one family",
+      "review apply in a fixed sheet order (relations before instances)"
+    ],
+    "off_mode": "main without GROBID (offline rehearsal: identical apart from added empty fields)",
+    "abstract_provenance": {
+      "abstract_enrichment": "step 00b (main), passed through unchanged",
+      "abstract_enrichment_document": "step 00d (action, reason, abstract_source_before, identity, lengths, GROBID version, hashes)",
+      "abstract_source": "bibliographic_record | API source of 00b (s2_batch, s2_title_match, openalex_doi, springer, ieee, elsevier_sciencedirect, scopus, crossref) | grobid_tei_header | jats_xml_front | null"
+    },
+    "shared_with_main_via_pr25": [
+      "step 00b: empty abstracts filled verbatim from bibliographic APIs before Phase 1, shared cache results/_abstract_cache",
+      "OCRmyPDF called as python -m ocrmypdf --jobs 1 --use-threads (rescue OCR_RETRY and environment check, 240effd)"
+    ],
+    "two_computer_l7": "same keys on both computers; copy results/_abstract_cache from the main run before the GROBID run reaches 00b; compare_l7_architectures.py checks the 00b output, chunk and atom texts and the requests per stage",
+    "replaces": "v1 (2026-10-20..24): Phase-2 chunks from the GROBID TEI with classic fallback. Replaced because the GROBID chunks covered fewer pages than the classic extractor in 4 of 24 L7 pre-test papers and the citations travelled only with GROBID chunks (12 of 24 pre-test papers without citation data after a fallback).",
+    "principle": "chunks, atoms and prompts are those of main (classic extractor incl. text-layer check and OCR); GROBID adds the reference list, the citation callouts placed on the classic chunk text, the header identity check and the document abstracts of step 00d",
+    "citation_placement": "each TEI callout (type bibr, target in the reference list) by its marker with 24 folded characters of context on both sides, else one side with >= 16 (page/column break); numeric styles (>= 80 % numeric markers): bracketed numbers and range members via the paper's own number -> reference map; a key twice in a chunk is not used; conflicting claims are dropped"
+  },
+  "semantic_config_version": "ctipedia_semantic_retrieval_v4_1_rc4",
+  "prompt_versions": {
+    "phase1": "phase1_v5_10",
+    "phase1_guardrails": "phase1_guardrails_v4_1_title_only",
+    "phase3_rq1_m3_rules": "m3_v4_1_attribution_apposition_known_as",
+    "phase2": "phase2_v14_v4_1_ex2_ex3",
+    "phase3_rq1": "phase3_rq1_definitions_v4_rc4_prompt4",
+    "phase3_rq2": "phase3_rq2_process_instances_v4_prompt8_rc9",
+    "phase3_rq3": "phase3_rq3_field_evolution_v4_1_prompt7"
+  },
+  "term_lists_version": "1.2",
+  "default_models": {
+    "phase1": "gpt-6-luna",
+    "phase2": "gpt-6.1-terra",
+    "phase3_rq1": "gpt-6.1-terra",
+    "phase3_rq2": "gpt-6.1-terra",
+    "phase3_rq3": "gpt-6.1-terra"
+  },
+  "second_coder_models": {
+    "phase1": "claude-haiku-5-5",
+    "phase2": "claude-sonnet-5-5",
+    "phase3_rq1": "claude-sonnet-5-5",
+    "phase3_rq2": "claude-sonnet-5-5",
+    "phase3_rq3": "claude-sonnet-5-5",
+    "effort": "medium",
+    "runner": "pipeline/RUN_CLAUDE_SECOND_CODER.ps1"
+  },
+  "reference_codebook": "CTIpedia Codebook v4.1 — Transparency, Provenance, and Fidelity (frozen 19.11.2026; 4.0-rc9 for the S500 run)",
+  "api_tests_performed": false,
+  "codebook_status": "frozen",
+  "codebook_release_candidate": "4.1",
+  "m2_status": {
+    "status": "CLOSED",
+    "date": "2026-10-16",
+    "record": "protocol/M2_adjudication_record_v4_rc2.md",
+    "remaining_freeze_gate": "passed 09.11.2026: L7 runs rc3/rc4, A/B test with J7 (D40), recall check (D34-D39); freeze record protocol/Codebook_v4_rc8_freeze_2026-11-09.md; rc9 (D41) added 10.11.2026 before the S500 start, freeze record protocol/Codebook_v4_rc9_freeze_2026-11-10.md; version 4.1 (D42-D47, S500 findings) frozen 19.11.2026 for the full-corpus run, freeze record protocol/Codebook_v4_1_freeze_2026-11-19.md"
+  },
+  "m2_open_coding_pilot_size": 24,
+  "api_runtime_profile": "ctipedia_api_runtime_v4_0",
+  "reasoning_effort": "medium",
+  "l2_stability_design": {
+    "status": "PREPARED_NOT_RUN",
+    "subset_n": 6,
+    "source_manifest": "protocol/M2_open_coding_pilot_24_manifest.csv"
+  },
+  "l7_end_to_end_pilot": {
+    "status": "SECOND_RUN_REVIEWED_RC4_RUN_PREPARED",
+    "pilot_n": 24,
+    "source_manifest": "protocol/M2_open_coding_pilot_24_manifest.csv",
+    "architecture_comparison": "main run (results/l7_e2e_pilot_24) vs. run with the citation layer on this branch (results/l7_e2e_pilot_24_grobid), pipeline/compare_l7_architectures.py",
+    "grobid_pretest": "pipeline/grobid_l7_pretest.py (free, before the paid run): classic 08b status per record, citation layer, callouts on the chunk text",
+    "first_run": {
+      "date": "2026-10-23",
+      "code": "main 240effd",
+      "codebook": "4.0-rc2",
+      "result": "Phase 1-3 with API; stopped at the Phase-3 import (RQ2 quarantine 4); kept unchanged as baseline"
+    },
+    "next_run": "complete 24-paper run from the start with codebook 4.0-rc4 and snowballing (2 waves) under a new run name; then the J7 audit on the unreviewed Phase-3 output and the freeze decision",
+    "fixes_2026_10_26": {
+      "text_layer_check": "letter-only slash word pairs (receive/share, CERTs/CSIRTs, URL segments) are no longer counted as encoded glyph runs; 8 of the 24 pilot papers had stopped at 08b with ocr_or_replace_bad_text_layer (checked: 00027, 04963, 06628 now good_native_text without OCR)",
+      "text_layer_check_mixed_case": "second fix of the same day (main PR #32): a candidate run counts only when its letters are upper case (a broken font map turns every lower-case letter into an upper-case one); 00359 (registry paths, OpenIOC terms) and 02878 (\"&Quality\", URL segments) failed on mixed-case identifiers in intact text layers and are now good_native_text without OCR, so they get the citation layer",
+      "powershell": "runtime profile read with [IO.File]::ReadAllText (Windows PowerShell 5.1 hung on the config fingerprint; PowerShell 7 fingerprint unchanged); .cmd launchers prefer pwsh; environment check uses pwsh and reports whether it is installed"
+    },
+    "second_run": {
+      "date": "2026-10-26",
+      "folder": "results/l7_e2e_pilot_24_grobid",
+      "codebook": "4.0-rc3",
+      "result": "all phases with API calls, every gate passed in test mode (AI-assisted review); reviewed phase by phase; kept unchanged",
+      "review": "protocol/CTIpedia_Pilot24_Review_rc4.md"
+    }
+  },
+  "human_action_manual": "protocol/Human_Action_Manual_v4.md",
+  "state_note": "Branch fix/pilot24-review-rc4-snowballing, 2026-10-27: rc4 package from the review of the second L7 run (GROBID citation layer): evidence base (chunker v2, retrieval coverage policy, atomizer, packets), Phase-2 prompt v13, Phase-3 prompt4 with deterministic rc4 rules (RQ1 provenance, RQ2 directed flow and feedback scope, RQ3 evidence origin and temporal change), evidence-typed bridges, three RQ3 synthesis kinds, linked integration labels, zero results at the merged master, runner/batch hardening and snowballing inside the run. Offline selftests, replays of the second run's stored answers and scores, pwsh rehearsals of the snowball loop; no API run with rc4 yet.",
+  "rc3_decision_record": "protocol/Codebook_v4_rc3_L7_pilot_decisions.md",
+  "rc4_package": {
+    "review": "protocol/CTIpedia_Pilot24_Review_rc4.md",
+    "decisions": "protocol/Codebook_v4_rc4_pilot24_decisions.md (D12-D22, J7 preparation)",
+    "basis": "second L7 run results/l7_e2e_pilot_24_grobid (2026-10-26), Codex review of every phase, own review, offline replays of the stored answers and scores",
+    "evidence_base": [
+      "chunker v2 (fulltext_chunker_v2): appendices after the references, back matter, reference windows, formula/ligature repair",
+      "retrieval v4.1-rc4: coverage policy (<= 120 chunks all candidates, one per page, gap <= 4), robust_sigmoid calibration, review_add_chunk_ids",
+      "atomizer: clause/word-boundary splits, multi-label quota groups, max 180 atoms per record",
+      "Phase-2 packets by relevance and page spread (90,000 characters, raised quotas); Phase-3 packets in tiers"
+    ],
+    "coding_rules": [
+      "Phase-2 prompt v13 and review flags",
+      "RQ1 prompt4 provenance and consistency flags",
+      "RQ2 typed relations, directed flow, feedback scope",
+      "RQ3 evidence origin, field_claim_kind",
+      "zero results at the merged master (AUTO_ZERO_RESULT_ROUTE_REMOVED)",
+      "bridges with evidence_strength; RQ3 syntheses in three kinds; linked vs co-present integration labels"
+    ],
+    "runtime": [
+      "Batch parts in parallel (BATCH_MAX_CONCURRENT_PARTS=3), incomplete answers retried with twice the cap",
+      "GROBID transient errors retried (GROBID_RETRY_ERRORS)",
+      "review open-items list with cell references; apply errors reopen the workbook",
+      "Excel truncation marker with the full-text path; range columns as text",
+      "changed-code stop names the changed files"
+    ],
+    "snowballing": {
+      "step": "16s between 16_phase2_final and Phase 3",
+      "waves": "SNOWBALL_ITERATIONS (default 2, CTIPEDIA_SNOWBALL_ITERATIONS, 0 = off)",
+      "components": [
+        "snowballing.py (ctipedia_snowballing_rc4_v1)",
+        "fulltext_acquisition.py (ctipedia_fulltext_acquisition_rc4_v1)",
+        "phase2b_citation_chasing.py --grobid-tei-cache",
+        "runner child mode -SnowballWaveDir"
+      ],
+      "record_ids": "70000-99999 with a registry (16s_snowballing/snowball_record_registry.jsonl)",
+      "fulltext_sources": "openalex, unpaywall, semantic_scholar, arxiv, springer_oa, elsevier, ieee; the rest in fulltext_checklist.xlsx (path or EX9)",
+      "prisma": "16s_snowballing/merged/snowball_prisma_other_methods.json"
+    },
+    "selftests": [
+      "rc4_package_selftest.py (23)",
+      "snowballing_selftest.py (5)",
+      "batch_orchestrator_selftest.py (14)",
+      "codebook_v4_selftest.py (11)"
+    ],
+    "api_tests_performed": false,
+    "preflight_extension": {
+      "branch": "fix/l7-xmodel-j7-snowball-preflight",
+      "code_status": "implemented; runtime verification pending",
+      "stage_16s": "Citation structural audit + full-corpus pre-delta identity review; grey-title duplicate guard",
+      "stage_21a": "Primary unreviewed J7 integrated into OneClick",
+      "secondary_coder": "Configurable deterministic SRS per stage, pilot <=30 all, default 20%, minimum 150 or population; explicit API opt-in",
+      "note": "Inter-model agreement measures robustness, not human inter-rater reliability or validity."
+    }
+  },
+  "rc4_decision_record": "protocol/Codebook_v4_rc4_pilot24_decisions.md",
+  "rc5_review_rework": {
+    "date": "2026-10-31",
+    "document": "protocol/Human_Action_Manual_v4.md section W",
+    "components": {
+      "pipeline_repair": "ctipedia_review_repair_v1_rc5",
+      "atomizer": "fulltext_semantic_atomizer_v5_rc5"
+    },
+    "changes": [
+      "REEXTRACT at review gates 11b/15/22-25b = automatic repair order (record-level rerun, invalidation, self-restart, carry-over of unchanged decisions, max 2 attempts)",
+      "review_rerun_params column (atoms: max_atoms, per_window, min_per_window, protect, full)",
+      "batch steps reuse responses of identical requests; forced records resent",
+      "atoms: full-text dedup, protected reviewer-added chunks, >=1 atom per candidate window",
+      "review_add_chunk_ids accepts ALL",
+      "CTIPEDIA_ALLOW_RESUME_WITH_CHANGED_CODE=1 to resume a run knowingly"
+    ],
+    "tests": "pipeline_repair_selftest.py (7, incl. 02092 regression: old builder 0/86 reviewer chunks, 90/120 windows), all 19 existing suites PASS, PowerShell harness (invalidation, reuse, forced resend, carry-over) PASS, both runners parse"
+  },
+  "rc6_rework_everywhere": {
+    "date": "2026-10-31",
+    "document": "protocol/Human_Action_Manual_v4.md section X",
+    "components": {
+      "pipeline_repair": "ctipedia_review_repair_v2_rc6",
+      "phase2_gate_prompt_round2": "phase2_v14_v4_1_ex2_ex3_round2_supplement",
+      "chunker": "fulltext_chunker_v3_rc6_captions",
+      "evidence_retention_check": "evidence_retention_check.py",
+      "human_guides": "human_guides.py"
+    },
+    "changes": [
+      "Phase-2 loop: round 1 sample (protected atoms always inside, whole-atom budget, no silent cut), round 2 supplement for records that stay, full recheck on REEXTRACT at 15",
+      "Phase 3 takes every released atom (max_atoms 0); protected atoms in every track",
+      "automatic evidence-retention check before every API submit (12, 14b, 17)",
+      "rework at every stage: Phase-1 resend, semantic REEXTRACT -> MODIFY ALL, 'cause lies in stage' column, checkpoints 07/16s with [R], dedup loop",
+      "exclusion category WISSENSCHAFTLICH / NUR_TESTLAUF",
+      "captions kept from text the reference filter drops; rescue PROCESS_PAGES_NO_FILTER",
+      "plain-language 'So_gehts' sheet and guide block for people",
+      "evidence limits in one runner block with alignment check; older exports reset once"
+    ],
+    "tests": "pipeline_rc6_selftest.py (9 incl. gate CLI round 1 -> round 2 end to end), pipeline_repair_selftest.py (7), all 21 suites PASS, pwsh harness (repair at 15, semantic convert, policy reset) PASS, both runners parse"
+  },
+  "s500_run": {
+    "ids": "protocol/S500_wave1/S500_ids.txt (seed 20261027, sha256 80715b6bb1e6bf1b86c68a353471afc1a6c61e8f34a61116d39e7482db8d3d90)",
+    "start_script": "START_S500_RUN.cmd / START_S500_RUN.ps1 (repo root), guide protocol/S500_Run_Anleitung_2026-11-09.md",
+    "models": "default_models above (phase 1 gpt-6-luna R5, phase 2 gpt-6.1-terra v4.1 D42 (deviation from the S500 check rule), phase 3 gpt-6.1-terra R3); D33 on (R2)",
+    "model_decisions": "protocol/Model_Decisions_S500_2026-11-09.md (incl. the documented deviation from R1)",
+    "phase2_model_check": "pipeline/ab_test/phase2_model_check.py with the pre-registered rule pipeline/ab_test/phase2_model_check_rule.json (v2): model comparison gpt-6.1-terra on 100 identical round-1 requests (decides Phase 2 for the full-corpus run only) and packet comparison (old quota sample vs every atom, measurement of F06)",
+    "chunker": "fulltext_chunker_v3_rc8_caption_net",
+    "phase2_round1": "every released atom (--round1-all-atoms, F06 decision 09.11.2026); round 2 only for review-requested full rechecks"
+  }
+}

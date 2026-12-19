@@ -1,0 +1,30 @@
+# CTIpedia pipeline - Python packages. The OneClick runners install them in step 00.
+#
+# pip cannot install or check the following; check_environment.py does (it runs in
+# step 00 of every OneClick start, or by hand:  python .\pipeline\check_environment.py):
+#   - Tesseract OCR 4.1+ as a program on PATH, with English language data (eng).
+#     pytesseract below is only a wrapper. Windows: UB Mannheim installer,
+#     https://github.com/UB-Mannheim/tesseract/wiki
+#   - the ocrmypdf program (installed by pip below) reachable on PATH.
+#     Ghostscript is optional for OCRmyPDF 17 (without it: normal PDF instead of PDF/A).
+#   - OPENAI_API_KEY (Phases 1-3); ANTHROPIC_API_KEY (Claude second coder).
+#   - CTIPEDIA_MAILTO, S2_API_KEY, OPENALEX_API_KEY: citation chasing only
+#     (requirements_citation_chasing.txt).
+#   - PowerShell execution policy, CTIPEDIA_* input paths, free disk space.
+
+pydantic>=2.7
+openpyxl>=3.1
+PyMuPDF>=1.24
+pdfplumber>=0.11
+scikit-learn>=1.5
+sentence-transformers>=3.0
+openai>=1.0
+anthropic>=0.50
+tiktoken>=0.7
+# GROBID architecture: REST client for the GROBID service (grobid_core.py)
+requests>=2.31
+
+bibtexparser==1.4.1
+Pillow>=10.0
+pytesseract>=0.3.13
+ocrmypdf>=17.11

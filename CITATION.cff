@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this data package, please cite the article and the package."
+title: "CTIpedia: Coded Evidence, Analysis Scripts, and Intelligence Atlas of a Systematic Review of Cyber Threat Intelligence"
+type: dataset
+authors:
+  - family-names: Müller
+    given-names: Mathis
+    affiliation: Universität Regensburg
+    email: mathis.mueller@ur.de
+  - family-names: Pernul
+    given-names: Günther
+    affiliation: Universität Regensburg
+version: "full_v4_1 / manuscript round 24"
+date-released: 2026-12-19
+license: CC-BY-4.0
+repository-code: "https://github.com/socandiam-uni/CTIpedia-data"
+preferred-citation:
+  type: article
+  title: "CTIpedia: What Makes Intelligence in Cyber Threat Intelligence? A Concept-Centric Review of Definitions, Processes, and Field Evolution"
+  authors:
+    - family-names: Müller
+      given-names: Mathis
+    - family-names: Pernul
+      given-names: Günther
+  journal: "Computers & Security"
+  year: 2026
+  notes: "Submitted"

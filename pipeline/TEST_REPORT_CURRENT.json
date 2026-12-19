@@ -1,0 +1,233 @@
+{
+  "date": "2026-11-28",
+  "branch": "fix/review-bundle-stream-20261128 (into feature/grobid-architecture)",
+  "basis_commit": "d5c350d (Merge PR #101)",
+  "scope": "Step 35 (review bundle) at full-run scale (register 20.54): build_pipeline_review_bundle.py held every record source and the whole workbook in memory (S500 JSON 712 MB; full run ~9 GB). JSONL rows are now indexed by position, the JSON is written part by part with the formatting of json.dump(indent=2), the workbook in write-only mode with the same cells, styles, widths, filter, conditional formatting and sheet dimension. Same outputs.",
+  "api_calls_made": false,
+  "environment": {
+    "where": "Claude cloud sandbox (Linux, 8 GB RAM), not the run host; PowerShell 7.4.6 available",
+    "python": "3.13"
+  },
+  "tests_this_change": {
+    "offline_python_selftests": {
+      "status": "PASS",
+      "suites": 34,
+      "failed": 0,
+      "skipped_checks": 0,
+      "new_suites": [
+        "review_bundle_stream_selftest"
+      ],
+      "new_checks": [
+        "review_bundle_stream_selftest: JSON identical to the former in-memory assembly (duplicates, whitespace IDs, rows without ID, parse errors, non-object rows, BOM/CRLF, review-workbook dates, rows_data, count-only, missing and empty sources)",
+        "review_bundle_stream_selftest: every sheet identical to the former in-memory writer (cells, styles, widths, freeze panes, filter, conditional formatting, overflow note)",
+        "review_bundle_stream_selftest: memory bounded (fails with the old code: 86 -> 241 MB for 3 -> 12 MB JSON)"
+      ],
+      "windows_emulation": "review_bundle_stream, pipeline_hardening_v5 PASS (open-file rule, CRLF)",
+      "analysis_suite": "analysis/exploratory_selftest.py PASS",
+      "per_suite": [
+        {
+          "suite": "ab_test_selftest.py",
+          "status": "PASS",
+          "seconds": 1
+        },
+        {
+          "suite": "abstract_enrichment_selftest.py",
+          "status": "PASS",
+          "seconds": 0
+        },
+        {
+          "suite": "batch_orchestrator_selftest.py",
+          "status": "PASS",
+          "seconds": 68
+        },
+        {
+          "suite": "check_environment_selftest.py",
+          "status": "PASS",
+          "seconds": 0
+        },
+        {
+          "suite": "check_identity_decisions_selftest.py",
+          "status": "PASS",
+          "seconds": 4
+        },
+        {
+          "suite": "citation_chasing_selftest.py",
+          "status": "PASS",
+          "seconds": 5
+        },
+        {
+          "suite": "codebook_v4_1_selftest.py",
+          "status": "PASS",
+          "seconds": 2
+        },
+        {
+          "suite": "codebook_v4_selftest.py",
+          "status": "PASS",
+          "seconds": 1
+        },
+        {
+          "suite": "cross_model_selftest.py",
+          "status": "PASS",
+          "seconds": 3
+        },
+        {
+          "suite": "export_run_for_analysis_selftest.py",
+          "status": "PASS",
+          "seconds": 0
+        },
+        {
+          "suite": "formal_metadata_gate_selftest.py",
+          "status": "PASS",
+          "seconds": 1
+        },
+        {
+          "suite": "full_run_frame_selftest.py",
+          "status": "PASS",
+          "seconds": 4
+        },
+        {
+          "suite": "full_run_start_selftest.py",
+          "status": "PASS",
+          "seconds": 5
+        },
+        {
+          "suite": "grobid_fulltext_selftest.py",
+          "status": "PASS",
+          "seconds": 8
+        },
+        {
+          "suite": "l2_l7_selftest.py",
+          "status": "PASS",
+          "seconds": 0
+        },
+        {
+          "suite": "phase3_stated_only_selftest.py",
+          "status": "PASS",
+          "seconds": 1
+        },
+        {
+          "suite": "phase4_integration_links_selftest.py",
+          "status": "PASS",
+          "seconds": 0
+        },
+        {
+          "suite": "phase4_rq2_synthesis_selftest.py",
+          "status": "PASS",
+          "seconds": 1
+        },
+        {
+          "suite": "pipeline_fulltext_indexed_selftest.py",
+          "status": "PASS",
+          "seconds": 1
+        },
+        {
+          "suite": "pipeline_hardening_v5_selftest.py",
+          "status": "PASS",
+          "seconds": 10
+        },
+        {
+          "suite": "pipeline_rc6_selftest.py",
+          "status": "PASS",
+          "seconds": 6
+        },
+        {
+          "suite": "pipeline_repair_selftest.py",
+          "status": "PASS",
+          "seconds": 6
+        },
+        {
+          "suite": "pre500_selftest.py",
+          "status": "PASS",
+          "seconds": 58
+        },
+        {
+          "suite": "prompt_selftest.py",
+          "status": "PASS",
+          "seconds": 1
+        },
+        {
+          "suite": "rc4_package_selftest.py",
+          "status": "PASS",
+          "seconds": 2
+        },
+        {
+          "suite": "recall_check_selftest.py",
+          "status": "PASS",
+          "seconds": 5
+        },
+        {
+          "suite": "relational_status_patch_selftest.py",
+          "status": "PASS",
+          "seconds": 1
+        },
+        {
+          "suite": "review_bundle_stream_selftest.py",
+          "status": "PASS",
+          "seconds": 9
+        },
+        {
+          "suite": "runner_resume_selftest.py",
+          "status": "PASS",
+          "seconds": 2
+        },
+        {
+          "suite": "sample_and_dedup_selftest.py",
+          "status": "PASS",
+          "seconds": 0
+        },
+        {
+          "suite": "semantic_finalize_selftest.py",
+          "status": "PASS",
+          "seconds": 46
+        },
+        {
+          "suite": "semantic_progress_checkpoint_selftest.py",
+          "status": "PASS",
+          "seconds": 34
+        },
+        {
+          "suite": "snowballing_selftest.py",
+          "status": "PASS",
+          "seconds": 6
+        },
+        {
+          "suite": "term_lists_selftest.py",
+          "status": "PASS",
+          "seconds": 1
+        }
+      ]
+    },
+    "old_vs_new": {
+      "ab_run": {
+        "data": "results/ab_rc7_20261105_grobid with its review_sources_manifest.json (41 sources, 20 records)",
+        "json": "byte-identical (58,067,088 bytes)",
+        "xlsx": "identical, 62 sheets, same dimensions",
+        "guide": "identical",
+        "peak_rss_mb_old_new": [
+          1427,
+          134
+        ],
+        "seconds_old_new": [
+          74,
+          88
+        ]
+      },
+      "synthetic": {
+        "records_300_1200_peak_mb_old": [
+          138,
+          448
+        ],
+        "new": [
+          49,
+          92
+        ],
+        "outputs": "identical"
+      }
+    }
+  },
+  "previous_report": {
+    "date": "2026-11-28",
+    "branch": "fix/memory-full-run-20261128 (into feature/grobid-architecture)",
+    "basis_commit": "b6c23b9 (Merge PR #100)"
+  }
+}

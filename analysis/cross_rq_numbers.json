@@ -1,0 +1,1355 @@
+{
+ "inputs_sha256": {
+  "rq1_typology.xlsx": "ab42d88125a2ac92f72fb0c1b228d45111c0b8b79843839eb9b641e507959218",
+  "rq2_csu.xlsx": "c393704f6c5618cc2c93d5bcee6eccdac585d0e10e80b87277570fa756902bf4",
+  "rq3_eval.xlsx": "2c6756e012db1071798f87ca57c495fc6adfc565b9465c565064106cc9c81dc0",
+  "rq3_temporal.xlsx": "e571ed2e24a4c6184a660e5ce15550d3edaff9b0c9404ffa36363490c8f4b87d",
+  "relational.xlsx": "9a14d5eb86dfe1a70b1e1d990243e1533a3591e3fed972c2d55938dc3773c5b9",
+  "integration.xlsx": "099be6fd20415c968121396ef1a8f9cba6fbbc465da6cb29dbf5cb003911c189",
+  "rq1_definitions.jsonl": "55fa2f7445e4212ee65cb160c96d1d3cb69728a9eec7449c69ba8f1d0c505a86",
+  "integrated_records.jsonl": "5e9033059f07304b9bd69012ed5a090f533a13c66513a7cecf69c8ba1e6bdd22"
+ },
+ "rq1": {
+  "definitions": 877,
+  "records": 646,
+  "stated": {
+   "epistemic_information": {
+    "k": 346,
+    "n": 877,
+    "pct": 39.5,
+    "wilson95": [
+     0.3627,
+     0.4273
+    ]
+   },
+   "epistemic_knowledge": {
+    "k": 246,
+    "n": 877,
+    "pct": 28.1,
+    "wilson95": [
+     0.2518,
+     0.3111
+    ]
+   },
+   "epistemic_contextualized": {
+    "k": 31,
+    "n": 877,
+    "pct": 3.5,
+    "wilson95": [
+     0.025,
+     0.0497
+    ]
+   },
+   "epistemic_assessed": {
+    "k": 1,
+    "n": 877,
+    "pct": 0.1,
+    "wilson95": [
+     0.0002,
+     0.0064
+    ]
+   },
+   "epistemic_data_or_representation": {
+    "k": 17,
+    "n": 877,
+    "pct": 1.9,
+    "wilson95": [
+     0.0121,
+     0.0308
+    ]
+   },
+   "locus_process_collection_analysis": {
+    "k": 313,
+    "n": 877,
+    "pct": 35.7,
+    "wilson95": [
+     0.3259,
+     0.3892
+    ]
+   },
+   "locus_product": {
+    "k": 34,
+    "n": 877,
+    "pct": 3.9,
+    "wilson95": [
+     0.0279,
+     0.0537
+    ]
+   },
+   "locus_consumer_context": {
+    "k": 28,
+    "n": 877,
+    "pct": 3.2,
+    "wilson95": [
+     0.0222,
+     0.0458
+    ]
+   },
+   "orientation_action_or_decision": {
+    "k": 396,
+    "n": 877,
+    "pct": 45.2,
+    "wilson95": [
+     0.4189,
+     0.4846
+    ]
+   },
+   "orientation_action": {
+    "k": 328,
+    "n": 877,
+    "pct": 37.4,
+    "wilson95": [
+     0.3426,
+     0.4065
+    ]
+   },
+   "orientation_decision": {
+    "k": 158,
+    "n": 877,
+    "pct": 18.0,
+    "wilson95": [
+     0.1561,
+     0.207
+    ]
+   },
+   "orientation_detection": {
+    "k": 76,
+    "n": 877,
+    "pct": 8.7,
+    "wilson95": [
+     0.0698,
+     0.1071
+    ]
+   },
+   "orientation_anticipation": {
+    "k": 62,
+    "n": 877,
+    "pct": 7.1,
+    "wilson95": [
+     0.0555,
+     0.0896
+    ]
+   },
+   "orientation_learning": {
+    "k": 2,
+    "n": 877,
+    "pct": 0.2,
+    "wilson95": [
+     0.0006,
+     0.0083
+    ]
+   },
+   "condition_transformation_analysis": {
+    "k": 223,
+    "n": 877,
+    "pct": 25.4,
+    "wilson95": [
+     0.2266,
+     0.2841
+    ]
+   },
+   "condition_validation": {
+    "k": 181,
+    "n": 877,
+    "pct": 20.6,
+    "wilson95": [
+     0.1809,
+     0.2344
+    ]
+   },
+   "condition_actionability": {
+    "k": 132,
+    "n": 877,
+    "pct": 15.1,
+    "wilson95": [
+     0.1284,
+     0.1757
+    ]
+   },
+   "condition_context": {
+    "k": 129,
+    "n": 877,
+    "pct": 14.7,
+    "wilson95": [
+     0.1252,
+     0.1721
+    ]
+   },
+   "condition_relevance_consumer_fit": {
+    "k": 35,
+    "n": 877,
+    "pct": 4.0,
+    "wilson95": [
+     0.0288,
+     0.055
+    ]
+   },
+   "condition_timeliness": {
+    "k": 13,
+    "n": 877,
+    "pct": 1.5,
+    "wilson95": [
+     0.0087,
+     0.0252
+    ]
+   },
+   "condition_human_judgment": {
+    "k": 3,
+    "n": 877,
+    "pct": 0.3,
+    "wilson95": [
+     0.0012,
+     0.01
+    ]
+   },
+   "agency_any": {
+    "k": 10,
+    "n": 877,
+    "pct": 1.1,
+    "wilson95": [
+     0.0062,
+     0.0209
+    ]
+   },
+   "boundary_claim_any": {
+    "k": 129,
+    "n": 877,
+    "pct": 14.7,
+    "wilson95": [
+     0.1252,
+     0.1721
+    ]
+   }
+  },
+  "no_necessary_condition": {
+   "k": 293,
+   "n": 877,
+   "pct": 33.4,
+   "wilson95": [
+    0.3037,
+    0.366
+   ]
+  },
+  "locus_product_only_derived": {
+   "k": 551,
+   "n": 877,
+   "pct": 62.8,
+   "wilson95": [
+    0.5958,
+    0.6596
+   ]
+  },
+  "agency_context_stated": {
+   "human_analytic_judgment": 59,
+   "automated_inference": 100,
+   "human_ai_hybrid": 22,
+   "organizational_capability": 1,
+   "other": 0
+  }
+ },
+ "rq2": {
+  "own_instances": 3566,
+  "own_records": 2545,
+  "domains_instances": {
+   "sharing": {
+    "k": 1399,
+    "n": 3566,
+    "pct": 39.2,
+    "wilson95": [
+     0.3764,
+     0.4084
+    ]
+   },
+   "governance_barrier": {
+    "k": 2273,
+    "n": 3566,
+    "pct": 63.7,
+    "wilson95": [
+     0.6215,
+     0.653
+    ]
+   },
+   "creation": {
+    "k": 3382,
+    "n": 3566,
+    "pct": 94.8,
+    "wilson95": [
+     0.9406,
+     0.9552
+    ]
+   },
+   "usage": {
+    "k": 2614,
+    "n": 3566,
+    "pct": 73.3,
+    "wilson95": [
+     0.7183,
+     0.7473
+    ]
+   },
+   "feedback": {
+    "k": 259,
+    "n": 3566,
+    "pct": 7.3,
+    "wilson95": [
+     0.0646,
+     0.0816
+    ]
+   }
+  },
+  "domains_records": {
+   "sharing": {
+    "k": 1114,
+    "n": 2545,
+    "pct": 43.8,
+    "wilson95": [
+     0.4186,
+     0.4571
+    ]
+   },
+   "creation": {
+    "k": 2499,
+    "n": 2545,
+    "pct": 98.2,
+    "wilson95": [
+     0.976,
+     0.9864
+    ]
+   },
+   "governance_barrier": {
+    "k": 1839,
+    "n": 2545,
+    "pct": 72.3,
+    "wilson95": [
+     0.7049,
+     0.7396
+    ]
+   },
+   "usage": {
+    "k": 2040,
+    "n": 2545,
+    "pct": 80.2,
+    "wilson95": [
+     0.7856,
+     0.8166
+    ]
+   },
+   "feedback": {
+    "k": 247,
+    "n": 2545,
+    "pct": 9.7,
+    "wilson95": [
+     0.0862,
+     0.1092
+    ]
+   }
+  },
+  "combinations": {
+   "creation;usage": 1333,
+   "creation;sharing;usage": 920,
+   "creation": 698,
+   "creation;sharing": 178,
+   "creation;feedback;sharing;usage": 147,
+   "creation;feedback;usage": 92,
+   "sharing;usage": 84,
+   "sharing": 59,
+   "usage": 35,
+   "creation;feedback;sharing": 8,
+   "creation;feedback": 6,
+   "feedback": 2,
+   "feedback;sharing;usage": 2,
+   "feedback;sharing": 1,
+   "feedback;usage": 1
+  },
+  "pathway_type": {
+   "creation_usage": 1425,
+   "co_present_csu_unlinked": 894,
+   "creation_only": 704,
+   "creation_sharing": 176,
+   "integrated_csu_verified": 161,
+   "sharing_usage": 86,
+   "sharing_only": 60,
+   "usage_only": 36,
+   "learning_loop_verified": 22,
+   "partial_or_other": 2
+  },
+  "intelligence_transformation_claim": {
+   "explicit_transformation_to_intelligence": 1299,
+   "cti_artifact_production_without_intelligence_claim": 896,
+   "implicit_transformation_to_intelligence": 802,
+   "no_transformation_claim": 545,
+   "unclear": 24
+  },
+  "feedback_status": {
+   "absent": 2475,
+   "mention_only": 577,
+   "strict": 259,
+   "partial": 255
+  },
+  "process_instance_type": {
+   "designed_workflow": 2227,
+   "conceptual_process_model": 442,
+   "platform_workflow": 391,
+   "empirical_process_observation": 363,
+   "organizational_practice": 95,
+   "barrier_or_governance_condition": 29,
+   "standardized_exchange_process": 17,
+   "other": 2
+  },
+  "process_scope": {
+   "technical_system": 1426,
+   "socio_technical": 1078,
+   "inter_organizational": 428,
+   "intra_organizational": 261,
+   "cross_sector": 159,
+   "community_ecosystem": 140,
+   "unspecified": 74
+  },
+  "co_present": {
+   "creation_sharing": 1253,
+   "sharing_usage": 1153,
+   "creation_usage": 2492,
+   "creation_sharing_usage": 1067,
+   "usage_decision": 1897,
+   "decision_outcome": 206,
+   "outcome_feedback_any": 78
+  },
+  "integrated_of_csu_present": {
+   "k": 183,
+   "n": 1067,
+   "pct": 17.2,
+   "wilson95": [
+    0.1501,
+    0.1953
+   ]
+  },
+  "outcomes": {
+   "instances_nonempty": {
+    "k": 253,
+    "n": 3566,
+    "pct": 7.1,
+    "wilson95": [
+     0.063,
+     0.0798
+    ]
+   },
+   "top": {
+    "improved_situational_awareness": 73,
+    "faster_response": 62,
+    "improved_detection": 52,
+    "improved_prevention": 45,
+    "automation_support": 31,
+    "risk_reduction": 28,
+    "improved_collaboration": 21,
+    "improved_decision_making": 16,
+    "better_prioritization": 16,
+    "reduced_false_positives": 11,
+    "improved_attribution": 9,
+    "improved_hunting": 4
+   }
+  },
+  "decisions_actions": {
+   "instances_nonempty": {
+    "k": 1897,
+    "n": 3566,
+    "pct": 53.2,
+    "wilson95": [
+     0.5156,
+     0.5483
+    ]
+   },
+   "top": {
+    "detect": 838,
+    "alert": 454,
+    "prioritize": 453,
+    "mitigate": 420,
+    "investigate": 409,
+    "respond": 267,
+    "block": 224,
+    "share_further": 206,
+    "attribute": 162,
+    "tune_controls": 150,
+    "generate_rule": 79,
+    "hunt": 76
+   }
+  },
+  "claimed_benefits": {
+   "instances_nonempty": {
+    "k": 1990,
+    "n": 3566,
+    "pct": 55.8,
+    "wilson95": [
+     0.5417,
+     0.5743
+    ]
+   },
+   "top": {
+    "automation_support": 730,
+    "improved_detection": 673,
+    "improved_situational_awareness": 597,
+    "faster_response": 342,
+    "improved_decision_making": 297,
+    "improved_prevention": 283,
+    "better_prioritization": 242,
+    "reduced_false_positives": 227,
+    "improved_collaboration": 162,
+    "risk_reduction": 148,
+    "improved_attribution": 103,
+    "improved_hunting": 43
+   }
+  },
+  "usage_contexts": {
+   "instances_nonempty": {
+    "k": 2176,
+    "n": 3566,
+    "pct": 61.0,
+    "wilson95": [
+     0.5941,
+     0.6261
+    ]
+   },
+   "top": {
+    "security_operations": 914,
+    "incident_response": 626,
+    "situational_awareness": 552,
+    "prioritization_triage": 421,
+    "risk_management": 313,
+    "attribution_analysis": 229,
+    "detection_engineering": 203,
+    "threat_hunting": 179,
+    "vulnerability_management": 160,
+    "strategic_decision_support": 107,
+    "security_awareness": 49,
+    "policy_or_governance": 49
+   }
+  },
+  "sharing_mechanisms": {
+   "instances_nonempty": {
+    "k": 857,
+    "n": 3566,
+    "pct": 24.0,
+    "wilson95": [
+     0.2266,
+     0.2546
+    ]
+   },
+   "top": {
+    "repository_or_portal": 202,
+    "api_platform": 190,
+    "stix_taxii": 143,
+    "tip_platform": 126,
+    "misp": 124,
+    "email_or_mailing_list": 59,
+    "community_forum": 53,
+    "isac_isao": 48,
+    "feed_subscription": 45,
+    "report_exchange": 44,
+    "bilateral_exchange": 40,
+    "unknown_or_unspecified": 34
+   }
+  },
+  "artifacts": {
+   "instances_nonempty": {
+    "k": 2932,
+    "n": 3566,
+    "pct": 82.2,
+    "wilson95": [
+     0.8093,
+     0.8344
+    ]
+   },
+   "top": {
+    "ioc": 1123,
+    "structured_object": 935,
+    "ttp": 892,
+    "graph_relationship": 768,
+    "threat_report": 758,
+    "score_rating": 749,
+    "taxonomy_ontology": 291,
+    "feed": 281,
+    "signature_rule": 253,
+    "threat_actor_profile": 168,
+    "unknown_or_unspecified": 125,
+    "playbook": 69
+   }
+  },
+  "transformation_activities": {
+   "instances_nonempty": {
+    "k": 3374,
+    "n": 3566,
+    "pct": 94.6,
+    "wilson95": [
+     0.9383,
+     0.9531
+    ]
+   },
+   "top": {
+    "analysis_interpretation": 2593,
+    "collection": 2088,
+    "automation_or_ml_inference": 1971,
+    "filtering_selection": 1517,
+    "production_packaging": 1371,
+    "normalization": 1205,
+    "correlation": 1108,
+    "aggregation": 1015,
+    "human_analytic_judgment": 799,
+    "prioritization_scoring": 745,
+    "validation_verification": 736,
+    "contextualization": 700
+   }
+  },
+  "triggers": {
+   "instances_nonempty": {
+    "k": 706,
+    "n": 3566,
+    "pct": 19.8,
+    "wilson95": [
+     0.1852,
+     0.2114
+    ]
+   },
+   "top": {
+    "incident": 319,
+    "sensor_anomaly": 181,
+    "intelligence_requirement": 74,
+    "risk_assessment_need": 65,
+    "campaign_observation": 51,
+    "malware_discovery": 30,
+    "vulnerability_disclosure": 26,
+    "community_or_partner_request": 17,
+    "regulatory_or_compliance_need": 8,
+    "strategic_requirement": 5,
+    "unknown_or_unspecified": 2
+   }
+  },
+  "connected_all_processes": 183,
+  "connected_within_csu3": {
+   "k": 173,
+   "n": 1067,
+   "pct": 16.2,
+   "wilson95": [
+    0.1412,
+    0.1855
+   ]
+  },
+  "connected_by_period": {
+   "2016-2019": {
+    "k": 45,
+    "n": 195,
+    "pct": 23.1,
+    "wilson95": [
+     0.1772,
+     0.2948
+    ]
+   },
+   "2020-2022": {
+    "k": 38,
+    "n": 280,
+    "pct": 13.6,
+    "wilson95": [
+     0.1005,
+     0.1808
+    ]
+   },
+   "2023-2025": {
+    "k": 81,
+    "n": 551,
+    "pct": 14.7,
+    "wilson95": [
+     0.1199,
+     0.179
+    ]
+   },
+   "<=2015": {
+    "k": 9,
+    "n": 40,
+    "pct": 22.5,
+    "wilson95": [
+     0.1232,
+     0.375
+    ]
+   },
+   "unknown": {
+    "k": 0,
+    "n": 1,
+    "pct": 0.0,
+    "wilson95": [
+     0.0,
+     0.7935
+    ]
+   }
+  }
+ },
+ "rq3_record_max_depth": {
+  "none": 1027,
+  "technical_model": 903,
+  "representation_artifact": 577,
+  "interoperability_sharing": 130,
+  "analyst_user": 84,
+  "operational_outcome": 49,
+  "organizational_value": 8,
+  "decision": 2
+ },
+ "year_sources_records": {
+  "rq1_definitions.jsonl": 645,
+  "integrated_records.jsonl": 2134
+ },
+ "alignment": {
+  "records_with_definition": 646,
+  "definition_action_or_decision": 341,
+  "A_definition_process": {
+   "own_process": {
+    "k": 321,
+    "n": 341,
+    "pct": 94.1,
+    "wilson95": [
+     0.9111,
+     0.9617
+    ]
+   },
+   "own_process_reaches_use": {
+    "k": 246,
+    "n": 341,
+    "pct": 72.1,
+    "wilson95": [
+     0.6716,
+     0.7663
+    ]
+   },
+   "own_process_names_decision_or_action": {
+    "k": 188,
+    "n": 341,
+    "pct": 55.1,
+    "wilson95": [
+     0.4983,
+     0.6032
+    ]
+   },
+   "own_process_reports_outcome": {
+    "k": 26,
+    "n": 341,
+    "pct": 7.6,
+    "wilson95": [
+     0.0526,
+     0.1094
+    ]
+   },
+   "outcome_linked_profile": {
+    "k": 7,
+    "n": 341,
+    "pct": 2.1,
+    "wilson95": [
+     0.01,
+     0.0418
+    ]
+   },
+   "evaluation_beyond_technical": {
+    "k": 17,
+    "n": 341,
+    "pct": 5.0,
+    "wilson95": [
+     0.0314,
+     0.0784
+    ]
+   },
+   "operational_outcome_evaluation": {
+    "k": 5,
+    "n": 341,
+    "pct": 1.5,
+    "wilson95": [
+     0.0063,
+     0.0339
+    ]
+   }
+  },
+  "B_process_evaluation": {
+   "own_process_records": 2545,
+   "claiming_benefit": {
+    "k": 1840,
+    "n": 2545,
+    "pct": 72.3,
+    "wilson95": [
+     0.7053,
+     0.74
+    ]
+   },
+   "max_depth": {
+    "technical_model": 681,
+    "none": 578,
+    "representation_artifact": 419,
+    "interoperability_sharing": 74,
+    "analyst_user": 65,
+    "operational_outcome": 21,
+    "decision": 2
+   },
+   "evaluation_beyond_technical": {
+    "k": 88,
+    "n": 1840,
+    "pct": 4.8,
+    "wilson95": [
+     0.039,
+     0.0586
+    ]
+   },
+   "operational_organisational_decision": {
+    "k": 23,
+    "n": 1840,
+    "pct": 1.2,
+    "wilson95": [
+     0.0083,
+     0.0187
+    ]
+   },
+   "own_process_reports_outcome": {
+    "k": 160,
+    "n": 1840,
+    "pct": 8.7,
+    "wilson95": [
+     0.0749,
+     0.1007
+    ]
+   }
+  },
+  "C_concept_technology": {
+   "2016-2019": {
+    "definitions": 141,
+    "information": {
+     "k": 43,
+     "n": 141,
+     "pct": 30.5,
+     "wilson95": [
+      0.235,
+      0.3853
+     ]
+    },
+    "knowledge": {
+     "k": 51,
+     "n": 141,
+     "pct": 36.2,
+     "wilson95": [
+      0.287,
+      0.4437
+     ]
+    },
+    "process_locus": {
+     "k": 40,
+     "n": 141,
+     "pct": 28.4,
+     "wilson95": [
+      0.2158,
+      0.3631
+     ]
+    },
+    "action_or_decision": {
+     "k": 62,
+     "n": 141,
+     "pct": 44.0,
+     "wilson95": [
+      0.3605,
+      0.5222
+     ]
+    },
+    "agency_stated": {
+     "k": 4,
+     "n": 141,
+     "pct": 2.8,
+     "wilson95": [
+      0.0111,
+      0.0707
+     ]
+    },
+    "automated_inference_in_context": {
+     "k": 14,
+     "n": 141,
+     "pct": 9.9,
+     "wilson95": [
+      0.0601,
+      0.1598
+     ]
+    }
+   },
+   "2020-2022": {
+    "definitions": 295,
+    "information": {
+     "k": 105,
+     "n": 295,
+     "pct": 35.6,
+     "wilson95": [
+      0.3035,
+      0.4121
+     ]
+    },
+    "knowledge": {
+     "k": 94,
+     "n": 295,
+     "pct": 31.9,
+     "wilson95": [
+      0.2681,
+      0.3739
+     ]
+    },
+    "process_locus": {
+     "k": 96,
+     "n": 295,
+     "pct": 32.5,
+     "wilson95": [
+      0.2745,
+      0.3808
+     ]
+    },
+    "action_or_decision": {
+     "k": 136,
+     "n": 295,
+     "pct": 46.1,
+     "wilson95": [
+      0.405,
+      0.518
+     ]
+    },
+    "agency_stated": {
+     "k": 2,
+     "n": 295,
+     "pct": 0.7,
+     "wilson95": [
+      0.0019,
+      0.0244
+     ]
+    },
+    "automated_inference_in_context": {
+     "k": 25,
+     "n": 295,
+     "pct": 8.5,
+     "wilson95": [
+      0.0581,
+      0.1221
+     ]
+    }
+   },
+   "2023-2025": {
+    "definitions": 437,
+    "information": {
+     "k": 196,
+     "n": 437,
+     "pct": 44.9,
+     "wilson95": [
+      0.4025,
+      0.4954
+     ]
+    },
+    "knowledge": {
+     "k": 99,
+     "n": 437,
+     "pct": 22.7,
+     "wilson95": [
+      0.1898,
+      0.2681
+     ]
+    },
+    "process_locus": {
+     "k": 175,
+     "n": 437,
+     "pct": 40.0,
+     "wilson95": [
+      0.3556,
+      0.4471
+     ]
+    },
+    "action_or_decision": {
+     "k": 197,
+     "n": 437,
+     "pct": 45.1,
+     "wilson95": [
+      0.4048,
+      0.4977
+     ]
+    },
+    "agency_stated": {
+     "k": 4,
+     "n": 437,
+     "pct": 0.9,
+     "wilson95": [
+      0.0036,
+      0.0233
+     ]
+    },
+    "automated_inference_in_context": {
+     "k": 61,
+     "n": 437,
+     "pct": 14.0,
+     "wilson95": [
+      0.1102,
+      0.1752
+     ]
+    }
+   },
+   "<=2015": {
+    "definitions": 3,
+    "information": {
+     "k": 2,
+     "n": 3,
+     "pct": 66.7,
+     "wilson95": [
+      0.2077,
+      0.9385
+     ]
+    },
+    "knowledge": {
+     "k": 1,
+     "n": 3,
+     "pct": 33.3,
+     "wilson95": [
+      0.0615,
+      0.7923
+     ]
+    },
+    "process_locus": {
+     "k": 1,
+     "n": 3,
+     "pct": 33.3,
+     "wilson95": [
+      0.0615,
+      0.7923
+     ]
+    },
+    "action_or_decision": {
+     "k": 0,
+     "n": 3,
+     "pct": 0.0,
+     "wilson95": [
+      0.0,
+      0.5615
+     ]
+    },
+    "agency_stated": {
+     "k": 0,
+     "n": 3,
+     "pct": 0.0,
+     "wilson95": [
+      0.0,
+      0.5615
+     ]
+    },
+    "automated_inference_in_context": {
+     "k": 0,
+     "n": 3,
+     "pct": 0.0,
+     "wilson95": [
+      0.0,
+      0.5615
+     ]
+    }
+   },
+   "unknown": {
+    "definitions": 1,
+    "information": {
+     "k": 0,
+     "n": 1,
+     "pct": 0.0,
+     "wilson95": [
+      0.0,
+      0.7935
+     ]
+    },
+    "knowledge": {
+     "k": 1,
+     "n": 1,
+     "pct": 100.0,
+     "wilson95": [
+      0.2065,
+      1.0
+     ]
+    },
+    "process_locus": {
+     "k": 1,
+     "n": 1,
+     "pct": 100.0,
+     "wilson95": [
+      0.2065,
+      1.0
+     ]
+    },
+    "action_or_decision": {
+     "k": 1,
+     "n": 1,
+     "pct": 100.0,
+     "wilson95": [
+      0.2065,
+      1.0
+     ]
+    },
+    "agency_stated": {
+     "k": 0,
+     "n": 1,
+     "pct": 0.0,
+     "wilson95": [
+      0.0,
+      0.7935
+     ]
+    },
+    "automated_inference_in_context": {
+     "k": 0,
+     "n": 1,
+     "pct": 0.0,
+     "wilson95": [
+      0.0,
+      0.7935
+     ]
+    }
+   },
+   "ai_records": {
+    "definitions": 421,
+    "information": {
+     "k": 161,
+     "n": 421,
+     "pct": 38.2,
+     "wilson95": [
+      0.3373,
+      0.4297
+     ]
+    },
+    "knowledge": {
+     "k": 119,
+     "n": 421,
+     "pct": 28.3,
+     "wilson95": [
+      0.2418,
+      0.3275
+     ]
+    },
+    "process_locus": {
+     "k": 155,
+     "n": 421,
+     "pct": 36.8,
+     "wilson95": [
+      0.3235,
+      0.4152
+     ]
+    },
+    "action_or_decision": {
+     "k": 188,
+     "n": 421,
+     "pct": 44.7,
+     "wilson95": [
+      0.3998,
+      0.4943
+     ]
+    },
+    "agency_stated": {
+     "k": 5,
+     "n": 421,
+     "pct": 1.2,
+     "wilson95": [
+      0.0051,
+      0.0275
+     ]
+    }
+   },
+   "non_ai_records": {
+    "definitions": 192,
+    "information": {
+     "k": 74,
+     "n": 192,
+     "pct": 38.5,
+     "wilson95": [
+      0.3195,
+      0.4559
+     ]
+    },
+    "knowledge": {
+     "k": 66,
+     "n": 192,
+     "pct": 34.4,
+     "wilson95": [
+      0.2802,
+      0.4134
+     ]
+    },
+    "process_locus": {
+     "k": 56,
+     "n": 192,
+     "pct": 29.2,
+     "wilson95": [
+      0.232,
+      0.3595
+     ]
+    },
+    "action_or_decision": {
+     "k": 89,
+     "n": 192,
+     "pct": 46.4,
+     "wilson95": [
+      0.3944,
+      0.5341
+     ]
+    },
+    "agency_stated": {
+     "k": 1,
+     "n": 192,
+     "pct": 0.5,
+     "wilson95": [
+      0.0009,
+      0.0289
+     ]
+    }
+   },
+   "note": "Periods by publication year (definition corpus first). AI split: definitions from studies with at least one evaluated contribution (depth other than none); AI flag from those rows. Paper r17: 613 = 421 AI + 192 other.",
+   "ai_split_flag_from_all_rows": {
+    "ai": 422,
+    "non_ai": 191
+   }
+  },
+  "D_intelligence_alignment": {
+   "claim_process_evaluation_beyond_technical": {
+    "k": 11,
+    "n": 341,
+    "pct": 3.2,
+    "wilson95": [
+     0.0181,
+     0.0568
+    ]
+   },
+   "claim_outcome_operational_evaluation": {
+    "k": 3,
+    "n": 341,
+    "pct": 0.9,
+    "wilson95": [
+     0.003,
+     0.0255
+    ]
+   },
+   "strict_records": [
+    "01105_exploring_the_value_of_a_cyber_threat_intelligence_function_in_an_organization",
+    "01423_adopting_and_integrating_cyber_threat_intelligence_in_a_commercial_organisation",
+    "02936_automated_emerging_cyber_threat_identification_and_profiling_based_on_natural_la"
+   ],
+   "trip_records": [
+    "00027_what_s_in_a_cyber_threat_intelligence_sharing_platform_a_mixed_methods_user_expe",
+    "00681_can_llm_generated_misinformation_be_detected_a_study_on_cyber_threat_intelligenc",
+    "01105_exploring_the_value_of_a_cyber_threat_intelligence_function_in_an_organization",
+    "01423_adopting_and_integrating_cyber_threat_intelligence_in_a_commercial_organisation",
+    "02739_hybrid_transformer_cnn_neuro_symbolic_explainable_ai_for_cyber_threat_intelligen",
+    "02936_automated_emerging_cyber_threat_identification_and_profiling_based_on_natural_la",
+    "05729_toward_a_global_framework_for_cyber_threat_intelligence_sharing",
+    "05968_cti_sharing_optimizations_and_automating_threat_detection_based_on_actionable_in",
+    "06654_data_driven_analytics_for_cyber_threat_intelligence_and_information_sharing",
+    "06753_a_framework_for_privacy_preserving_cyber_threat_intelligence_sharing",
+    "07023_user_experience_design_for_cybersecurity_privacy_addressing_user_misperceptions_"
+   ],
+   "strict_in_trip": [
+    "01105_exploring_the_value_of_a_cyber_threat_intelligence_function_in_an_organization",
+    "01423_adopting_and_integrating_cyber_threat_intelligence_in_a_commercial_organisation",
+    "02936_automated_emerging_cyber_threat_identification_and_profiling_based_on_natural_la"
+   ]
+  },
+  "relational_presence": {
+   "representation_evidence": {
+    "k": 2521,
+    "n": 2780,
+    "pct": 90.7,
+    "wilson95": [
+     0.8955,
+     0.9171
+    ]
+   },
+   "transformation_evidence": {
+    "k": 2495,
+    "n": 2780,
+    "pct": 89.7,
+    "wilson95": [
+     0.8857,
+     0.9082
+    ]
+   },
+   "consumer_evidence": {
+    "k": 2124,
+    "n": 2780,
+    "pct": 76.4,
+    "wilson95": [
+     0.7479,
+     0.7794
+    ]
+   },
+   "situated_use_evidence": {
+    "k": 2049,
+    "n": 2780,
+    "pct": 73.7,
+    "wilson95": [
+     0.7204,
+     0.7531
+    ]
+   },
+   "requirement_evidence": {
+    "k": 737,
+    "n": 2780,
+    "pct": 26.5,
+    "wilson95": [
+     0.249,
+     0.2818
+    ]
+   },
+   "feedback_evidence": {
+    "k": 489,
+    "n": 2780,
+    "pct": 17.6,
+    "wilson95": [
+     0.1622,
+     0.1905
+    ]
+   },
+   "outcome_evidence": {
+    "k": 241,
+    "n": 2780,
+    "pct": 8.7,
+    "wilson95": [
+     0.0768,
+     0.0977
+    ]
+   },
+   "feedback_strict_evidence": {
+    "k": 247,
+    "n": 2780,
+    "pct": 8.9,
+    "wilson95": [
+     0.0788,
+     0.1
+    ]
+   },
+   "operational_outcome_evaluation_evidence": {
+    "k": 57,
+    "n": 2780,
+    "pct": 2.1,
+    "wilson95": [
+     0.0159,
+     0.0265
+    ]
+   },
+   "learning_loop_evidence": {
+    "k": 22,
+    "n": 2780,
+    "pct": 0.8,
+    "wilson95": [
+     0.0052,
+     0.012
+    ]
+   },
+   "outcome_linked_profile": {
+    "k": 39,
+    "n": 2780,
+    "pct": 1.4,
+    "wilson95": [
+     0.0103,
+     0.0191
+    ]
+   },
+   "relationally_evidenced_profile": {
+    "k": 177,
+    "n": 2780,
+    "pct": 6.4,
+    "wilson95": [
+     0.0552,
+     0.0734
+    ]
+   }
+  }
+ }
+}

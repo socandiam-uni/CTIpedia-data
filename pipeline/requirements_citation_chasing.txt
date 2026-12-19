@@ -1,0 +1,7 @@
+# CTIpedia citation chasing - Python packages (installed by RUN_CITATION_CHASING_PILOT24).
+# Mail address, S2_API_KEY, OPENALEX_API_KEY and GROBID are checked by
+#   python .\pipeline\check_environment.py --profile citation-chasing
+
+requests>=2.31
+openpyxl>=3.1
+bibtexparser==1.4.1

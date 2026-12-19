@@ -1,0 +1,50 @@
+{
+  "profile_version": "ctipedia_api_runtime_v4_0",
+  "status": "pre-full-run",
+  "frozen_at": "2026-10-07",
+  "api": "responses",
+  "store": false,
+  "structured_output_strict": true,
+  "reasoning_effort": "medium",
+  "sampling_parameters": {
+    "temperature": null,
+    "top_p": null,
+    "seed": null,
+    "rationale": "GPT-5.6 reasoning requests are run with explicit reasoning.effort. Temperature/top_p/seed are not used in the CTIpedia Responses requests; unsupported or undocumented sampling controls are not invented for reproducibility."
+  },
+  "models": {
+    "phase1": "gpt-6-luna",
+    "phase2": "gpt-6.1-terra",
+    "phase3_rq1": "gpt-6.1-terra",
+    "phase3_rq2": "gpt-6.1-terra",
+    "phase3_rq3": "gpt-6.1-terra"
+  },
+  "model_pin_policy": {
+    "aliases_forbidden": [
+      "latest",
+      "gpt-daybreak-blue-latest",
+      "gpt-daybreak-red-latest"
+    ],
+    "exact_named_models_required": true,
+    "dated_snapshot_preferred_when_exposed": true,
+    "returned_response_model_id_must_be_logged": true,
+    "rerun_policy": "If the provider resolves the same configured model name to a materially different model/version before the full run, rerun the L2 stability subset before proceeding."
+  },
+  "service_tier": "auto",
+  "stability": {
+    "e2e_pilot_manifest": "protocol/M2_open_coding_pilot_24_manifest.csv",
+    "e2e_pilot_n": 24,
+    "duplicate_llm_subset_n": 6,
+    "duplicate_subset_seed": 20261007,
+    "compare": [
+      "phase1_decision",
+      "phase2_disposition",
+      "analytic_routes",
+      "rq1_count",
+      "rq2_count",
+      "rq3_count",
+      "phase3_requires_adjudication"
+    ],
+    "exact_text_match_required": false
+  }
+}

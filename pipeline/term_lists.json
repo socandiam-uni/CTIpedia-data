@@ -1,0 +1,728 @@
+{
+  "term_lists_version": "1.2",
+  "description": "Single editable source for every word list the pipeline compares text against: CTI and cyber vocabulary, RQ and exclusion cues, section headings, label routing and source-type signals. Example sentences and ranking weights for semantic retrieval stay in semantic_retrieval_config_v4.json.",
+  "matching": {
+    "rule": "Case-insensitive, whitespace collapsed. A term made only of letters and digits matches as a whole word. Any other term (with spaces, hyphens or symbols) matches anywhere as written.",
+    "stem_marker": "A trailing * matches every word that starts with the term (collect* matches collect, collected, collection); a leading * matches every word that ends with it (*bert matches bert, distilbert).",
+    "references": "An entry @name inserts the terms of list name."
+  },
+  "lists": {
+    "cti_full_names": {
+      "description": "Unambiguous names of the concept.",
+      "used_by": ["term_lists: cti_meaning_explicit, cti_grounding, cti_definition_subject"],
+      "terms": ["cyber threat intelligence", "cyber-threat intelligence"]
+    },
+    "cti_short_names": {
+      "description": "Short name that means CTI only in a cyber context.",
+      "used_by": ["term_lists: cti_ambiguous_protective, cti_grounding, cti_definition_subject"],
+      "terms": ["threat intelligence"]
+    },
+    "cti_acronyms": {
+      "description": "Acronyms of the concept. Phase 1 never reads a bare acronym as CTI on its own.",
+      "used_by": [
+        "phase1_screen_tka_v5_8.py: bare-acronym guardrail",
+        "term_lists: cti_grounding, cti_definition_subject"
+      ],
+      "terms": ["cti"]
+    },
+    "cti_related_names": {
+      "description": "CTI-adjacent names; CTI only together with a cyber anchor.",
+      "used_by": ["term_lists: cti_ambiguous_protective, cti_grounding"],
+      "terms": ["cyber intelligence", "security intelligence", "actionable intelligence"]
+    },
+    "cti_explicit_phrases": {
+      "description": "Phrases that name a CTI activity, product or process unambiguously.",
+      "used_by": ["term_lists: cti_meaning_explicit, cti_grounding"],
+      "terms": [
+        "cyber threat information", "cyber threat data", "cyber threat knowledge",
+        "actionable threat intelligence", "threat intelligence sharing", "cyber threat intelligence sharing",
+        "cti sharing", "cti exchange", "threat intelligence exchange", "threat data exchange",
+        "threat information exchange", "threat intelligence platform", "cti platform",
+        "threat intelligence feed", "cti feed", "threat intelligence lifecycle", "cti lifecycle",
+        "threat intelligence management", "cti management", "malware intelligence",
+        "threat actor intelligence", "adversary intelligence", "intelligence production",
+        "intelligence dissemination", "intelligence cycle"
+      ]
+    },
+    "cti_exchange_formats": {
+      "description": "Formats and protocols for representing and exchanging CTI.",
+      "used_by": ["term_lists: cti_standards_formats, model_reference_groups"],
+      "terms": ["stix", "taxii", "openioc", "cybox", "iodef", "maec"]
+    },
+    "cti_knowledge_bases": {
+      "description": "Adversary and attack knowledge bases used as CTI.",
+      "used_by": ["term_lists: cti_standards_formats, model_reference_groups"],
+      "terms": ["mitre att&ck", "att&ck", "capec", "d3fend"]
+    },
+    "cti_sharing_platforms": {
+      "description": "Reference CTI sharing platforms and their interfaces.",
+      "used_by": ["term_lists: cti_standards_formats, model_reference_groups"],
+      "terms": ["misp", "pymisp"]
+    },
+    "cti_marking_protocols": {
+      "description": "Protocols that mark how shared CTI may be distributed.",
+      "used_by": ["term_lists: cti_standards_formats, model_reference_groups"],
+      "terms": ["tlp"]
+    },
+    "cti_standards_formats": {
+      "description": "All CTI standards, formats, knowledge bases and reference platforms.",
+      "used_by": ["term_lists: cti_meaning_explicit, cti_grounding, cyber_domain_anchors"],
+      "terms": ["@cti_exchange_formats", "@cti_knowledge_bases", "@cti_sharing_platforms", "@cti_marking_protocols"]
+    },
+    "cti_artifact_phrases": {
+      "description": "Phrases for CTI artifacts that are unambiguous on their own.",
+      "used_by": ["term_lists: cti_meaning_explicit, cti_grounding"],
+      "terms": [
+        "indicator of compromise", "indicators of compromise", "indicator of attack", "indicators of attack",
+        "attack pattern", "attack patterns", "ttp sharing", "ioc sharing", "indicator sharing",
+        "threat actor profile"
+      ]
+    },
+    "cti_contextual_terms": {
+      "description": "Indicator, actor and requirement terms that count as CTI inside a cyber context.",
+      "used_by": ["term_lists: cti_meaning_with_cyber_anchor, cti_grounding"],
+      "terms": [
+        "ioc", "iocs", "ttp", "ttps", "threat actor", "threat actors", "threat report", "threat reports",
+        "threat feed", "threat feeds", "threat data", "threat information", "intelligence requirement",
+        "intelligence requirements", "priority intelligence requirement", "priority intelligence requirements"
+      ]
+    },
+    "cti_meaning_explicit": {
+      "description": "Phase 1: enough on its own to read a record as Cyber Threat Intelligence.",
+      "used_by": ["phase1_screen_tka_v5_8.py: _has_cti_meaning_gate"],
+      "terms": ["@cti_full_names", "@cti_explicit_phrases", "@cti_standards_formats", "@cti_artifact_phrases"]
+    },
+    "cti_meaning_with_cyber_anchor": {
+      "description": "Phase 1: reads as CTI only if the record also has a cyber anchor.",
+      "used_by": ["phase1_screen_tka_v5_8.py: _has_cti_meaning_gate"],
+      "terms": ["@cti_short_names", "@cti_related_names", "@cti_contextual_terms"]
+    },
+    "cti_ambiguous_protective": {
+      "description": "Phase 1: protects against a forced EX1 when no cyber anchor exists.",
+      "used_by": ["phase1_screen_tka_v5_8.py: EX1 guardrail"],
+      "terms": ["@cti_short_names", "@cti_related_names"]
+    },
+    "cti_grounding": {
+      "description": "A text passage concerns CTI. Same list for Phase 1 centrality, Phase 2 passage grounding and the Phase 3 RQ3 filter.",
+      "used_by": [
+        "slr_core.py: phase2_has_cti_grounding", "phase1_screen_tka_v5_8.py: cti_centrality_score",
+        "phase3_extract_rq3_field_evolution.py: CTI-bound filter"
+      ],
+      "terms": [
+        "@cti_full_names", "@cti_short_names", "@cti_acronyms", "@cti_related_names", "@cti_explicit_phrases",
+        "@cti_standards_formats", "@cti_artifact_phrases", "@cti_contextual_terms"
+      ]
+    },
+    "cti_definition_subject": {
+      "description": "Names that count as naming CTI explicitly: the subject of a CTI definition sentence and the CTI link that RQ1 definition, lineage and boundary instances must show.",
+      "used_by": ["phase3_extract_rq1_definitions.py: definition patterns and explicit CTI link"],
+      "terms": ["@cti_full_names", "@cti_short_names", "@cti_acronyms"]
+    },
+    "cti_names_in_title": {
+      "description": "Names of CTI and its synonyms. Hidden CTI (protocol S2, Phase-1 S7_hidden_cti_flag) means the record describes CTI work but none of these is in the title.",
+      "used_by": ["phase1_screen_tka_v5_8.py: S7_hidden_cti_flag"],
+      "terms": ["@cti_full_names", "@cti_short_names", "@cti_acronyms", "@cti_related_names", "threat intel"]
+    },
+    "cyber_domain_anchors": {
+      "description": "Explicit cyber or information-security anchors. Generic security, threat, risk or intelligence words are deliberately absent.",
+      "used_by": ["phase1_screen_tka_v5_8.py: cyber anchor and EX1 guardrail"],
+      "terms": [
+        "cyber", "cybersecurity", "cyber security", "cyber-threat", "cyber threat", "cyber attack",
+        "cyberattack", "cyber attacks", "cyber defense", "cyber defence", "cybercrime", "cyber crime",
+        "cyberspace", "cyber-physical", "cyber physical", "information security", "computer security",
+        "network security", "internet security", "web security", "cloud security", "software security",
+        "application security", "mobile security", "endpoint security", "iot security", "ics security",
+        "scada security", "industrial control system security", "ot security",
+        "operational technology security", "digital forensics", "computer forensics", "network forensics",
+        "malware", "ransomware", "spyware", "botnet", "phishing", "spear phishing", "ddos",
+        "denial of service", "intrusion", "intrusion detection", "ids", "ips", "exploit", "zero-day", "0-day",
+        "vulnerability", "vulnerabilities", "cve", "cvss", "nvd", "patch management", "data breach",
+        "incident response", "soc", "siem", "threat hunting", "apt", "advanced persistent threat",
+        "command and control", "c2", "darknet", "dark web", "tor", "sigma rule", "yara rule", "snort rule",
+        "suricata rule", "@cti_standards_formats", "indicator of compromise", "indicators of compromise",
+        "ioc", "iocs", "ttp", "ttps"
+      ]
+    },
+    "non_cyber_domains": {
+      "description": "Domains that make a record non-cyber unless an exception combo applies.",
+      "used_by": ["phase1_screen_tka_v5_8.py: EX1 guardrail"],
+      "terms": [
+        "business intelligence", "competitive intelligence", "market intelligence", "marketing intelligence",
+        "customer intelligence", "sales intelligence", "organizational intelligence",
+        "collective intelligence", "crowd intelligence", "swarm intelligence", "emotional intelligence",
+        "social intelligence", "cultural intelligence", "spiritual intelligence", "human intelligence",
+        "military intelligence", "police intelligence", "criminal intelligence", "geospatial intelligence",
+        "traffic intelligence", "transport intelligence", "educational intelligence", "learning analytics",
+        "public health", "disease surveillance", "infectious disease", "pandemic", "epidemiology", "pathogen",
+        "biosecurity", "health security", "food security", "water security", "climate threat",
+        "environmental threat", "natural disaster", "physical security", "border security",
+        "economic security", "occupational safety", "workplace safety"
+      ]
+    },
+    "rq3_community_markers": {
+      "description": "Markers in standards_platforms_communities values that count as a community-practice shift.",
+      "used_by": ["phase3_extract_rq3_field_evolution.py: field mapping"],
+      "terms": ["isac", "isacs", "isao", "isaos", "cert", "certs", "csirt", "csirts", "community", "communities", "sharing practice"]
+    },
+    "english_marker_words": {
+      "description": "Frequent English words for the extraction language check (share of these words in the body text; EX6 language part).",
+      "used_by": ["slr_core.py: estimate_english_ratio"],
+      "terms": [
+        "the", "and", "of", "to", "in", "for", "with", "that", "this", "is", "are", "as", "by", "from",
+        "on", "an", "be", "or", "we", "our", "their", "these", "those", "which", "can", "threat", "intelligence", "cyber",
+        "security", "information", "data", "analysis", "sharing", "using", "used", "paper", "study", "approach", "model", "system", "process", "attack",
+        "attacks", "malware", "network", "risk", "vulnerability", "detection", "response", "knowledge", "reports"
+      ]
+    },
+    "source_scholarly_signals": {
+      "description": "Metadata signals for source type: scholarly.",
+      "used_by": ["slr_core.py: classify_phase1_source_type, classify_source_profile"],
+      "terms": [
+        "acm", "computers & security", "conference*", "digital threats", "elsevier", "emerald", "francis",
+        "frontiers", "hindawi", "ieee", "ios press", "journal*", "lecture notes",
+        "materials today: proceedings", "mdpi", "nato science", "nature", "proceedings*", "sage", "science",
+        "sciencedirect", "springer", "springerlink", "sto-mp", "symposium*", "taylor", "transactions*",
+        "usenix", "wiley", "workshop*"
+      ]
+    },
+    "source_authoritative_grey_signals": {
+      "description": "Metadata signals for source type: authoritative grey.",
+      "used_by": ["slr_core.py: classify_phase1_source_type, classify_source_profile"],
+      "terms": [
+        "cert", "cisa", "cisco talos", "crowdstrike", "csirt", "enisa", "europol", "fireeye", "first.org",
+        "forum of incident response", "google threat intelligence", "iec", "ietf", "interpol", "iso", "mandiant", "microsoft",
+        "misp project", "mitre", "ncsc", "nist", "oasis", "rfc", "sans", "symantec", "uk ncsc"
+      ]
+    },
+    "source_standard_signals": {
+      "description": "Metadata signals for source type: standard.",
+      "used_by": ["slr_core.py: classify_phase1_source_type, classify_source_profile"],
+      "terms": [
+        "cybox", "iec", "ietf", "iso", "misp", "oasis", "openioc", "rfc", "specification*", "standard*",
+        "stix", "taxii"
+      ]
+    },
+    "source_preprint_signals": {
+      "description": "Metadata signals for source type: preprint.",
+      "used_by": ["slr_core.py: classify_phase1_source_type, classify_source_profile"],
+      "terms": ["arxiv", "biorxiv", "medrxiv", "research square", "ssrn", "techrxiv", "working paper", "preprint*"]
+    },
+    "source_news_signals": {
+      "description": "Metadata signals for source type: news.",
+      "used_by": ["slr_core.py: classify_phase1_source_type, classify_source_profile"],
+      "terms": [
+        "blog", "editorial*", "magazine*", "news", "news release", "newsletter*", "press release",
+        "trade press"
+      ]
+    },
+    "source_marketing_signals": {
+      "description": "Metadata signals for source type: marketing.",
+      "used_by": ["slr_core.py: classify_phase1_source_type, classify_source_profile"],
+      "terms": [
+        "advertorial", "brochure*", "company blog", "datasheet*", "marketing", "podcast*", "product page",
+        "solution brief", "vendor blog", "webinar*"
+      ]
+    },
+    "source_dataset_signals": {
+      "description": "Metadata signals for source type: dataset.",
+      "used_by": ["slr_core.py: classify_phase1_source_type, classify_source_profile"],
+      "terms": ["benchmark dataset", "corpus", "data set", "dataset*", "repository"]
+    },
+    "source_workshop_signals": {
+      "description": "Metadata signals for source type: workshop.",
+      "used_by": ["slr_core.py: classify_phase1_source_type, classify_source_profile"],
+      "terms": ["symposium workshop", "workshop*"]
+    },
+    "source_scholarly_entry_types": {
+      "description": "Exact BibTeX entry types that are scholarly.",
+      "used_by": ["slr_core.py: classify_phase1_source_type, classify_source_profile"],
+      "terms": [
+        "article", "bookchapter", "conference", "conferencepaper", "incollection", "inproceedings",
+        "journalarticle", "mastersthesis", "phdthesis", "proceedings", "thesis"
+      ]
+    },
+    "source_conference_entry_types": {
+      "description": "Exact BibTeX entry types for conference papers.",
+      "used_by": ["slr_core.py: classify_phase1_source_type, classify_source_profile"],
+      "terms": ["conference", "conferencepaper", "inproceedings", "proceedings"]
+    },
+    "source_conference_signals": {
+      "description": "Metadata signals for source type: conference paper (NATO STO-MP meeting proceedings included).",
+      "used_by": ["slr_core.py: classify_phase1_source_type, classify_source_profile"],
+      "terms": ["conference*", "proceeding*", "sto-mp"]
+    },
+    "source_journal_signals": {
+      "description": "Metadata signals for source type: journal article. 'Materials Today: Proceedings' is a journal despite its name.",
+      "used_by": ["slr_core.py: classify_phase1_source_type, classify_source_profile"],
+      "terms": ["journal", "materials today: proceedings"]
+    },
+    "source_thesis_signals": {
+      "description": "Metadata signals for source type: thesis (whole word: 'hypothesis' does not count).",
+      "used_by": ["slr_core.py: classify_phase1_source_type, classify_source_profile"],
+      "terms": ["thesis", "dissertation*"]
+    },
+    "source_thesis_entry_types": {
+      "description": "Exact BibTeX entry types for theses.",
+      "used_by": ["slr_core.py: classify_phase1_source_type, classify_source_profile"],
+      "terms": ["mastersthesis", "phdthesis", "thesis"]
+    },
+    "source_chapter_entry_types": {
+      "description": "Exact BibTeX entry types for book chapters.",
+      "used_by": ["slr_core.py: classify_phase1_source_type"],
+      "terms": ["bookchapter", "incollection"]
+    },
+    "source_container_entry_types": {
+      "description": "Exact BibTeX entry types for whole books or proceedings volumes (possible containers).",
+      "used_by": ["slr_core.py: classify_phase1_source_type"],
+      "terms": ["book", "proceedings"]
+    },
+    "source_chapter_signals": {
+      "description": "Metadata signals that a book or proceedings record is a chapter, not the container.",
+      "used_by": ["slr_core.py: classify_phase1_source_type"],
+      "terms": ["chapter*"]
+    },
+    "source_whitepaper_signals": {
+      "description": "Metadata signals for an authoritative grey whitepaper (instead of a report).",
+      "used_by": ["slr_core.py: classify_phase1_source_type"],
+      "terms": ["white paper", "white-paper", "whitepaper*"]
+    },
+    "source_preprint_entry_types": {
+      "description": "Exact entry types for preprints and working papers.",
+      "used_by": ["slr_core.py: classify_phase1_source_type, classify_source_profile"],
+      "terms": ["preprint", "working_paper"]
+    },
+    "source_dataset_entry_types": {
+      "description": "Exact entry types for datasets.",
+      "used_by": ["slr_core.py: classify_phase1_source_type"],
+      "terms": ["data", "dataset"]
+    },
+    "source_peer_review_venue_signals": {
+      "description": "Venue words that make a preprint-signal record count as a published paper.",
+      "used_by": ["slr_core.py: classify_phase1_source_type"],
+      "terms": ["journal*", "conference*", "proceedings*", "workshop*"]
+    },
+    "source_academic_body_markers": {
+      "description": "Words on the first pages that mark a paper-like document when metadata is sparse.",
+      "used_by": ["slr_core.py: classify_phase1_source_type, classify_source_profile"],
+      "terms": ["abstract", "proceedings", "conference*", "journal*", "doi", "received", "accepted", "references"]
+    }
+  },
+  "combos": {
+    "cyber_anchor_combos": {
+      "description": "Word combinations that together form a cyber anchor; all words must occur.",
+      "used_by": ["phase1_screen_tka_v5_8.py: cyber anchor"],
+      "combos": [
+        ["threat", "cyber"], ["threat", "malware"], ["threat", "vulnerability"], ["threat", "exploit"],
+        ["threat", "phishing"], ["threat", "ransomware"], ["threat", "botnet"], ["threat", "intrusion"],
+        ["threat", "actor", "cyber"], ["threat", "actor", "security"], ["threat", "actor", "malware"],
+        ["attack", "network"], ["attack", "computer"], ["attack", "software"], ["attack", "web"],
+        ["attack", "cloud"], ["attack", "mobile"], ["attack", "iot"], ["attack", "ics"], ["attack", "scada"],
+        ["security", "network"], ["security", "computer"], ["security", "software"], ["security", "web"],
+        ["security", "cloud"], ["security", "mobile"], ["security", "iot"], ["security", "ics"],
+        ["security", "scada"], ["risk", "cyber"], ["risk", "cybersecurity"], ["risk", "cvss"], ["risk", "cve"],
+        ["risk", "vulnerability"], ["indicator", "compromise"], ["indicator", "attack"],
+        ["intelligence", "cyber"], ["intelligence", "malware"], ["intelligence", "threat", "security"],
+        ["intelligence", "threat", "cyber"]
+      ]
+    },
+    "cti_functional_combos": {
+      "description": "Word combinations that show functional CTI; count only with a cyber anchor.",
+      "used_by": ["phase1_screen_tka_v5_8.py: _has_cti_meaning_gate"],
+      "combos": [
+        ["attack pattern", "sharing"], ["attack pattern", "exchange"], ["attack pattern", "platform"],
+        ["threat actor", "profile"], ["threat actor", "intelligence"], ["threat actor", "sharing"],
+        ["malware", "intelligence", "sharing"], ["malware", "intelligence", "feed"],
+        ["malware", "intelligence", "source"], ["osint", "cyber"], ["osint", "threat"], ["osint", "malware"],
+        ["osint", "ioc"], ["osint", "ttp"], ["dark web", "threat intelligence"],
+        ["darknet", "threat intelligence"], ["dark web", "ioc"], ["darknet", "ioc"],
+        ["dark web", "threat actor"], ["darknet", "threat actor"]
+      ]
+    },
+    "non_cyber_exceptions": {
+      "description": "Combinations that cancel a non-cyber domain term.",
+      "used_by": ["phase1_screen_tka_v5_8.py: EX1 guardrail"],
+      "combos": [
+        ["military intelligence", "cyber"], ["military intelligence", "cyber warfare"],
+        ["criminal intelligence", "cybercrime"], ["criminal intelligence", "cyber attack"],
+        ["crowd intelligence", "cybersecurity"], ["crowd intelligence", "cyber threat"],
+        ["energy security", "scada"], ["energy security", "ics"], ["energy security", "ot"],
+        ["energy security", "cyber"], ["public health", "cyber intelligence"], ["supply chain", "software"],
+        ["supply chain", "cyber"], ["supply chain", "vulnerability"], ["supply chain", "malware"],
+        ["terrorism", "cyberterrorism"], ["terrorism", "cyber attack"]
+      ]
+    }
+  },
+  "weighted_cues": {
+    "description": "Keyword buckets with weights. Phase 2 adds the weights per passage; Phase 1 counts matches per screening group. RQ buckets count only in passages grounded in CTI (list cti_grounding). Exclusion buckets need no grounding.",
+    "used_by": [
+      "slr_core.py: phase2_classify_evidence_text, phase2_support_roles_for_text",
+      "phase1_screen_tka_v5_8.py: screening scores"
+    ],
+    "buckets": {
+      "s0_context": {
+        "rq_group": "s0",
+        "description": "Direct naming of CTI. Supports S0 evidence; not an RQ role.",
+        "weights": {"cyber threat intelligence": 7.0, "threat intelligence": 5.5, "cti": 3.0}
+      },
+      "exclusion_no_cti": {
+        "rq_group": "exclusion",
+        "description": "Statements that a passage has no CTI substance (EX2 pressure).",
+        "weights": {"no threat intelligence": 8.0}
+      },
+      "exclusion_input_only": {
+        "rq_group": "exclusion",
+        "description": "CTI used only as a dataset or input (EX3/EX2 pressure).",
+        "weights": {"only used as": 6.0, "dataset*": 2.5}
+      },
+      "exclusion_pure_tech": {
+        "rq_group": "exclusion",
+        "description": "Detection work without CTI contribution (EX3 pressure).",
+        "weights": {"phishing detection": 4.0, "malware detection": 4.0, "intrusion detection": 4.0}
+      },
+      "rq1_definition": {
+        "rq_group": "rq1",
+        "description": "Definitional and conceptual cues for RQ1.",
+        "weights": {
+          "defined as": 8.0, "is defined as": 8.0, "definition*": 6.0, "definitions*": 6.0, "refers to": 6.0,
+          "what is cyber threat intelligence": 8.0, "conceptualization*": 5.0, "conceptualisation*": 5.0,
+          "terminology*": 2.0, "threat data": 2.0, "threat information": 2.0, "object": 1.0, "purpose*": 1.0,
+          "scope": 1.0, "form": 1.0
+        }
+      },
+      "rq2_creation": {
+        "rq_group": "rq2",
+        "description": "Creation: collection, processing, analysis, production.",
+        "weights": {
+          "collection*": 4.5, "collect*": 3.5, "processing*": 4.0, "normalization*": 4.0,
+          "normalisation*": 4.0, "enrichment*": 4.0, "correlation*": 4.0, "analysis*": 4.0, "production*": 4.5,
+          "entity extraction": 5.0, "relation extraction": 5.0, "ttp extraction": 5.0, "attack mapping": 4.0,
+          "att&ck mapping": 4.0
+        }
+      },
+      "rq2_sharing": {
+        "rq_group": "rq2",
+        "description": "Sharing: exchange, dissemination, standards, trust, governance of sharing.",
+        "weights": {
+          "threat intelligence sharing": 7.0, "sharing*": 5.0, "exchange*": 4.5, "dissemination*": 4.5,
+          "stix": 2.5, "taxii": 2.5, "misp": 2.5, "tlp": 3.5, "isac": 4.0, "isao": 4.0, "trust": 2.0,
+          "access control": 2.0, "interoperability*": 3.5
+        }
+      },
+      "rq2_usage": {
+        "rq_group": "rq2",
+        "description": "Usage: consumers, operational use, decisions.",
+        "weights": {
+          "operationalization*": 4.5, "operationalisation*": 4.5, "used for": 3.5, "used by": 3.0,
+          "consume*": 3.5, "security operations": 4.0, "incident response": 5.0, "threat hunting": 5.0,
+          "detection engineering": 5.0, "risk management": 4.5, "vulnerability management": 4.5,
+          "decision support": 4.5, "situational awareness": 4.0, "triage": 3.5, "mitigation*": 3.5
+        }
+      },
+      "rq2_feedback": {
+        "rq_group": "rq2",
+        "description": "Feedback: validation, learning loops, recalibration.",
+        "weights": {
+          "feedback loop": 7.0, "feedback*": 5.0, "learning loop": 5.5, "validate*": 3.5, "validation*": 2.5,
+          "false positive": 2.5, "quality control": 2.5, "recalibration*": 3.5
+        }
+      },
+      "rq3_trend_mapping": {
+        "rq_group": "rq3",
+        "description": "Field evolution, trends, research agenda.",
+        "weights": {
+          "evolution*": 5.0, "trend": 4.5, "research agenda": 5.0, "future research": 4.0,
+          "state of the art": 4.5
+        }
+      },
+      "rq3_methods": {
+        "rq_group": "rq3",
+        "description": "Secondary studies and structuring methods.",
+        "weights": {
+          "survey": 5.0, "review": 4.0, "systematic literature review": 7.0, "mapping study": 6.0,
+          "bibliometric*": 5.0, "sok": 5.0, "taxonomy*": 4.0
+        }
+      },
+      "rq3_evaluation_benchmarks": {
+        "rq_group": "rq3",
+        "description": "Evaluation and benchmarking as field development.",
+        "weights": {"benchmark*": 4.0, "evaluation*": 3.5}
+      },
+      "rq3_ai_ml_llm": {
+        "rq_group": "rq3",
+        "description": "AI, ML, NLP, LLM and knowledge-graph shifts.",
+        "weights": {
+          "machine learning": 5.0, "deep learning": 5.0, "large language model": 5.5, "llm": 4.5,
+          "generative*": 3.0, "nlp": 3.5, "knowledge graph": 4.0
+        }
+      },
+      "rq3_standards_platforms": {
+        "rq_group": "rq3",
+        "description": "Standardization and ontologies as field development.",
+        "weights": {"ontology*": 3.5, "standardization*": 3.0, "standardisation*": 3.0}
+      },
+      "rq3_community_practice": {
+        "rq_group": "rq3",
+        "description": "Practitioner adoption and maturity.",
+        "weights": {"practitioner*": 3.5, "adoption*": 3.5, "maturity*": 2.0}
+      }
+    }
+  },
+  "phase1_screen_groups": {
+    "description": "Phase-1 title/keyword/abstract scores. Each group checks the listed cue buckets and lists (the same words as Phase 2) plus extra_terms that only make sense in abstracts.",
+    "used_by": ["phase1_screen_tka_v5_8.py: _build_phase1_semantic_scores, _build_phase1_screening_spans"],
+    "groups": {
+      "rq1_definition_score": {
+        "cue_buckets": ["rq1_definition"],
+        "extra_terms": [
+          "define", "conceptual", "concept", "taxonomy", "ontology", "what is", "meaning of",
+          "intelligence means", "actionable", "contextualized", "contextualised", "decision support"
+        ]
+      },
+      "rq2_process_score": {
+        "cue_buckets": ["rq2_creation", "rq2_sharing", "rq2_usage", "rq2_feedback"],
+        "extra_terms": [
+          "creation", "usage", "actionability", "lifecycle", "life cycle", "governance", "barrier", "artifact",
+          "platform", "standard"
+        ]
+      },
+      "rq3_mapping_score": {
+        "cue_buckets": [
+          "rq3_trend_mapping", "rq3_methods", "rq3_ai_ml_llm", "rq3_standards_platforms",
+          "rq3_community_practice", "rq3_evaluation_benchmarks"
+        ],
+        "extra_terms": ["systematic", "mapping", "trends", "future work", "dataset", "ai", "automation"]
+      },
+      "cti_centrality_score": {
+        "lists": ["cti_grounding"],
+        "extra_terms": []
+      },
+      "data_source_only_score": {
+        "cue_buckets": ["exclusion_input_only"],
+        "extra_terms": [
+          "data set", "feature", "features", "classifier", "classification", "model training", "training data",
+          "ground truth", "feed as input", "input signal", "blacklist", "rule source", "reputation feed",
+          "indicator feed", "commercial threat intelligence", "threat intelligence feeds"
+        ]
+      },
+      "background_only_score": {
+        "cue_buckets": ["exclusion_no_cti"],
+        "extra_terms": [
+          "motivation", "background", "context", "emerging threats", "cyber threats are increasing",
+          "threat landscape", "security challenges", "cybersecurity challenges", "case analysis"
+        ]
+      },
+      "pure_tech_score": {
+        "cue_buckets": ["exclusion_pure_tech"],
+        "extra_terms": [
+          "ids", "ddos detection", "anomaly detection", "classifier", "classification", "firewall",
+          "signature", "blacklist", "cvss", "vulnerability scoring", "risk scoring", "access control",
+          "blockchain", "deep learning"
+        ]
+      }
+    }
+  },
+  "section_headings": {
+    "description": "Heading words per section type, checked in this order; the first match wins. PDF headings must consist of the heading word (numbering and a trailing colon allowed); XML section titles match anywhere.",
+    "used_by": ["phase2_build_fulltext_chunks.py: classify_heading", "slr_core.py: _infer_xml_section_hint"],
+    "headings": {
+      "abstract": ["abstract", "front"],
+      "introduction": ["introduction"],
+      "related_work": ["related work", "related research", "literature review", "state of the art", "prior work"],
+      "background": ["background", "preliminaries", "preliminary", "foundations"],
+      "definition_concepts": [
+        "definition", "definitions", "concept", "concepts", "terminology", "cyber threat intelligence",
+        "threat intelligence"
+      ],
+      "method_framework": [
+        "method", "methods", "methodology", "framework", "model", "taxonomy", "architecture", "design",
+        "approach"
+      ],
+      "process_lifecycle": [
+        "process", "lifecycle", "life cycle", "intelligence cycle", "cycle", "sharing", "exchange", "usage",
+        "use", "evaluation", "evaluation & feedback", "feedback"
+      ],
+      "results": ["result", "results", "finding", "findings", "evaluation", "analysis"],
+      "future_work": [
+        "future work", "future research", "research agenda", "outlook", "open challenges", "open issues",
+        "future directions"
+      ],
+      "discussion": ["discussion", "limitation", "limitations", "implication", "implications"],
+      "conclusion": ["conclusion", "conclusions", "summary"],
+      "references": ["references", "bibliography"]
+    },
+    "structural": {
+      "description": "PDF only (phase2_build_fulltext_chunks.py). appendix: content after the reference list is chunked again (section_hint appendix). back_matter: acknowledgments, declarations and author notes are not chunked and do not count for page coverage; only recognised in the last 40 % of a document. Headings may be numbered or lettered and may carry a title after a separator (Appendix A: Questionnaire).",
+      "appendix": ["appendix", "appendices", "online appendix", "supplementary material", "supplementary materials", "supplemental material", "supplemental materials"],
+      "back_matter": [
+        "acknowledgment", "acknowledgments", "acknowledgement", "acknowledgements", "acknowledgment and disclaimer",
+        "funding", "funding information", "author contributions", "credit authorship contribution statement",
+        "declaration of competing interest", "declaration of interests", "conflict of interest", "conflicts of interest",
+        "competing interests", "data availability", "data availability statement", "ethics statement",
+        "ethical approval", "author biographies", "biographies", "about the authors", "authors", "vitae"
+      ]
+    }
+  },
+  "model_reference_groups": {
+    "description": "Phase 3 RQ2: sorts the names in models_referenced. Groups are checked in this order; the first group with a matching term wins, otherwise the fallback group.",
+    "used_by": ["phase3_extract_rq2_process_instances.py: _classify_models"],
+    "fallback": "platforms_tools",
+    "groups": {
+      "process_models": ["intelligence cycle", "lifecycle", "life cycle", "pipeline*", "workflow*"],
+      "threat_models": ["kill chain", "attack*", "diamond model", "@cti_knowledge_bases"],
+      "standards_formats": ["@cti_exchange_formats", "@cti_marking_protocols"],
+      "platforms_tools": ["@cti_sharing_platforms", "tip", "tips", "soar", "siem", "platform*"],
+      "ml_algorithms": ["random forest", "naive bayes", "svm", "neural*", "*bert", "roberta", "llm*", "machine learning"]
+    },
+    "process_model_types": {
+      "description": "Phase 3 RQ2: process_model_type from the names sorted into process_models. Checked in this order; no match gives implicit (phases described) or none.",
+      "used_by": ["phase3_extract_rq2_process_instances.py: postprocess"],
+      "types": {
+        "intelligence_cycle": ["intelligence cycle"],
+        "pipeline": ["pipeline*", "workflow*"]
+      }
+    }
+  },
+  "standard_release_dates": {
+    "description": "Phase 3 RQ3: official release dates of CTI standards. A year in an RQ3 claim that differs from the official date is annotated (standard_date_notes), never changed: the paper may refer to a draft or an earlier version.",
+    "used_by": ["phase3_extract_rq3_field_evolution.py: _standard_date_notes"],
+    "standards": [
+      {"name": "STIX 2.0", "date": "2017-07-19", "status": "OASIS Committee Specification 01", "source": "docs.oasis-open.org/cti/stix/v2.0/cs01"},
+      {"name": "TAXII 2.0", "date": "2017-07-19", "status": "OASIS Committee Specification 01", "source": "docs.oasis-open.org/cti/taxii/v2.0/cs01"},
+      {"name": "STIX 2.1", "date": "2021-06-10", "status": "OASIS Standard", "source": "docs.oasis-open.org/cti/stix/v2.1/os"},
+      {"name": "TAXII 2.1", "date": "2021-06-10", "status": "OASIS Standard", "source": "docs.oasis-open.org/cti/taxii/v2.1/os"},
+      {"name": "IODEF", "date": "2007-12", "status": "IETF RFC 5070 (IODEF v1; v2 = RFC 7970, 2016-11)", "source": "rfc-editor.org/rfc/rfc5070"}
+    ]
+  },
+  "label_routing": {
+    "description": "Maps internal labels (semantic query families, keyword buckets, support roles) to packet groups. The three rule sets serve different steps and are kept as they were; they are listed together so that they can be aligned deliberately.",
+    "gate_sections": {
+      "description": "phase2_fulltext_gate_v2_budgeted.py: a label containing any listed text adds the role. Roles from keyword matching are kept; an atom without roles is general.",
+      "used_by": ["phase2_fulltext_gate_v2_budgeted.py: atom_roles", "compare_semantic_retrieval_configs.py"],
+      "rules": [
+        {
+          "contains": ["rq1", "definition"],
+          "role": "rq1_definition"
+        },
+        {
+          "contains": ["rq2_creation"],
+          "role": "rq2_creation"
+        },
+        {
+          "contains": ["rq2_sharing"],
+          "role": "rq2_sharing"
+        },
+        {
+          "contains": ["rq2_usage"],
+          "role": "rq2_usage"
+        },
+        {
+          "contains": ["rq2_feedback"],
+          "role": "rq2_feedback"
+        },
+        {
+          "contains": ["rq3"],
+          "role": "rq3_field"
+        },
+        {
+          "contains": ["excl", "audit"],
+          "role": "exclusion"
+        }
+      ]
+    },
+    "atom_quota_groups": {
+      "description": "phase2_build_evidence_atoms.py: the first rule that matches any label decides the quota group; otherwise general.",
+      "used_by": ["phase2_build_evidence_atoms.py: atom_group"],
+      "rules": [
+        {
+          "equals": ["cti_context", "support"],
+          "group": "support"
+        },
+        {
+          "contains": ["rq2"],
+          "group": "rq2"
+        },
+        {
+          "contains": ["rq3"],
+          "group": "rq3"
+        },
+        {
+          "contains": ["rq1", "definition"],
+          "group": "rq1"
+        },
+        {
+          "contains": ["exclusion", "audit", "background", "input_only"],
+          "equals": ["s0", "s0_context"],
+          "group": "audit"
+        }
+      ]
+    },
+    "phase3_tracks": {
+      "description": "phase3_rq_common.py: an atom enters a Phase-3 packet when any label contains or equals a listed text.",
+      "used_by": ["phase3_rq_common.py: atom_relevant_for_track"],
+      "tracks": {
+        "rq1": {
+          "contains": ["rq1", "definition", "boundary"],
+          "equals": ["rq1_rq2_bridge", "rq1_rq3_bridge"]
+        },
+        "rq2": {
+          "contains": ["rq2", "process", "governance"],
+          "equals": ["rq1_rq2_bridge", "rq2_rq3_bridge"]
+        },
+        "rq3": {
+          "contains": ["rq3", "trend", "method", "ai_ml"],
+          "equals": ["rq1_rq3_bridge", "rq2_rq3_bridge"]
+        }
+      }
+    }
+  },
+  "prompt_examples": {
+    "description": "Examples named in the model prompts, written as they appear there. Each example must be a term of the list in member_of, so the prompt never names an example that the local checks would not accept (term_lists_selftest.py checks this).",
+    "cyber_anchors": {
+      "member_of": "cyber_domain_anchors",
+      "used_by": ["phase1_screen_tka_v5_8.py: SYSTEM_PROMPT", "phase2_fulltext_gate_v2_budgeted.py: SYSTEM_PROMPT"],
+      "examples": ["cyber", "cybersecurity", "information security", "network security", "malware", "vulnerability", "incident response", "SOC", "SIEM", "threat hunting", "IoC", "TTP", "STIX", "TAXII", "MISP"]
+    },
+    "cti_standards": {
+      "member_of": "cti_standards_formats",
+      "used_by": ["phase1_screen_tka_v5_8.py: SYSTEM_PROMPT", "phase2_fulltext_gate_v2_budgeted.py: SYSTEM_PROMPT"],
+      "examples": ["STIX", "TAXII", "MISP", "OpenIOC", "CybOX"]
+    },
+    "communities": {
+      "member_of": "rq3_community_markers",
+      "used_by": ["phase3_extract_rq3_field_evolution.py: SYSTEM_PROMPT"],
+      "examples": ["ISACs", "ISAOs", "CERTs", "CSIRTs"]
+    }
+  },
+  "changelog": [
+    {
+      "version": "1.0",
+      "date": "2026-10-18",
+      "change": "All word lists moved into this file from slr_core.py, the Phase-1 screener, the chunk builder and the Phase-3 extractors; diverging copies replaced by the newest version (Phase-1 CTI centrality, Phase-2 passage grounding and the Phase-3 RQ3 filter use cti_grounding; one heading list). Source-type signals and entry types, RQ2 process model types and the Phase-1 spelled-out CTI forms added. 'first' replaced by first.org and 'forum of incident response'; 'thesis' matches as a word; non-cyber phrases (food security etc.) are removed before cyber-combo matching.",
+      "reason": "One editable source, so Phase 1, 2 and 3 cannot check against different vocabularies; the fixes were found while aligning the copies.",
+      "effect_type": ["normalization", "recall", "source_classification"],
+      "measured_effect": "2,921 sentences and 20 synthetic records: RQ1 classification unchanged; the RQ3 filter keeps 1,074 instead of 763 sentences (the same set as Phase-2 grounding); 'first' and 'hypothesis' no longer misclassify the source type; a food-security record can be EX1 again. Phase-1 dry run (14 records): unchanged.",
+      "lists_sha256": "902ff8f83415398693f90dbb4ffaa6ee189c212dd139f1bf70004c96a6975a82"
+    },
+    {
+      "version": "1.1",
+      "date": "2026-10-19",
+      "change": "New list cti_names_in_title: the CTI names and synonyms (cti_full_names, cti_short_names, cti_acronyms, cti_related_names) plus 'threat intel'.",
+      "reason": "Phase-1 S7_hidden_cti_flag follows protocol S2 (CTI work whose title does not name CTI) and is derived instead of judged by the model (external review of 18.10.).",
+      "effect_type": ["normalization"],
+      "measured_effect": "Phase-1 dry run (14 records): S7 true for one record whose title names no CTI term while the abstract describes CTI as core; decisions and routing unchanged.",
+      "lists_sha256": "7264a53badeeee1d8dbd34460f301b2b569ba70f68e9629da5fb70b0e2dfb27c"
+    },
+    {
+      "version": "1.2",
+      "date": "2026-10-27",
+      "change": "section_headings.structural (appendix, back_matter) for the PDF chunker v2; standard_release_dates (STIX/TAXII 2.0 and 2.1, IODEF) for RQ3 date annotations; the heading types themselves are unchanged.",
+      "reason": "Pilot-24 review (rc4 package): appendices after the reference list were lost (00027, 00445, 00538) and acknowledgments/author notes were chunked as body text.",
+      "effect_type": [
+        "recall",
+        "precision"
+      ],
+      "measured_effect": "Offline on the 24 pilot PDFs: appendix chunks for 00027 (p14-15), 00445 (p13-15), 00538 (p14-16), 06628 (p19); acknowledgments, declarations and author biographies no longer in chunks; no other text lost (sentence-shingle diff old vs new chunks). RQ3: 01791 'STIX 2.1 ... 2017' is annotated with the OASIS date 2021-06-10.",
+      "lists_sha256": "0298c1c320c5f37977e45dd47cd14e2b3f58f60ab123798fb88dd10c2dc32ad4"
+    }
+  ]
+}

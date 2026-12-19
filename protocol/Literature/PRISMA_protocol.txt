@@ -1,0 +1,164 @@
+Ja. Mit deinen vier Klarstellungen und den Dateien ergibt sich jetzt eine wesentlich sauberere Rekonstruktion.
+
+**1) Ja: 16.379 ist die richtige Startzahl.** Ich habe das unabhängig vom Excel direkt im Rohartefakt geprüft: `zotero_30032026_RIS.ris` enthält **exakt 16.379 RIS-Records**. Damit ist die vom Review genannte Zahl 24.134 **nicht** die PRISMA-Startzahl; sie stammt offenbar aus der Addition mehrerer Suchansätze/Zeilen, die nicht alle als tatsächlich exportierte Records behandelt werden dürfen. Der Review hatte genau diese nicht abgestimmten Zahlen beanstandet. CTIpedia_Review_Vorlaeufig
+
+**2) Deine Zotero-Deduplikation ist ebenfalls exakt bestätigt.** `zotero_02042026_RIS.ris` enthält **16.362 Records**. Damit:
+
+\[
+16{,}379 - 17 = 16{,}362
+\]
+
+Also **17 manuell in Zotero zusammengeführte Dubletten**.
+
+**3) Bei ASReview ist jetzt auch klar, welcher der mehreren Versuche wahrscheinlich der produktive Lauf war.** Die drei vorhandenen Outputs enthalten:
+
+| ASReview-Artefakt | Records | Interpretation |
+|---|---:|---|
+| `02042026_dedup.ris` | 8.963 | alternativer Dedup-Ansatz |
+| `dataset_dedup_02.ris` | **9.008** | **sehr wahrscheinlich tatsächlich weiterverwendeter Output** |
+| `dataset_dedup_exact.ris` | 8.652 | alternativer/exakter Ansatz |
+
+Der Grund, warum ich `dataset_dedup_02.ris` jetzt als produktiven Pfad ansehe, ist die folgende Stufe.
+
+**4) Rayyan ist bestätigt als ausschließlich manuelle Deduplikation.** Die beiden kleinen Rayyan-Exporte enthalten denselben Satz von **exakt 1.017 eindeutigen Records** – einmal als BibTeX, einmal als CSV. Das sind also nicht zwei verschiedene Mengen, sondern zwei Exportformate derselben manuellen Dublettenmenge.
+
+Damit lautet die Hauptkette:
+
+\[
+16{,}379
+\overset{\text{Zotero manual dedup }17}{\longrightarrow}
+16{,}362
+\]
+
+\[
+16{,}362
+\overset{\text{ASReview automatic dedup}}{\longrightarrow}
+9{,}008
+\]
+
+also:
+
+\[
+16{,}362 - 9{,}008
+=
+\boxed{7{,}354}
+\]
+
+**automatisch durch ASReview entfernte Dubletten**.
+
+Anschließend:
+
+\[
+9{,}008
+\overset{\text{Rayyan manual dedup}}{\longrightarrow}
+7{,}991
+\]
+
+mit:
+
+\[
+9{,}008 - 1{,}017
+=
+\boxed{7{,}991}
+\]
+
+Damit haben wir zunächst:
+
+| PRISMA-Stufe | n |
+|---|---:|
+| Records identified/exported | **16.379** |
+| Duplicates removed manually in Zotero | **17** |
+| Records entering ASReview deduplication | **16.362** |
+| Duplicates removed automatically by ASReview | **7.354** |
+| Records after ASReview | **9.008** |
+| Additional duplicates removed manually in Rayyan | **1.017** |
+| Records after Rayyan | **7.991** |
+
+## Es bleibt genau **eine** kleine Differenz
+
+`updated_v1.bib` enthält:
+
+- **7.990 echte Literatureinträge**
+- plus einen `@Comment{jabref-meta: databaseType:bibtex;}`
+
+Der Kommentar ist natürlich **kein Record**.
+
+Damit haben wir zwischen:
+
+\[
+7{,}991\ \text{nach Rayyan}
+\]
+
+und
+
+\[
+7{,}990\ \text{in updated\_v1.bib}
+\]
+
+genau:
+
+\[
+\boxed{1\ Record}
+\]
+
+Differenz.
+
+**Das dürfen wir nicht einfach wegignorieren.**
+
+Meine einzige Rückfrage an dich an dieser Stelle ist daher:
+
+> **Hast du nach dem Rayyan-Export noch genau einen Datensatz in Zotero/JabRef gelöscht oder mit einem anderen Eintrag zusammengeführt?**
+
+Das kann auch etwas völlig Banales gewesen sein – eine einzelne weitere Dublette, ein kaputter Record oder ähnliches. Aber für PRISMA müssen wir wissen, was mit diesem einen Record passiert ist.
+
+---
+
+## Und danach gibt es noch eine zweite, separate Stufe
+
+Das ist wichtig: Dein BibTeX-Korpus hat **7.990** Publikationen, der aktuelle `phase1_master...jsonl` aber **7.946 Records**.
+
+Also:
+
+\[
+7{,}990 - 7{,}946 = 44
+\]
+
+Diese **44 dürfen wir nicht mit Rayyan vermischen**.
+
+Das ist offenbar die nachgelagerte Pipeline-/Phase-0-Deduplikation bzw. Normalisierung. Genau diese Stufe müssen wir als Nächstes anhand der Dedup-Audits rekonstruieren:
+
+\[
+7{,}990
+\rightarrow
+7{,}946
+\]
+
+Erst dann ist der komplette PRISMA-Dedup-Block wirklich geschlossen.
+
+### Der aktuelle Stand ist damit
+
+\[
+\boxed{
+16{,}379
+\rightarrow
+16{,}362
+\rightarrow
+9{,}008
+\rightarrow
+7{,}991
+\rightarrow
+7{,}990
+\rightarrow
+7{,}946
+}
+\]
+
+mit bereits eindeutig erklärten Verlusten von:
+
+- **17** = manuelle Zotero-Dubletten
+- **7.354** = automatische ASReview-Dubletten
+- **1.017** = manuelle Rayyan-Dubletten
+- **1** = **noch zu klären**
+- **44** = **Pipeline-/Phase-0-Stufe noch exakt zu rekonstruieren**
+
+Das ist schon erheblich besser als die bisherige PRISMA-Darstellung: **16.379 als tatsächlicher Ausgangspunkt ist jetzt artefaktseitig belegt, und ASReview sowie Rayyan lassen sich erstmals sauber quantitativ voneinander trennen.**

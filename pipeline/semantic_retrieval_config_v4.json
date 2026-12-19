@@ -1,0 +1,1138 @@
+{
+  "config_version": "ctipedia_semantic_retrieval_v4_1_rc4",
+  "description": "RQ-balanced complete-fulltext semantic retrieval configuration. v3 adds structured query IDs/types/weights, family-size-resistant typed aggregation, CTI context support, RQ2 process-relation retrieval, RQ3 maturity and cross-RQ relation retrieval, score-bounded rescue, post-cap coverage invariants, balanced structural anchors, configurable reranker calibration, and auditable provenance.",
+  "ranking": {
+    "lexical_weight": 0.25,
+    "dense_weight": 0.6,
+    "section_weight": 0.1,
+    "anchor_weight": 0.05,
+    "base_score_weight_after_rerank": 0.35,
+    "cross_encoder_weight": 0.65,
+    "raw_top_k_per_family": 80,
+    "final_top_k_per_family": 12,
+    "context_neighbors": 1,
+    "minimum_candidates_by_group": {
+      "rq1": 8,
+      "rq2": 16,
+      "rq3": 12,
+      "audit": 6,
+      "support": 5
+    },
+    "middle_rescue": {
+      "enabled": true,
+      "minimum_document_pages": 12,
+      "middle_start_fraction": 0.2,
+      "middle_end_fraction": 0.8,
+      "minimum_middle_candidates_by_group": {
+        "rq1": 2,
+        "rq2": 4,
+        "rq3": 3,
+        "audit": 1,
+        "support": 1
+      },
+      "minimum_base_score": 0.1,
+      "first_pages_concentration_threshold": 0.8,
+      "minimum_content_score": 0.04
+    },
+    "structural_anchors": {
+      "include_first_pages": 4,
+      "include_last_pages": 2,
+      "max_anchor_chunks_per_page": 1,
+      "priority_sections": [
+        "abstract",
+        "definition_concepts",
+        "process_lifecycle",
+        "method_framework",
+        "related_work",
+        "discussion",
+        "conclusion"
+      ],
+      "max_priority_section_chunks": 8,
+      "max_priority_chunks_per_section": 2,
+      "balanced_across_sections": true
+    },
+    "section_scores": {
+      "definition_concepts": 1,
+      "process_lifecycle": 1,
+      "abstract": 0.9,
+      "introduction": 0.7,
+      "background": 0.6,
+      "related_work": 0.7,
+      "method_framework": 0.8,
+      "results": 0.75,
+      "discussion": 0.85,
+      "conclusion": 0.8,
+      "future_work": 0.75,
+      "references": 0,
+      "appendix": 0.6,
+      "back_matter": 0,
+      "unknown": 0.3
+    },
+    "selection_thresholds": {
+      "minimum_final_score": 0.08,
+      "relative_to_family_best": 0.35,
+      "max_families_per_chunk": 6,
+      "minimum_content_score_by_group": {
+        "rq1": 0.04,
+        "rq2": 0.04,
+        "rq3": 0.04,
+        "audit": 0.035,
+        "support": 0.04
+      }
+    },
+    "family_aggregation": {
+      "strategy": "typed_top2_blend",
+      "question_weight": 0.5,
+      "statement_weight": 0.5,
+      "within_type_top1_weight": 0.7,
+      "within_type_top2_weight": 0.3,
+      "fallback_to_available_type": true
+    },
+    "reranker_calibration": {
+      "score_transform": "robust_sigmoid",
+      "robust_sigmoid_note": "rc4: sigmoid((raw - median) / s) with s from the 10th-90th percentile spread of the record's raw cross-encoder scores (p10 -> 0.1, p90 -> 0.9). Plain sigmoid saturated in 22 of 24 pilot records (>= 80 % of probabilities <= 0.01 or >= 0.99), so the 0.65 cross-encoder weight made the final score almost binary.",
+      "auto_identity_range_min": 0,
+      "auto_identity_range_max": 1,
+      "saturation_low": 0.01,
+      "saturation_high": 0.99,
+      "saturation_warning_fraction": 0.8,
+      "store_distribution": true
+    },
+    "group_rescue": {
+      "on_shortfall": "review_required",
+      "minimum_content_score_by_group": {
+        "rq1": 0.04,
+        "rq2": 0.04,
+        "rq3": 0.04,
+        "audit": 0.035,
+        "support": 0.04
+      }
+    },
+    "context_support": {
+      "enabled": true,
+      "family": "cti_context",
+      "same_chunk_bonus_weight": 0.08,
+      "neighbor_bonus_weight": 0.04,
+      "document_centrality_bonus_weight": 0.03,
+      "minimum_context_score_for_bonus": 0.05,
+      "apply_to_groups": [
+        "rq1",
+        "rq2",
+        "rq3"
+      ],
+      "broad_families": [
+        "rq2_feedback",
+        "rq2_process_relations",
+        "rq3_methods_evaluation",
+        "rq3_field_maturity",
+        "rq3_definition_process_relation"
+      ]
+    },
+    "coverage_policy": {
+      "description": "rc4 (pilot 24: 00348 lost the MISP synchronisation protocol, C00025-C00034; 02092 sections 5.3-5.6). A record with at most full_inclusion_max_chunks chunks keeps all of them as candidates (scores still rank and label them); longer records keep at least one candidate per content page and no run of more than max_unselected_run chunks without a candidate. Group minima count against the chunks the record has.",
+      "full_inclusion_max_chunks": 120,
+      "page_coverage_rescue": true,
+      "max_unselected_run": 4
+    },
+    "cap_policy": {
+      "mandatory_selection_reasons": [
+        "structural_anchor",
+        "priority_section_anchor",
+        "group_minimum_rescue",
+        "middle_document_rescue",
+        "full_document_inclusion",
+        "page_coverage_rescue",
+        "gap_rescue",
+        "reviewer_added"
+      ],
+      "allow_mandatory_overflow": true,
+      "validate_coverage_after_cap": true,
+      "reserve_context_neighbors_after_mandatory": true
+    },
+    "atom_selection": {
+      "quotas": {
+        "rq1": 22,
+        "rq2": 42,
+        "rq3": 32,
+        "audit": 14,
+        "support": 10
+      },
+      "support_output_role": "general"
+    }
+  },
+  "query_profiles": {
+    "phase2": [
+      "rq1_explicit_definition",
+      "rq1_implicit_definition",
+      "rq1_intelligence_meaning",
+      "rq1_boundary",
+      "rq2_creation",
+      "rq2_sharing",
+      "rq2_usage",
+      "rq2_feedback",
+      "rq2_process_relations",
+      "rq2_governance_barriers",
+      "rq3_survey_mapping",
+      "rq3_field_maturity",
+      "rq3_definition_process_relation",
+      "rq3_ai_ml_llm",
+      "rq3_standards_platforms",
+      "rq3_methods_evaluation",
+      "cti_context",
+      "exclusion_cti_input_only",
+      "exclusion_background_only",
+      "exclusion_pure_tech"
+    ],
+    "phase3_rq1": [
+      "rq1_explicit_definition",
+      "rq1_implicit_definition",
+      "rq1_intelligence_meaning",
+      "rq1_boundary"
+    ],
+    "phase3_rq2": [
+      "rq2_creation",
+      "rq2_sharing",
+      "rq2_usage",
+      "rq2_feedback",
+      "rq2_process_relations",
+      "rq2_governance_barriers"
+    ],
+    "phase3_rq3": [
+      "rq3_survey_mapping",
+      "rq3_field_maturity",
+      "rq3_definition_process_relation",
+      "rq3_ai_ml_llm",
+      "rq3_standards_platforms",
+      "rq3_methods_evaluation"
+    ]
+  },
+  "query_families": {
+    "rq1_explicit_definition": {
+      "rq_group": "rq1",
+      "description": "Explicit author or cited definitions of CTI. Mixed question anchors (reranker) and statement exemplars (dense/lexical).",
+      "queries": [
+        {
+          "query_id": "rq1_explicit_definition_q01",
+          "type": "question",
+          "text": "How does the paper explicitly define cyber threat intelligence or threat intelligence?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq1_explicit_definition_q02",
+          "type": "question",
+          "text": "Where do the authors state that CTI is defined as a specific object, product, process, capability, or form of knowledge?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq1_explicit_definition_q03",
+          "type": "question",
+          "text": "What exact definitional statement explains what cyber threat intelligence is?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq1_explicit_definition_s01",
+          "type": "statement",
+          "text": "Threat intelligence is evidence-based knowledge, including context, mechanisms, indicators, implications and actionable advice, about an existing or emerging menace or hazard that can be used to inform decisions regarding the response to that menace or hazard.",
+          "weight": 0.82,
+          "source": "canonical_example"
+        },
+        {
+          "query_id": "rq1_explicit_definition_s02",
+          "type": "statement",
+          "text": "We define cyber threat intelligence as the collection, analysis, and dissemination of information about threats and threat actors that supports security decisions.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq1_explicit_definition_s03",
+          "type": "statement",
+          "text": "Cyber threat intelligence is defined as the set of data collected, assessed and applied regarding security threats, threat actors, exploits, malware, vulnerabilities and compromise indicators.",
+          "weight": 0.82,
+          "source": "canonical_example"
+        }
+      ]
+    },
+    "rq1_implicit_definition": {
+      "rq_group": "rq1",
+      "description": "Strong implicit conceptualization containing object plus purpose, form, context, or process link.",
+      "queries": [
+        {
+          "query_id": "rq1_implicit_definition_q01",
+          "type": "question",
+          "text": "Where is CTI described as data, information, knowledge, intelligence product, process, capability, service, representation, collection, or analysis?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq1_implicit_definition_q02",
+          "type": "question",
+          "text": "What object and purpose of CTI are described even without an explicit definition marker?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq1_implicit_definition_q03",
+          "type": "question",
+          "text": "How does the text functionally explain what cyber threat intelligence consists of and what it is used for?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq1_implicit_definition_s01",
+          "type": "statement",
+          "text": "Cyber threat intelligence is information about threats, threat actors, and attack methods that organizations collect and analyze in order to prepare for, prevent, detect, and respond to cyber attacks.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq1_implicit_definition_s02",
+          "type": "statement",
+          "text": "Threat intelligence consists of indicators of compromise, threat reports, and data feeds that defenders use to anticipate attacks and improve detection, response, and situational awareness.",
+          "weight": 0.9,
+          "source": "prototypical"
+        }
+      ]
+    },
+    "rq1_intelligence_meaning": {
+      "rq_group": "rq1",
+      "description": "Underlying meaning of intelligence and transformation from data or information to intelligence.",
+      "queries": [
+        {
+          "query_id": "rq1_intelligence_meaning_q01",
+          "type": "question",
+          "text": "What makes threat data or threat information become intelligence in this paper?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq1_intelligence_meaning_q02",
+          "type": "question",
+          "text": "Where are contextualization, validation, interpretation, analytic judgment, relevance, timeliness, consumer fit, or decision support presented as necessary for intelligence?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq1_intelligence_meaning_q03",
+          "type": "question",
+          "text": "Does the paper distinguish human analytic judgment, automated inference, and hybrid human-machine intelligence production?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq1_intelligence_meaning_q04",
+          "type": "question",
+          "text": "Where is intelligence framed as a product, process, capability, service, or decision-relevant knowledge?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq1_intelligence_meaning_s01",
+          "type": "statement",
+          "text": "Raw threat data becomes intelligence only after collection, processing, analysis, contextualization, and interpretation for a consumer.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq1_intelligence_meaning_s02",
+          "type": "statement",
+          "text": "Intelligence is timely, actionable, and relevant knowledge about an operating environment that decision makers consume; analysts apply structured analytic techniques, hypothesis evaluation, and judgment to produce finished intelligence.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq1_intelligence_meaning_s03",
+          "type": "statement",
+          "text": "The intelligence cycle comprises direction, collection, processing, analysis, and dissemination, and anticipates or forecasts emerging threats to support decisions.",
+          "weight": 0.9,
+          "source": "prototypical"
+        }
+      ]
+    },
+    "rq1_boundary": {
+      "rq_group": "rq1",
+      "description": "Conceptual boundaries and contrasts, including DIKW hierarchy and passive versus active collection.",
+      "queries": [
+        {
+          "query_id": "rq1_boundary_q01",
+          "type": "question",
+          "text": "How does the paper distinguish threat data, threat information, threat knowledge, and threat intelligence?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq1_boundary_q02",
+          "type": "question",
+          "text": "Where is CTI delimited from raw indicators, OSINT, security analytics, detection rules, feeds, or competitive intelligence?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq1_boundary_q03",
+          "type": "question",
+          "text": "Where does the paper argue that intelligence is more than indicators, raw data, automated output, or generic security information?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq1_boundary_s01",
+          "type": "statement",
+          "text": "Without context, analysis, and interpretation, threat feeds and indicators of compromise remain merely data or information, not intelligence.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq1_boundary_s02",
+          "type": "statement",
+          "text": "Data, information, knowledge, intelligence, and wisdom are distinguished as related but different concepts, and passive threat intelligence is contrasted with active collection such as threat hunting.",
+          "weight": 0.9,
+          "source": "prototypical"
+        }
+      ]
+    },
+    "rq2_creation": {
+      "rq_group": "rq2",
+      "description": "Collection, processing, analysis, production, and transformation. Facet anchors added for sources, enrichment, production, and NLP-based extraction.",
+      "queries": [
+        {
+          "query_id": "rq2_creation_q01",
+          "type": "question",
+          "text": "How is CTI collected, created, processed, enriched, correlated, analyzed, validated, contextualized, or produced?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq2_creation_q02",
+          "type": "question",
+          "text": "What triggers, input sources, transformation activities, actors, tools, and output artifacts form the CTI creation process?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq2_creation_q03",
+          "type": "question",
+          "text": "How are observations or threat data transformed into decision-relevant intelligence products?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq2_creation_s01",
+          "type": "statement",
+          "text": "Threat data is collected from telemetry, logs, network sensors, honeypots, sandbox analysis, malware samples, OSINT, dark web sources, incident reports, and vendor feeds.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq2_creation_s02",
+          "type": "statement",
+          "text": "Collected observations are filtered, normalized, enriched, correlated, aggregated, and validated before analysis and prioritization.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq2_creation_s03",
+          "type": "statement",
+          "text": "Analysts or automated pipelines produce intelligence reports, indicators of compromise, TTP mappings, threat actor profiles, and STIX objects from analyzed threat data.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq2_creation_s04",
+          "type": "statement",
+          "text": "Named entity recognition, relation extraction, and text mining transform unstructured threat reports into structured threat intelligence.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq2_creation_s05",
+          "type": "statement",
+          "text": "Intelligence requirements, priority intelligence requirements, strategic questions, or decision needs direct collection and analysis.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq2_creation_s06",
+          "type": "statement",
+          "text": "Analysts transform observations and source material into intelligence products that are disseminated to defined consumers.",
+          "weight": 0.9,
+          "source": "prototypical"
+        }
+      ]
+    },
+    "rq2_sharing": {
+      "rq_group": "rq2",
+      "description": "Dissemination, exchange, standards, trust, and sharing mechanisms, with concrete mechanism vocabulary.",
+      "queries": [
+        {
+          "query_id": "rq2_sharing_q01",
+          "type": "question",
+          "text": "How is CTI shared, exchanged, disseminated, standardized, governed, or trusted?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq2_sharing_q02",
+          "type": "question",
+          "text": "Which actors, platforms, standards, channels, agreements, and access controls enable intelligence exchange?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq2_sharing_q03",
+          "type": "question",
+          "text": "Which CTI artifacts are shared and under what trust, provenance, privacy, or quality conditions?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq2_sharing_s01",
+          "type": "statement",
+          "text": "Organizations exchange threat intelligence through standards and platforms such as STIX, TAXII, CybOX, OpenIOC, MISP, and threat intelligence platforms.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq2_sharing_s02",
+          "type": "statement",
+          "text": "CTI is disseminated via ISACs, CERTs, CSIRTs, sharing communities, feed subscriptions, mailing lists, repositories, and trusted peer groups.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq2_sharing_s03",
+          "type": "statement",
+          "text": "Sharing agreements, TLP markings, anonymization, access control, and confidence signaling govern how intelligence is distributed between organizations.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq2_sharing_s04",
+          "type": "statement",
+          "text": "Structured, machine-readable formats improve interoperability and enable peers to describe, report, and exchange threat information.",
+          "weight": 0.9,
+          "source": "prototypical"
+        }
+      ]
+    },
+    "rq2_usage": {
+      "rq_group": "rq2",
+      "description": "Consumption, operationalization, decisions, actions, and outcomes.",
+      "queries": [
+        {
+          "query_id": "rq2_usage_q01",
+          "type": "question",
+          "text": "How is CTI used for detection, hunting, incident response, vulnerability management, risk management, situational awareness, or decision-making?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq2_usage_q02",
+          "type": "question",
+          "text": "Who consumes CTI and what decisions, defensive actions, prioritization, or operational outcomes follow?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq2_usage_q03",
+          "type": "question",
+          "text": "How does intelligence become actionable in operational, tactical, or strategic practice?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq2_usage_s01",
+          "type": "statement",
+          "text": "SOC analysts, incident responders, and threat hunters use threat intelligence to detect, prioritize, investigate, attribute, mitigate, and respond to attacks.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq2_usage_s02",
+          "type": "statement",
+          "text": "Threat intelligence feeds are integrated into SIEM systems, intrusion detection, firewalls, and detection rules to alert on or block malicious activity.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq2_usage_s03",
+          "type": "statement",
+          "text": "Executives, managers, and risk owners use strategic threat intelligence for decision support, risk management, prioritization, and situational awareness.",
+          "weight": 0.9,
+          "source": "prototypical"
+        }
+      ]
+    },
+    "rq2_feedback": {
+      "rq_group": "rq2",
+      "description": "Feedback, learning, correction, re-evaluation, and return flows, including sightings, revocation or retraction, requirements updates, and model retraining.",
+      "queries": [
+        {
+          "query_id": "rq2_feedback_q01",
+          "type": "question",
+          "text": "How do operational results, detection outcomes, incidents, or consumer experience feed back into earlier CTI collection, analysis, production, sharing, or use?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq2_feedback_q02",
+          "type": "question",
+          "text": "Where are earlier intelligence assumptions, assessments, requirements, or hypotheses revised based on subsequent evidence or outcomes?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq2_feedback_q03",
+          "type": "question",
+          "text": "How are CTI products corrected, enriched, revoked, rescored, revalidated, reshared, or used to update rules, models, or processes?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq2_feedback_q04",
+          "type": "question",
+          "text": "Where does evaluation create a return flow that changes the intelligence cycle or the production process?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq2_feedback_q05",
+          "type": "question",
+          "text": "Where are lessons learned or post-incident observations used to adapt future intelligence requirements or analytical assumptions?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq2_feedback_s01",
+          "type": "statement",
+          "text": "Sightings, false positive reports, and detection outcomes are fed back to re-score, revoke, retract, correct, enrich, or expire shared indicators and intelligence objects as new evidence emerges or information becomes outdated.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq2_feedback_s02",
+          "type": "statement",
+          "text": "Lessons learned from incidents and operations update intelligence requirements, collection priorities, source reputation, and analytical assumptions.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq2_feedback_s03",
+          "type": "statement",
+          "text": "Consumer feedback, analyst validation, and evaluation results are used to retrain models, update detection rules, revise hypotheses, and improve the intelligence production process.",
+          "weight": 0.9,
+          "source": "prototypical"
+        }
+      ]
+    },
+    "rq2_governance_barriers": {
+      "rq_group": "rq2",
+      "description": "Governance, quality, barriers, incentives, privacy, interoperability, and trust.",
+      "queries": [
+        {
+          "query_id": "rq2_governance_barriers_q01",
+          "type": "question",
+          "text": "What barriers affect CTI creation, sharing, or use, including poor quality, lack of context, legal constraints, confidentiality, information overload, false positives, timeliness, or skill gaps?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq2_governance_barriers_q02",
+          "type": "question",
+          "text": "What governance mechanisms such as TLP, anonymization, access control, sharing agreements, provenance, confidence signaling, quality control, standards, or incentives are described?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq2_governance_barriers_q03",
+          "type": "question",
+          "text": "How do trust, governance, and quality conditions shape the CTI production and sharing process?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq2_governance_barriers_s01",
+          "type": "statement",
+          "text": "Organizations hesitate to share threat intelligence because of privacy, confidentiality, liability, legal constraints, competitive disadvantage, lack of incentives, and fear of reputational damage.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq2_governance_barriers_s02",
+          "type": "statement",
+          "text": "Poor data quality, missing context, information overload, false positives, cognitive load, and outdated or untimely indicators limit the value of threat intelligence.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq2_governance_barriers_s03",
+          "type": "statement",
+          "text": "Trust between sharing partners, source verification, provenance, and confidence scoring determine whether shared intelligence is accepted and used.",
+          "weight": 0.9,
+          "source": "prototypical"
+        }
+      ]
+    },
+    "rq3_survey_mapping": {
+      "rq_group": "rq3",
+      "description": "Surveys, reviews, taxonomies, field trends, thematic evolution, and explicit claims that field shifts change CTI definitions or processes.",
+      "queries": [
+        {
+          "query_id": "rq3_survey_mapping_q01",
+          "type": "question",
+          "text": "Does the paper map CTI research trends, themes, communities, research gaps, or historical development?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq3_survey_mapping_q02",
+          "type": "question",
+          "text": "What changes in CTI topics, practices, methods, or research priorities over time are described?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq3_survey_mapping_q03",
+          "type": "question",
+          "text": "How does the study characterize the maturity or evolution of the CTI field?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq3_survey_mapping_s01",
+          "type": "statement",
+          "text": "This survey reviews and classifies threat intelligence research, provides taxonomies of purposes, approaches, and datasets, and identifies open issues and future research directions.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq3_survey_mapping_s02",
+          "type": "statement",
+          "text": "Research focus in CTI has shifted over time, for example from indicator extraction toward threat hunting, inconsistency analysis, knowledge graphs, and large language models.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq3_survey_mapping_s03",
+          "type": "statement",
+          "text": "Field developments such as automation, new standards, and new artifacts change what counts as threat intelligence and how it is produced, shared, and used.",
+          "weight": 0.9,
+          "source": "prototypical"
+        }
+      ]
+    },
+    "rq3_ai_ml_llm": {
+      "rq_group": "rq3",
+      "description": "AI, ML, LLM, knowledge graph, and automation-related shifts, including reliability and the role of human judgment.",
+      "queries": [
+        {
+          "query_id": "rq3_ai_ml_llm_q01",
+          "type": "question",
+          "text": "How do AI, machine learning, deep learning, large language models, generative AI, knowledge graphs, or automation change CTI?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq3_ai_ml_llm_q02",
+          "type": "question",
+          "text": "Which CTI activities are automated and how does this affect human analytic judgment, intelligence quality, creation, sharing, use, or evaluation?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq3_ai_ml_llm_q03",
+          "type": "question",
+          "text": "What shift from manual or rule-based methods to learned, generative, or hybrid human-AI methods is claimed?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq3_ai_ml_llm_s01",
+          "type": "statement",
+          "text": "A large language model is fine-tuned or prompted to extract entities, relations, TTPs, and indicators from unstructured threat reports.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq3_ai_ml_llm_s02",
+          "type": "statement",
+          "text": "Deep learning, NLP pipelines, transformers, knowledge graphs, and graph neural networks automate the extraction, correlation, and analysis of threat intelligence.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq3_ai_ml_llm_s03",
+          "type": "statement",
+          "text": "LLM-based and retrieval-augmented systems generate STIX objects, summaries, and knowledge graphs from open-source threat intelligence, and benchmarks evaluate LLMs on CTI tasks.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq3_ai_ml_llm_s04",
+          "type": "statement",
+          "text": "Automation and machine inference raise questions about reliability, hallucination, evaluation, and the remaining role of human analyst judgment in intelligence production.",
+          "weight": 0.9,
+          "source": "prototypical"
+        }
+      ]
+    },
+    "rq3_standards_platforms": {
+      "rq_group": "rq3",
+      "description": "Standards, formats, platforms, communities, and practice infrastructures.",
+      "queries": [
+        {
+          "query_id": "rq3_standards_platforms_q01",
+          "type": "question",
+          "text": "What standards, formats, platforms, or communities such as STIX, TAXII, MISP, ATT&CK, ISAC, CERT, CSIRT, or TIPs are discussed?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq3_standards_platforms_q02",
+          "type": "question",
+          "text": "How do standards and platforms change CTI representation, interoperability, sharing, governance, or field maturity?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq3_standards_platforms_q03",
+          "type": "question",
+          "text": "What practice or community development alters how CTI is produced, exchanged, or consumed?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq3_standards_platforms_s01",
+          "type": "statement",
+          "text": "STIX, TAXII, CybOX, OpenIOC, IODEF, and MISP standardize the representation and exchange of threat intelligence, and ATT&CK maps adversary tactics, techniques, and procedures.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq3_standards_platforms_s02",
+          "type": "statement",
+          "text": "ISACs, CERTs, CSIRTs, and threat intelligence platforms institutionalize community-based sharing and shape how organizations adopt CTI in practice.",
+          "weight": 0.9,
+          "source": "prototypical"
+        }
+      ]
+    },
+    "rq3_methods_evaluation": {
+      "rq_group": "rq3",
+      "description": "Research methods, datasets, benchmarks, and evaluation maturity, including operational versus technical evaluation.",
+      "queries": [
+        {
+          "query_id": "rq3_methods_evaluation_q01",
+          "type": "question",
+          "text": "What empirical methods, datasets, experiments, benchmarks, case studies, simulations, or evaluation designs are used in CTI research?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq3_methods_evaluation_q02",
+          "type": "question",
+          "text": "What methodological or evaluation shifts and gaps in CTI are identified?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq3_methods_evaluation_q03",
+          "type": "question",
+          "text": "Does evaluation measure only technical model performance or also operational intelligence value, decision quality, and process outcomes?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq3_methods_evaluation_s01",
+          "type": "statement",
+          "text": "The approach is evaluated on datasets or benchmarks using precision, recall, F1-score, and accuracy, and compared with baseline or state-of-the-art methods.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq3_methods_evaluation_s02",
+          "type": "statement",
+          "text": "Because no standard CTI benchmark exists, researchers construct their own datasets by crawling security reports, feeds, forums, and public databases, which makes results hard to reproduce and compare.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq3_methods_evaluation_s03",
+          "type": "statement",
+          "text": "Evaluation focuses on model performance rather than operational value, analyst workload, usability, confidence, or decision quality, and user studies with security operators are proposed.",
+          "weight": 0.9,
+          "source": "prototypical"
+        }
+      ]
+    },
+    "exclusion_cti_input_only": {
+      "rq_group": "audit",
+      "description": "CTI appears only as a replaceable input, feed, dataset, feature, or rule source.",
+      "queries": [
+        {
+          "query_id": "exclusion_cti_input_only_q01",
+          "type": "question",
+          "text": "Is threat intelligence only used as a dataset, feed, feature, blacklist, signature source, firewall input, or automation trigger?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "exclusion_cti_input_only_q02",
+          "type": "question",
+          "text": "Does the paper consume CTI without substantive discussion of CTI definition, creation, sharing, use, governance, outcomes, or feedback?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "exclusion_cti_input_only_s01",
+          "type": "statement",
+          "text": "We use a threat intelligence feed, blacklist, or IOC list as an input feature, label source, or ground truth to train and evaluate our detection model.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "exclusion_cti_input_only_s02",
+          "type": "statement",
+          "text": "Threat intelligence serves only as one of several data sources for the proposed system and is not itself analyzed, produced, or discussed.",
+          "weight": 0.9,
+          "source": "prototypical"
+        }
+      ]
+    },
+    "exclusion_background_only": {
+      "rq_group": "audit",
+      "description": "CTI is background or motivation only.",
+      "queries": [
+        {
+          "query_id": "exclusion_background_only_q01",
+          "type": "question",
+          "text": "Is CTI mentioned only as background, motivation, related work, or generic context?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "exclusion_background_only_q02",
+          "type": "question",
+          "text": "Does the study lack a substantive contribution to CTI concepts, processes, practices, standards, methods, or field development?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "exclusion_background_only_s01",
+          "type": "statement",
+          "text": "Threat intelligence is mentioned only in the introduction, motivation, or related work of a paper whose actual contribution lies elsewhere.",
+          "weight": 0.9,
+          "source": "prototypical"
+        }
+      ]
+    },
+    "exclusion_pure_tech": {
+      "rq_group": "audit",
+      "description": "Pure technical cybersecurity contribution without substantive CTI role.",
+      "queries": [
+        {
+          "query_id": "exclusion_pure_tech_q01",
+          "type": "question",
+          "text": "Is the paper mainly intrusion detection, malware detection, phishing detection, vulnerability scoring, a classifier, or another technical security method without a substantive CTI contribution?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "exclusion_pure_tech_q02",
+          "type": "question",
+          "text": "Is this pure technical detection work rather than CTI definition, intelligence production, sharing, use, feedback, standardization, or field development?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "exclusion_pure_tech_s01",
+          "type": "statement",
+          "text": "The paper proposes a machine learning classifier for intrusion, malware, ransomware, botnet, or phishing detection and reports detection accuracy, without contributing to threat intelligence concepts, production, sharing, or use.",
+          "weight": 0.9,
+          "source": "prototypical"
+        }
+      ]
+    },
+    "rq2_process_relations": {
+      "rq_group": "rq2",
+      "description": "Direction, intelligence requirements, and explicit relations linking triggers, inputs, transformations, actors, artifacts, sharing, use, outcomes, and feedback.",
+      "queries": [
+        {
+          "query_id": "rq2_process_relations_q01",
+          "type": "question",
+          "text": "How do intelligence requirements, priority questions, decision needs, or strategic objectives direct CTI collection and analysis?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq2_process_relations_q02",
+          "type": "question",
+          "text": "What explicit relations connect triggers, inputs, transformation activities, actors, artifacts, sharing mechanisms, use, outcomes, and feedback?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq2_process_relations_q03",
+          "type": "question",
+          "text": "Where does the paper describe a sequence, dependency, handoff, return flow, or learning loop between CTI process elements?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq2_process_relations_s01",
+          "type": "statement",
+          "text": "Intelligence requirements and decision needs direct collection priorities, source selection, analysis, production, and dissemination to defined consumers.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq2_process_relations_s02",
+          "type": "statement",
+          "text": "The CTI process links triggers and inputs to transformation activities, intelligence artifacts, sharing mechanisms, operational use, outcomes, and feedback.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq2_process_relations_s03",
+          "type": "statement",
+          "text": "Operational outcomes and consumer requirements create return relations that revise collection, analysis, production, or dissemination in the next cycle.",
+          "weight": 0.9,
+          "source": "prototypical"
+        }
+      ]
+    },
+    "rq3_field_maturity": {
+      "rq_group": "rq3",
+      "description": "Conceptual, methodological, infrastructural, empirical, operational, and institutional maturity of the CTI field.",
+      "queries": [
+        {
+          "query_id": "rq3_field_maturity_q01",
+          "type": "question",
+          "text": "How does the paper assess the maturity, consolidation, fragmentation, institutionalization, or professionalization of the CTI field?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq3_field_maturity_q02",
+          "type": "question",
+          "text": "Which indicators show conceptual convergence, cumulative evidence, methodological rigor, interoperability, operational validation, or adoption in practice?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq3_field_maturity_q03",
+          "type": "question",
+          "text": "Which persistent gaps indicate that CTI research or practice remains fragmented, ad hoc, non-comparable, or immature?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq3_field_maturity_s01",
+          "type": "statement",
+          "text": "The CTI field evolves from fragmented and ad hoc practices toward shared concepts, standardized processes, interoperable infrastructures, and institutionalized communities.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq3_field_maturity_s02",
+          "type": "statement",
+          "text": "Field maturity is reflected in conceptual convergence, reproducible datasets and benchmarks, cumulative empirical evidence, operational validation, and sustained adoption in practice.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq3_field_maturity_s03",
+          "type": "statement",
+          "text": "Persistent definitional disagreement, isolated datasets, non-comparable evaluation, and limited operational validation indicate an immature or fragmented research field.",
+          "weight": 0.9,
+          "source": "prototypical"
+        }
+      ]
+    },
+    "rq3_definition_process_relation": {
+      "rq_group": "rq3",
+      "description": "Explicit effects of field developments on CTI meaning and on intelligence-production processes.",
+      "queries": [
+        {
+          "query_id": "rq3_definition_process_relation_q01",
+          "type": "question",
+          "text": "How does a methodological, technological, standardization, platform, or community shift change what counts as cyber threat intelligence?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq3_definition_process_relation_q02",
+          "type": "question",
+          "text": "How does the reported field development alter CTI creation, sharing, usage, feedback, governance, actors, artifacts, or transformation mechanisms?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq3_definition_process_relation_q03",
+          "type": "question",
+          "text": "Where does the paper explicitly relate a field trend to a definitional or processual change in CTI?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "rq3_definition_process_relation_s01",
+          "type": "statement",
+          "text": "New representations and automation change the object, form, agency, and necessary conditions of cyber threat intelligence.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq3_definition_process_relation_s02",
+          "type": "statement",
+          "text": "Field developments reconfigure the actors, artifacts, transformations, sharing mechanisms, uses, and feedback relations through which threat information becomes intelligence.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "rq3_definition_process_relation_s03",
+          "type": "statement",
+          "text": "Standards, platforms, and AI methods alter both how CTI is conceptualized and how intelligence is produced and operationalized.",
+          "weight": 0.9,
+          "source": "prototypical"
+        }
+      ]
+    },
+    "cti_context": {
+      "rq_group": "support",
+      "description": "Local or neighboring evidence that a semantically broad passage concerns CTI or functional CTI rather than a generic process.",
+      "queries": [
+        {
+          "query_id": "cti_context_q01",
+          "type": "question",
+          "text": "Does this passage concern cyber threat intelligence, threat actors, indicators, TTPs, threat reports, intelligence requirements, or intelligence products?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "cti_context_q02",
+          "type": "question",
+          "text": "Does the surrounding context link the described activity to CTI creation, sharing, operational use, feedback, or intelligence analysis?",
+          "weight": 1,
+          "source": "codebook"
+        },
+        {
+          "query_id": "cti_context_s01",
+          "type": "statement",
+          "text": "The passage concerns cyber threat intelligence, indicators of compromise, adversary behavior, threat actors, campaigns, TTPs, or intelligence products.",
+          "weight": 0.9,
+          "source": "prototypical"
+        },
+        {
+          "query_id": "cti_context_s02",
+          "type": "statement",
+          "text": "The surrounding context refers to STIX, TAXII, MISP, threat intelligence platforms, CTI reports, intelligence requirements, or cyber intelligence analysis.",
+          "weight": 0.9,
+          "source": "prototypical"
+        }
+      ]
+    }
+  },
+  "codebook_version": "4.0",
+  "status": "pre-freeze"
+}
