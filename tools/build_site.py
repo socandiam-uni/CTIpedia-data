@@ -26,6 +26,7 @@ ARTICLE = ("What Makes Intelligence in Cyber Threat Intelligence? A Concept-Cent
            "and Field Evolution")
 csv.field_size_limit(10**9)
 esc = html.escape
+ASSET_V = "20261220c"  # bump when style.css or site.css change, so browsers do not keep an old copy
 
 BRAND = ('<a class="brand" href="index.html#ladder"><svg width="35" height="37" viewBox="0 0 36 36" fill="none" '
          'stroke="#078979" stroke-linejoin="round" stroke-width="2.8" aria-hidden="true"><path d="M2 11 18 3l16 8-16 8z" '
@@ -42,7 +43,7 @@ def page(slug, title, description, body):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="description" content="{esc(description)}">
-<title>{esc(title)} · CTIpedia</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 36 36%27%3E%3Cpath d=%27M2 11 18 3l16 8-16 8z%27 fill=%27%23adf1de%27 stroke=%27%23078979%27 stroke-width=%272.8%27/%3E%3C/svg%3E"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css"></head>
+<title>{esc(title)} · CTIpedia</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 36 36%27%3E%3Cpath d=%27M2 11 18 3l16 8-16 8z%27 fill=%27%23adf1de%27 stroke=%27%23078979%27 stroke-width=%272.8%27/%3E%3C/svg%3E"><link rel="stylesheet" href="style.css?v={ASSET_V}"><link rel="stylesheet" href="site.css?v={ASSET_V}"></head>
 <body><header><div class="wrap top">{BRAND}<nav aria-label="Site">{nav}</nav></div></header>
 <script>addEventListener('DOMContentLoaded',()=>{{const a=document.querySelector('header nav .active');if(a&&innerWidth<600)a.scrollIntoView({{inline:'center',block:'nearest'}})}})</script>
 {BANNER}
