@@ -48,3 +48,5 @@
 @media(max-width:600px){header nav{flex-wrap:nowrap;overflow-x:auto;column-gap:18px;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent)}header nav::-webkit-scrollbar{display:none}header nav a{padding:10px 0 9px}}
 .banner .bs{display:none}
 @media(max-width:600px){.banner .bl{display:none}.banner .bs{display:inline}}
+/* Eight navigation items: put the navigation on its own row below the brand before it can overflow. */
+@media(max-width:1200px){.top{flex-wrap:wrap;gap:0;padding-top:13px}header nav{order:3;width:100%;column-gap:22px}header nav a{padding:10px 0 9px}.navsep{margin:8px 0}}
