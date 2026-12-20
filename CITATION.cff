@@ -10,10 +10,11 @@ authors:
   - family-names: Pernul
     given-names: Günther
     affiliation: Universität Regensburg
-version: "full_v4_1 / manuscript round 24"
-date-released: 2026-12-19
+version: "full_v4_1 / manuscript of 2026-12-20"
+date-released: 2026-12-20
 license: CC-BY-4.0
 repository-code: "https://github.com/socandiam-uni/CTIpedia-data"
+url: "https://socandiam-uni.github.io/CTIpedia-data/"
 preferred-citation:
   type: article
   title: "What Makes Intelligence in Cyber Threat Intelligence? A Concept-Centric Review of Definitions, Processes, and Field Evolution"

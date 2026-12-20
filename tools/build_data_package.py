@@ -20,7 +20,7 @@ DROP = {"evidence_quote", "cell_evidence", "value_atoms", "claim", "comparison_b
         "standard_date_notes"}
 TABLES = [
     ("rq1_definitions.csv", "14_phase4_rq1_concept/rq1_definition_origins.xlsx", "Definitions with origin coding and the definition sentence (quotation)"),
-    ("rq1_meaning_typology.csv", "14_phase4_rq1_concept/rq1_intelligence_meaning_typology.xlsx", "What each definition states (Table 2 of the article)"),
+    ("rq1_meaning_typology.csv", "14_phase4_rq1_concept/rq1_intelligence_meaning_typology.xlsx", "What each definition states (Table 1 of the article)"),
     ("rq1_definition_families.csv", "14_phase4_rq1_concept/rq1_definition_families.xlsx", "Families of definitions that share an origin"),
     ("rq2_processes.csv", "15_phase4_rq2_production/rq2_creation_sharing_usage_feedback_matrix.xlsx", "Own processes: steps present, pathway type, feedback, carriers"),
     ("rq2_relations.csv", "15_phase4_rq2_production/rq2_process_relations.xlsx", "Relations between process elements"),

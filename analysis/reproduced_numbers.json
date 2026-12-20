@@ -1,0 +1,188 @@
+{
+ "generated_by": "analysis/reproduce_from_data.py",
+ "inputs": [
+  "rq1_definition_families.csv",
+  "rq1_definitions.csv",
+  "rq1_meaning_typology.csv",
+  "rq2_feedback.csv",
+  "rq2_processes.csv",
+  "rq2_relations.csv",
+  "rq2_requirements_consumers.csv",
+  "rq3_contributions.csv",
+  "rq3_field_claims.csv",
+  "studies.csv",
+  "synthesis_integration.csv",
+  "synthesis_relational_evidence.csv"
+ ],
+ "numbers": [
+  {
+   "section": "Abstract, 3.3",
+   "label": "Studies in the cross-question synthesis",
+   "paper": "2,780",
+   "reproduced": "2,780",
+   "match": true
+  },
+  {
+   "section": "4.1",
+   "label": "Definitions of CTI, and the studies that give them",
+   "paper": "877 in 646 studies",
+   "reproduced": "877 in 646 studies",
+   "match": true
+  },
+  {
+   "section": "Abstract",
+   "label": "Share of studies that define CTI (base: 2,780 studies)",
+   "paper": "fewer than a quarter",
+   "reproduced": "23.2%",
+   "match": true
+  },
+  {
+   "section": "4.1",
+   "label": "Definitions that orient intelligence to action or decision",
+   "paper": "45%",
+   "reproduced": "45.2%",
+   "match": true
+  },
+  {
+   "section": "4.2",
+   "label": "Own processes, and the studies that describe them",
+   "paper": "3,566 in 2,545 studies",
+   "reproduced": "3,566 in 2,545 studies",
+   "match": true
+  },
+  {
+   "section": "Abstract, 4.2",
+   "label": "Processes that contain creation, sharing, and use",
+   "paper": "1,067",
+   "reproduced": "1,067",
+   "match": true
+  },
+  {
+   "section": "Abstract, 4.2",
+   "label": "… of which connect them (chain + loop)",
+   "paper": "173 (151 + 22)",
+   "reproduced": "173 (151 + 22)",
+   "match": true
+  },
+  {
+   "section": "4.3",
+   "label": "Connected processes, 2016–2019",
+   "paper": "23% (45 of 195)",
+   "reproduced": "23% (45 of 195)",
+   "match": true
+  },
+  {
+   "section": "4.3",
+   "label": "Connected processes, 2020–2022",
+   "paper": "14%",
+   "reproduced": "14% (38 of 280)",
+   "match": true
+  },
+  {
+   "section": "4.3",
+   "label": "Connected processes, 2023–2025",
+   "paper": "15% (81 of 551)",
+   "reproduced": "15% (81 of 551)",
+   "match": true
+  },
+  {
+   "section": "4.3",
+   "label": "Contributions and claims about the field, and their studies",
+   "paper": "5,549 in 2,583 studies",
+   "reproduced": "5,549 in 2,583 studies",
+   "match": true
+  },
+  {
+   "section": "4.3",
+   "label": "… of which claims about the field",
+   "paper": "367",
+   "reproduced": "367",
+   "match": true
+  },
+  {
+   "section": "4.3",
+   "label": "Contributions involving AI, ML, or LLMs",
+   "paper": "3,047 (55%)",
+   "reproduced": "3,047 (55%)",
+   "match": true
+  },
+  {
+   "section": "Abstract, 4.3",
+   "label": "AI share, up to 2015",
+   "paper": "20%",
+   "reproduced": "20%",
+   "match": true
+  },
+  {
+   "section": "Abstract, 4.3",
+   "label": "AI share, 2016–2019",
+   "paper": "33%",
+   "reproduced": "33%",
+   "match": true
+  },
+  {
+   "section": "Abstract, 4.3",
+   "label": "AI share, 2020–2022",
+   "paper": "43%",
+   "reproduced": "43%",
+   "match": true
+  },
+  {
+   "section": "Abstract, 4.3",
+   "label": "AI share, 2023",
+   "paper": "55%",
+   "reproduced": "55%",
+   "match": true
+  },
+  {
+   "section": "Abstract, 4.3",
+   "label": "AI share, 2024",
+   "paper": "63%",
+   "reproduced": "63%",
+   "match": true
+  },
+  {
+   "section": "Abstract, 4.3",
+   "label": "AI share, 2025",
+   "paper": "70%",
+   "reproduced": "70%",
+   "match": true
+  },
+  {
+   "section": "4.3",
+   "label": "Studies whose contributions are evaluated beyond technical performance",
+   "paper": "5.5% of 2,583",
+   "reproduced": "5.5% (143 of 2,583)",
+   "match": true
+  },
+  {
+   "section": "Abstract, 5.5",
+   "label": "Studies whose definitions promise action or decision",
+   "paper": "341",
+   "reproduced": "341",
+   "match": true
+  },
+  {
+   "section": "Abstract, 5.5",
+   "label": "… of which evaluate beyond technical performance",
+   "paper": "17",
+   "reproduced": "17",
+   "match": true
+  },
+  {
+   "section": "5.5",
+   "label": "… of which also name a decision in their own process",
+   "paper": "11",
+   "reproduced": "11",
+   "match": true
+  },
+  {
+   "section": "Abstract, 5.5",
+   "label": "… of which report an outcome of use and an operational or organisational evaluation",
+   "paper": "3",
+   "reproduced": "3 (records 01105, 01423, 02936)",
+   "match": true
+  }
+ ],
+ "all_match": true
+}

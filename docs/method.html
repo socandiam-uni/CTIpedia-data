@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="description" content="The evidence pipeline of the CTIpedia review: steps, code, models, validation, limitations.">
+<title>Method · CTIpedia</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 36 36%27%3E%3Cpath d=%27M2 11 18 3l16 8-16 8z%27 fill=%27%23adf1de%27 stroke=%27%23078979%27 stroke-width=%272.8%27/%3E%3C/svg%3E"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css"></head>
+<body><header><div class="wrap top"><a class="brand" href="index.html#ladder"><svg width="35" height="37" viewBox="0 0 36 36" fill="none" stroke="#078979" stroke-linejoin="round" stroke-width="2.8" aria-hidden="true"><path d="M2 11 18 3l16 8-16 8z" fill="#adf1de"/><path d="M2 18l16 8 16-8M2 25l16 8 16-8"/></svg>CTIpedia</a><nav aria-label="Site"><a href="index.html#ladder">Intelligence Ladder</a><a href="index.html#definitions">Definitions</a><a href="index.html#processes">Processes</a><a href="index.html#field">Field evolution</a><a href="index.html#map">Paper map</a><span class="navsep" aria-hidden="true"></span><a href="data.html">Data</a><a href="method.html" class="active" aria-current="page">Method</a><a href="reproduce.html">Reproduce</a></nav></div></header>
+<script>addEventListener('DOMContentLoaded',()=>{const a=document.querySelector('header nav .active');if(a&&innerWidth<600)a.scrollIntoView({inline:'center',block:'nearest'})})</script>
+<div class="banner"><div class="wrap"><span class="bl">Companion website to <i>What Makes Intelligence in Cyber Threat Intelligence? A Concept-Centric Review of Definitions, Processes, and Field Evolution</i> (Müller &amp; Pernul, submitted to <i>Computers &amp; Security</i>).</span><span class="bs">Companion website to Müller &amp; Pernul, submitted to <i>Computers &amp; Security</i>.</span><span>Every count here is recomputed from the released data: <a href="reproduce.html">Reproduce</a></span></div></div>
+<main class="wrap"><div class="intro"><div class="eyebrow">Method</div><h1>How the evidence was coded</h1><p class="lead">Method description for reuse. Source: <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/METHOD.md">METHOD.md</a>.</p></div><nav class="toc" aria-label="On this page"><a href="#steps-and-the-files-that-implement-them">Steps and the files that implement them</a><a href="#models-in-the-cti-review">Models in the CTI review</a><a href="#adapting-the-pipeline-to-another-review">Adapting the pipeline to another review</a><a href="#validation-in-the-cti-review">Validation in the CTI review</a><a href="#limitations">Limitations</a><a href="#references">References</a></nav><div class="doc"><p>This document describes the method behind the review <em>What Makes Intelligence in Cyber Threat Intelligence?</em> (Müller and Pernul, submitted to <em>Computers &amp; Security</em>) so that it can be applied to other reviews. The article reports what the literature says; its Supplementary Material documents how this particular review was carried out; this page explains how the pipeline works in general and which files of this package implement each step.</p>
+<p><strong>In one sentence:</strong> language models apply one codebook to thousands of full texts, every coded value must cite the passage of the study it rests on, automated validators reject values that do not, and people decide at fixed review points.</p>
+<p>What the method adds to established review practice:</p>
+<ul>
+<li>Every coded value cites a passage of its study, so each disagreement can be traced and checked.</li>
+<li>A study routed to a research question receives either coded values or an explicit null result, and each value records whether the defining sentence states it or only its context, so that absence can be reported rather than assumed.</li>
+<li>Model dependence is measured with a second model family that receives byte-identical requests.</li>
+</ul>
+<p>The method builds on the steps of a systematic review (Okoli, 2015), the concept-centric review (Webster and Watson, 2002), theoretical concept synthesis (Okoli, 2022), and PRISMA 2020 reporting (Page et al., 2021).</p>
+<p><img alt="Phases of the evidence pipeline with human review points" src="img/pipeline_overview.png" /></p>
+<h2 id="steps-and-the-files-that-implement-them">Steps and the files that implement them</h2>
+<p>Paths refer to <a href="https://github.com/socandiam-uni/CTIpedia-data/tree/main/pipeline"><code>pipeline/</code></a> unless stated otherwise. The launchers (<a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/RUN_CTIpedia_FULL_ONECLICK_EX569.ps1"><code>RUN_CTIpedia_FULL_ONECLICK_EX569.ps1</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/RUN_CTIpedia_30_ONECLICK_EX569.ps1"><code>RUN_CTIpedia_30_ONECLICK_EX569.ps1</code></a> for a 30-record smoke test) run the steps in order, stop at each review point, and resume after it. <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/README.md"><code>pipeline/README.md</code></a> explains installation and the run order.</p>
+<div class="tblwrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What happens</th>
+<th>Main files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Protocol and codebook</td>
+<td>Research questions, eligibility, codebook, prompts, and schemas are fixed and versioned</td>
+<td><a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/protocol/CTIpedia_Codebook_v4_0.json"><code>protocol/CTIpedia_Codebook_v4_0.json</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/protocol/Codebook_v4_1_freeze_2026-11-19.md"><code>protocol/Codebook_v4_1_freeze_2026-11-19.md</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/pipeline_contracts.py"><code>pipeline_contracts.py</code></a>, prompts inside the phase scripts</td>
+</tr>
+<tr>
+<td>2 One record per work (Phase 0)</td>
+<td>Merge, deduplicate, identity check, year and language, link full texts</td>
+<td><a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/phase0_prepare_corpus.py"><code>phase0_prepare_corpus.py</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/check_identity_decisions.py"><code>check_identity_decisions.py</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/formal_metadata_gate.py"><code>formal_metadata_gate.py</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/fulltext_acquisition.py"><code>fulltext_acquisition.py</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/enrich_abstracts.py"><code>enrich_abstracts.py</code></a></td>
+</tr>
+<tr>
+<td>3 Full text to passages</td>
+<td>GROBID extraction, OCR repair, passages with page and section, evidence selection for long documents</td>
+<td><a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/grobid_stage.py"><code>grobid_stage.py</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/grobid_core.py"><code>grobid_core.py</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/phase2_build_fulltext_chunks.py"><code>phase2_build_fulltext_chunks.py</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/phase2_build_evidence_atoms.py"><code>phase2_build_evidence_atoms.py</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/phase2_build_semantic_windows.py"><code>phase2_build_semantic_windows.py</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/semantic_retrieval_config_v4.json"><code>semantic_retrieval_config_v4.json</code></a></td>
+</tr>
+<tr>
+<td>4 Screening for recall (Phase 1)</td>
+<td>Title, keywords, abstract; exclude only clear cases</td>
+<td><a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/phase1_screen_tka_v5_8.py"><code>phase1_screen_tka_v5_8.py</code></a></td>
+</tr>
+<tr>
+<td>5 Centrality and routing (Phase 2)</td>
+<td>Full-text decision and routing to the research questions</td>
+<td><a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/phase2_fulltext_gate_v2_budgeted.py"><code>phase2_fulltext_gate_v2_budgeted.py</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/phase2_apply_fulltext_rescue.py"><code>phase2_apply_fulltext_rescue.py</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/phase2_merge_auto_manual_master.py"><code>phase2_merge_auto_manual_master.py</code></a></td>
+</tr>
+<tr>
+<td>6 Passage-bound extraction (Phase 3)</td>
+<td>One prompt per research question, structured output, validators</td>
+<td><a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/phase3_extract_rq1_definitions.py"><code>phase3_extract_rq1_definitions.py</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/phase3_extract_rq2_process_instances.py"><code>phase3_extract_rq2_process_instances.py</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/phase3_extract_rq3_field_evolution.py"><code>phase3_extract_rq3_field_evolution.py</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/phase3_rq_common.py"><code>phase3_rq_common.py</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/phase3_merge_codebook_master.py"><code>phase3_merge_codebook_master.py</code></a></td>
+</tr>
+<tr>
+<td>7 Deterministic synthesis (Phase 4)</td>
+<td>Counts, cross-tabulations, links study by study</td>
+<td><a href="https://github.com/socandiam-uni/CTIpedia-data/tree/main/pipeline"><code>phase4_*.py</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/analysis/cross_rq_alignment.py"><code>analysis/cross_rq_alignment.py</code></a></td>
+</tr>
+<tr>
+<td>8 Human review points</td>
+<td>Workbook per gate with evidence, decision, and reason</td>
+<td><a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/slr_review.py"><code>slr_review.py</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/slr_apply_review.py"><code>slr_apply_review.py</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/review_guides.py"><code>review_guides.py</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/human_guides.py"><code>human_guides.py</code></a></td>
+</tr>
+<tr>
+<td>9 Second model family</td>
+<td>Byte-identical requests to another model family; agreement</td>
+<td><a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/claude_second_coder.py"><code>claude_second_coder.py</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/evaluate_cross_model_agreement.py"><code>evaluate_cross_model_agreement.py</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/RUN_CLAUDE_SECOND_CODER.ps1"><code>RUN_CLAUDE_SECOND_CODER.ps1</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/protocol/Cross_Model_Second_Coder_Protocol.md"><code>protocol/Cross_Model_Second_Coder_Protocol.md</code></a></td>
+</tr>
+<tr>
+<td>10 Data handling</td>
+<td>Provider copies deleted after download; no full texts shared</td>
+<td><a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/delete_provider_copies.py"><code>delete_provider_copies.py</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/protocol/L8_Copyright_TDM_Assessment.md"><code>protocol/L8_Copyright_TDM_Assessment.md</code></a></td>
+</tr>
+<tr>
+<td>Human validation</td>
+<td>Stratified sample, recall and precision weighted to the corpus</td>
+<td><a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/build_validation_sample.py"><code>build_validation_sample.py</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/evaluate_validation_agreement.py"><code>evaluate_validation_agreement.py</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/protocol/Human_Validation_Protocol_v2.md"><code>protocol/Human_Validation_Protocol_v2.md</code></a> and its addendum</td>
+</tr>
+<tr>
+<td>Citation chasing (optional)</td>
+<td>Backward and forward snowballing from the included studies</td>
+<td><a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/phase2b_citation_chasing.py"><code>phase2b_citation_chasing.py</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/protocol/Citation_Chasing_Protocol_v1.md"><code>protocol/Citation_Chasing_Protocol_v1.md</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="step-1-protocol-and-codebook">Step 1: Protocol and codebook</h3>
+<p>Before any run, the research questions, eligibility criteria, and a codebook are fixed and versioned. For each research question, the codebook defines the unit of extraction (here: a definition, an own process, a contribution), the fields to code, their controlled vocabularies, and the evidence each value needs. Three distinctions proved decisive:</p>
+<ul>
+<li>A value is marked by whether the defining sentence itself states it or only the surrounding text does (<em>stated</em> versus <em>context</em>).</li>
+<li>A process is marked by whether it is the study's own or one it describes from other work; only own processes enter the synthesis.</li>
+<li>Two steps of a process count as <em>connected</em> when the study relates them, and as appearing <em>together</em> when they merely occur in the same process.</li>
+</ul>
+<p>Prompts, schemas, and the codebook carry version identifiers. A changed rule requires a new version and is reported as a deviation.</p>
+<h3 id="step-2-one-record-per-work-and-its-full-text-phase-0">Step 2: One record per work and its full text (Phase 0)</h3>
+<p>Exported records are merged in a reference manager, duplicates are removed with an active-learning tool and a manual review, and every work receives a stable identifier. An identity check merges remaining duplicates and superseded versions. Each record is then linked to its full text from lawful sources (university licences, open access, publisher sites). Records without an obtainable or matching full text are reported as such in the PRISMA flow. Publication year and language are verified; records without a year are held at a formal gate for a person.</p>
+<h3 id="step-3-from-full-text-to-passages">Step 3: From full text to passages</h3>
+<p>Each full text is extracted completely with GROBID 0.9.1, repaired where necessary (for instance by OCR), and split into passages that keep their page and section. Every passage receives an identifier and a hash. For most studies, all passages become evidence. For long documents such as theses and books, the passages ranked most relevant to the research questions by a union of lexical and semantic search become the evidence (BAAI/bge-m3 embeddings, cross-encoder re-ranker ms-marco-MiniLM-L-12-v2, codebook questions as queries). The share of the extracted text that becomes evidence is recorded for every study, so that coverage can be reported and incomplete documents identified.</p>
+<h3 id="step-4-screening-for-recall-phase-1">Step 4: Screening for recall (Phase 1)</h3>
+<p>Phase 1 reads title, keywords, and abstract and asks whether a study concerns the domain and whether the topic could be central to it. The prompt instructs the model to exclude only clear cases; anything uncertain goes on to the full text, because an abstract often does not show what a paper does with a concept. A record with a title only is never excluded in this phase. The proposed exclusions are reviewed at a gate.</p>
+<h3 id="step-5-centrality-and-routing-on-the-full-evidence-phase-2">Step 5: Centrality and routing on the full evidence (Phase 2)</h3>
+<p>On the passages of a study, the model decides whether the topic is central to it and to which research questions it can contribute. Routing decides which extraction a study receives, not whether it counts: a study can inform the question on the development of the field without containing a definition or a process of its own. A second round rechecks the rows that the review requests. Exclusions and routes are reviewed at gates.</p>
+<h3 id="step-6-passage-bound-extraction-phase-3">Step 6: Passage-bound extraction (Phase 3)</h3>
+<p>Each research question has its own extraction prompt under the common codebook and returns structured output that follows a schema. Every coded value must cite the identifiers of the passages on which it rests, and a study routed to a question receives either coded values or an explicit null result. Automated validators reject values without a passage reference, references to passages outside the study, and values outside the controlled vocabularies; rejected rows go back to the model or to a gate.</p>
+<h3 id="step-7-deterministic-synthesis-phase-4">Step 7: Deterministic synthesis (Phase 4)</h3>
+<p>Scripts count, cross-tabulate, and link the coded values study by study; they add no judgement of their own. Shares carry Wilson 95% intervals. Cross-question indicators (for instance, whether a study whose definition claims decision relevance describes a decision in its own process) are computed on records, not on model output, and each script records the hashes of its inputs.</p>
+<h3 id="step-8-human-review-points">Step 8: Human review points</h3>
+<p>At each gate, the run writes a workbook with the decisions of the phase, their evidence, and fields for the reviewer's decision and reason. In the CTI review, an AI tool prepared each gate under a written brief and recommended decisions, and the first author approved or changed them; 53,498 decisions were recorded at 15 gates with their provenance. Overrides are applied by the pipeline, not by editing its output.</p>
+<h3 id="step-9-second-model-family">Step 9: Second model family</h3>
+<p>All requests of Phase 1 and samples of Phases 2 and 3 are sent, byte-identical and with the same passages, to a model of another family, matched in size tier. The second coder never sees the primary output. Agreement (Cohen's κ, raw agreement, Gwet's AC1) is reported as a robustness indicator, not as inter-rater reliability.</p>
+<h3 id="step-10-data-handling">Step 10: Data handling</h3>
+<p>Full-text passages are sent to the model providers only through their APIs, with storage switched off where the API allows it, and the provider-side batch files are deleted after the results have been downloaded and checked. Under German law, the processing rests on the exception for text and data mining for scientific research (§ 60d UrhG). Full texts and passages are not published; the shared data identify each study by its bibliographic record and each value by its passage identifier.</p>
+<h2 id="models-in-the-cti-review">Models in the CTI review</h2>
+<div class="tblwrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Model or tool</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Merging, deduplication</td>
+<td>Zotero; ASReview; Rayyan</td>
+</tr>
+<tr>
+<td>Full-text extraction</td>
+<td>GROBID 0.9.1, OCR repair where needed</td>
+</tr>
+<tr>
+<td>Passage ranking for long documents</td>
+<td>BAAI/bge-m3, ms-marco-MiniLM-L-12-v2, lexical search</td>
+</tr>
+<tr>
+<td>Phase 1</td>
+<td>OpenAI gpt-6-luna, reasoning effort medium</td>
+</tr>
+<tr>
+<td>Phases 2 and 3</td>
+<td>OpenAI gpt-6.1-terra, reasoning effort medium (Phase 2: decision D42 in <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/protocol/Codebook_v4_1_freeze_2026-11-19.md"><code>protocol/Codebook_v4_1_freeze_2026-11-19.md</code></a>)</td>
+</tr>
+<tr>
+<td>Second coder</td>
+<td>Anthropic claude-haiku-5-5 (Phase 1), claude-sonnet-5-5 (Phases 2–3), effort medium</td>
+</tr>
+<tr>
+<td>Synthesis</td>
+<td>Python scripts, deterministic</td>
+</tr>
+</tbody>
+</table></div>
+<p>The model ID returned with every response is logged. The choice of models rests on a pre-registered comparison (<a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/protocol/Model_Decisions_S500_2026-11-09.md"><code>protocol/Model_Decisions_S500_2026-11-09.md</code></a>).</p>
+<h2 id="adapting-the-pipeline-to-another-review">Adapting the pipeline to another review</h2>
+<ol>
+<li>Write the research questions, eligibility criteria, and codebook for your topic, and replace the domain terms in <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/term_lists.json"><code>term_lists.json</code></a> and the retrieval queries in <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/semantic_retrieval_config_v4.json"><code>semantic_retrieval_config_v4.json</code></a>.</li>
+<li>Adapt the prompts and output schemas of Phases 1–3 to your codebook; keep the passage reference as a required field of every value and the explicit null result.</li>
+<li>Run the self-tests (<a href="https://github.com/socandiam-uni/CTIpedia-data/tree/main/pipeline"><code>*_selftest.py</code></a>, <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/pipeline/check_environment.py"><code>check_environment.py</code></a>) and a small smoke run before the full run, and fix the codebook version before the full run starts.</li>
+<li>Plan the human review points and the validation sample before the run, and decide in advance which rules would change a model or prompt.</li>
+<li>Check the legal basis for sending full texts to model providers; where none exists, use local models.</li>
+</ol>
+<h2 id="validation-in-the-cti-review">Validation in the CTI review</h2>
+<p>From 16,379 exported records, 7,946 remained after deduplication, 6,030 were screened, 5,813 full texts were assessed, and 2,794 studies were coded. The evidence covers the entire extracted text for 74% of them and at least 90% for 90%. In review, 89 of the 254 exclusions proposed in Phase 1 were reversed, which shows that the gate is needed and that the screen errs towards caution.</p>
+<div class="tblwrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Screening, second model (6,030 records)</td>
+<td>κ 0.99</td>
+<td>selection model-independent</td>
+</tr>
+<tr>
+<td>Defines the concept, second model (250)</td>
+<td>κ 0.80</td>
+<td>robust</td>
+</tr>
+<tr>
+<td>Own process, second model</td>
+<td>κ 0.75</td>
+<td>robust</td>
+</tr>
+<tr>
+<td>AI involved; method family, second model</td>
+<td>κ 0.91; 0.73</td>
+<td>robust</td>
+</tr>
+<tr>
+<td>Connections not supported, readings</td>
+<td>2/40</td>
+<td>robust</td>
+</tr>
+<tr>
+<td>Coded evaluation confirmed; contradicted, readings</td>
+<td>38/50; 0/50</td>
+<td>robust</td>
+</tr>
+<tr>
+<td>Centrality, second model (150 full texts)</td>
+<td>κ 0.47</td>
+<td>sensitive</td>
+</tr>
+<tr>
+<td>Unit splitting (definitions, processes, contributions)</td>
+<td>F1 0.79, 0.38, 0.36</td>
+<td>sensitive</td>
+</tr>
+<tr>
+<td>Fine-grained categories; process path</td>
+<td>κ 0.12–0.16; 0.37</td>
+<td>sensitive</td>
+</tr>
+</tbody>
+</table></div>
+<p>Decisions at the level of a study are robust. Sensitive are the boundary of centrality (the second model is stricter), the splitting of a study into units, and fine-grained categories, where in 95% of disagreements only the primary model codes a value; results that rest on these should be reported as descriptions, not as precise counts. During development, an element-level recall check against the codebook reached 94%. The human validation of the full run (recall of the exclusion gates; precision and evidence support of the extraction, weighted to the corpus) follows <a href="https://github.com/socandiam-uni/CTIpedia-data/blob/main/protocol/Human_Validation_Protocol_v2.md"><code>protocol/Human_Validation_Protocol_v2.md</code></a>; its results will be added here when complete.</p>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>The method makes the coding traceable, not correct. Fine-grained categories and the splitting of studies into units depend on the model.</li>
+<li>Extraction does not read figures, so process models shown only in diagrams are missed and connections are undercounted.</li>
+<li>For long documents, the evidence is a selection; in the CTI review, the 283 longest documents were covered at a median of 69%.</li>
+<li>The human validation was carried out by one reviewer who had approved many of the gate decisions; prior exposure is recorded per row, but no reliability between two humans is estimated.</li>
+<li>The method requires lawful access to full texts and a legal basis for sending passages to model providers.</li>
+<li>Model versions change: the returned model IDs are logged, but a rerun with other models is a new measurement, not a replication.</li>
+</ul>
+<h2 id="references">References</h2>
+<ul>
+<li>Okoli, C. (2015). A guide to conducting a standalone systematic literature review. <em>Communications of the Association for Information Systems</em>, 37, 879–910. https://doi.org/10.17705/1CAIS.03743</li>
+<li>Okoli, C. (2022). Developing theory from literature reviews with theoretical concept synthesis: Topical, propositional and confirmatory approaches. SSRN. https://doi.org/10.2139/ssrn.3452134</li>
+<li>Page, M. J., et al. (2021). The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. <em>BMJ</em>, 372, n71. https://doi.org/10.1136/bmj.n71</li>
+<li>Webster, J., Watson, R. T. (2002). Analyzing the past to prepare for the future: Writing a literature review. <em>MIS Quarterly</em>, 26(2), xiii–xxiii.</li>
+</ul></div></main>
+<footer class="wrap sitefoot"><span>CTIpedia · Universität Regensburg, Chair of Information Systems · <a href="mailto:mathis.mueller@ur.de">mathis.mueller@ur.de</a></span><span><a href="https://github.com/socandiam-uni/CTIpedia-data">GitHub repository</a> · Data CC BY 4.0 · Code MIT · <a href="data.html#cite">How to cite</a></span></footer>
+</body></html>

@@ -12,7 +12,7 @@ Not shared (text from or about the studies): `origin_candidates`, `definition_se
 
 ## rq1_meaning_typology.csv
 
-What each definition states (Table 2 of the article). Source: `14_phase4_rq1_concept/rq1_intelligence_meaning_typology.xlsx` (run full_v4_1). Rows: 7,269.
+What each definition states (Table 1 of the article). Source: `14_phase4_rq1_concept/rq1_intelligence_meaning_typology.xlsx` (run full_v4_1). Rows: 7,269.
 
 Columns: `record_id`, `definition_instance_id`, `dimension`, `value`, `support_status`, `evidence_atom_ids`.
 
