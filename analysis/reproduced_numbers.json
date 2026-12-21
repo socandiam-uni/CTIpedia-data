@@ -16,7 +16,7 @@
  ],
  "numbers": [
   {
-   "section": "Abstract, 3.3",
+   "section": "3.3, 5",
    "label": "Studies in the cross-question synthesis",
    "paper": "2,780",
    "reproduced": "2,780",
@@ -30,14 +30,14 @@
    "match": true
   },
   {
-   "section": "Abstract",
+   "section": "Abstract, 4.1",
    "label": "Share of studies that define CTI (base: 2,780 studies)",
-   "paper": "fewer than a quarter",
+   "paper": "about a quarter (23%)",
    "reproduced": "23.2%",
    "match": true
   },
   {
-   "section": "4.1",
+   "section": "Highlights, 4.1",
    "label": "Definitions that orient intelligence to action or decision",
    "paper": "45%",
    "reproduced": "45.2%",
@@ -51,17 +51,115 @@
    "match": true
   },
   {
-   "section": "Abstract, 4.2",
+   "section": "4.2",
    "label": "Processes that contain creation, sharing, and use",
    "paper": "1,067",
    "reproduced": "1,067",
    "match": true
   },
   {
-   "section": "Abstract, 4.2",
-   "label": "… of which connect them (chain + loop)",
-   "paper": "173 (151 + 22)",
-   "reproduced": "173 (151 + 22)",
+   "section": "4.2",
+   "label": "… of which form a path that can be followed (with a loop back)",
+   "paper": "173 (22)",
+   "reproduced": "173 (22)",
+   "match": true
+  },
+  {
+   "section": "Table 2",
+   "label": "Requirement directs creation: stated",
+   "paper": "249 in 228 studies",
+   "reproduced": "249 in 228 studies",
+   "match": true
+  },
+  {
+   "section": "Table 2",
+   "label": "Requirement directs creation: followed by name",
+   "paper": "127",
+   "reproduced": "127",
+   "match": true
+  },
+  {
+   "section": "Table 2",
+   "label": "Creation yields an artefact: stated",
+   "paper": "3,011 in 2,362 studies",
+   "reproduced": "3,011 in 2,362 studies",
+   "match": true
+  },
+  {
+   "section": "Table 2",
+   "label": "CTI is shared: stated",
+   "paper": "1,225 in 991 studies",
+   "reproduced": "1,225 in 991 studies",
+   "match": true
+  },
+  {
+   "section": "Table 2",
+   "label": "CTI is shared: followed by name",
+   "paper": "82",
+   "reproduced": "82",
+   "match": true
+  },
+  {
+   "section": "Table 2",
+   "label": "Recipient uses what was shared: followed by name",
+   "paper": "75",
+   "reproduced": "75",
+   "match": true
+  },
+  {
+   "section": "Table 2",
+   "label": "Use leads to a decision or action: stated",
+   "paper": "1,064 in 951 studies",
+   "reproduced": "1,064 in 951 studies",
+   "match": true
+  },
+  {
+   "section": "Table 2",
+   "label": "Decision or action has an outcome: stated",
+   "paper": "146 in 131 studies",
+   "reproduced": "146 in 131 studies",
+   "match": true
+  },
+  {
+   "section": "Table 2",
+   "label": "Decision or action has an outcome: followed by name",
+   "paper": "6",
+   "reproduced": "6",
+   "match": true
+  },
+  {
+   "section": "Table 2",
+   "label": "Result returns to an earlier step: stated",
+   "paper": "54 in 54 studies",
+   "reproduced": "54 in 54 studies",
+   "match": true
+  },
+  {
+   "section": "Table 2",
+   "label": "Result returns to an earlier step: followed by name",
+   "paper": "1",
+   "reproduced": "1",
+   "match": true
+  },
+  {
+   "section": "Highlights",
+   "label": "Processes in which a result returns to an earlier step, stated and widest reading",
+   "paper": "under 3%",
+   "reproduced": "1.5% and 2.6%",
+   "match": true
+  },
+  {
+   "section": "4.2, 5.3",
+   "label": "… in the widest reading, and the share of studies",
+   "paper": "91 (3.3%)",
+   "reproduced": "91 (3.3%)",
+   "match": true
+  },
+  {
+   "section": "4.2, 5.3",
+   "label": "Outcomes that can be followed from the decision back into production",
+   "paper": "none",
+   "reproduced": "0",
    "match": true
   },
   {
@@ -156,28 +254,147 @@
    "match": true
   },
   {
-   "section": "Abstract, 5.5",
+   "section": "Table 3",
+   "label": "Define CTI by: data or representation",
+   "paper": "2.6%",
+   "reproduced": "2.6%",
+   "match": true
+  },
+  {
+   "section": "Table 3",
+   "label": "… information or knowledge",
+   "paper": "71%",
+   "reproduced": "71%",
+   "match": true
+  },
+  {
+   "section": "Table 3",
+   "label": "… analysis required; validation required",
+   "paper": "31%; 26%",
+   "reproduced": "31%; 26%",
+   "match": true
+  },
+  {
+   "section": "Table 3",
+   "label": "… action or decision; relation to a consumer",
+   "paper": "53%; 4.0%",
+   "reproduced": "53%; 4.0%",
+   "match": true
+  },
+  {
+   "section": "Table 3",
+   "label": "… learning",
+   "paper": "0.3%",
+   "reproduced": "0.3%",
+   "match": true
+  },
+  {
+   "section": "Table 3",
+   "label": "Describe: representation; transformation",
+   "paper": "91%; 90%",
+   "reproduced": "91%; 90%",
+   "match": true
+  },
+  {
+   "section": "Table 3",
+   "label": "… consumer; use situation; consumer requirement",
+   "paper": "76%; 74%; 27%",
+   "reproduced": "76%; 74%; 27%",
+   "match": true
+  },
+  {
+   "section": "Table 3",
+   "label": "… outcome of use; result returned to an earlier step",
+   "paper": "8.7%; 1.9–3.3%",
+   "reproduced": "8.7%; 1.9–3.3%",
+   "match": true
+  },
+  {
+   "section": "Table 3",
+   "label": "Evaluate: representation or interoperability; technical performance",
+   "paper": "28%; 41%",
+   "reproduced": "28%; 41%",
+   "match": true
+  },
+  {
+   "section": "Table 3",
+   "label": "… effects on analysts or users; operational outcome, value, or decision",
+   "paper": "3.3%; 2.3%",
+   "reproduced": "3.3%; 2.3%",
+   "match": true
+  },
+  {
+   "section": "5.1",
+   "label": "Studies that evaluate a contribution, and those that stay on the lower two rungs",
+   "paper": "1,753 (92%)",
+   "reproduced": "1,753 (92%)",
+   "match": true
+  },
+  {
+   "section": "5.2",
    "label": "Studies whose definitions promise action or decision",
    "paper": "341",
    "reproduced": "341",
    "match": true
   },
   {
-   "section": "Abstract, 5.5",
+   "section": "5.2",
+   "label": "… of which report an outcome of use; evaluate beyond technical performance",
+   "paper": "26 (7.6%); 17 (5.0%)",
+   "reproduced": "26 (7.6%); 17 (5.0%)",
+   "match": true
+  },
+  {
+   "section": "5.2",
+   "label": "Studies that do not define CTI: report an outcome; evaluate beyond technical performance",
+   "paper": "2,134: 7.7%; 4.8%",
+   "reproduced": "2,134: 7.7%; 4.8%",
+   "match": true
+  },
+  {
+   "section": "Abstract, 5.3",
+   "label": "Studies that claim a benefit for their own process",
+   "paper": "1,840",
+   "reproduced": "1,840",
+   "match": true
+  },
+  {
+   "section": "Abstract, 5.3",
    "label": "… of which evaluate beyond technical performance",
-   "paper": "17",
-   "reproduced": "17",
+   "paper": "88 (4.8%)",
+   "reproduced": "88 (4.8%)",
+   "match": true
+  },
+  {
+   "section": "5.3",
+   "label": "… of which evaluate an operational outcome, organisational value, or a decision",
+   "paper": "23 (1.2%)",
+   "reproduced": "23 (1.2%)",
+   "match": true
+  },
+  {
+   "section": "5.4",
+   "label": "Action or decision in cited definitions, range over the three periods",
+   "paper": "57–58%",
+   "reproduced": "57–58%",
+   "match": true
+  },
+  {
+   "section": "5.4",
+   "label": "Action or decision in own definitions, range over the three periods",
+   "paper": "28–37%",
+   "reproduced": "28–37%",
    "match": true
   },
   {
    "section": "5.5",
-   "label": "… of which also name a decision in their own process",
+   "label": "Studies that also name a decision in their own process and evaluate beyond technical performance",
    "paper": "11",
    "reproduced": "11",
    "match": true
   },
   {
-   "section": "Abstract, 5.5",
+   "section": "5.5",
    "label": "… of which report an outcome of use and an operational or organisational evaluation",
    "paper": "3",
    "reproduced": "3 (records 01105, 01423, 02936)",

@@ -1,0 +1,10 @@
+{
+ "note": "Counts of round 31 of the article that need columns or files that are not part of data/ (all 2,794 analysed studies, venue class, study type, own-team delivery, passages). Computed on run full_v4_1 on 21 December 2026; listed here so that every number of the article has a source, but not reproducible from data/.",
+ "analysed_studies_per_year": {"before 2012": 10, "2012": 9, "2013": 7, "2014": 19, "2015": 33, "2016": 56, "2017": 82, "2018": 110, "2019": 161, "2020": 179, "2021": 229, "2022": 258, "2023": 301, "2024": 462, "2025": 877, "without year": 1},
+ "established_venues": {"studies": 1735, "define_cti": 418, "processes_with_all_three_steps": 667, "connected": 109, "claim_a_benefit": 1213, "of_which_evaluate_beyond_technical": 55},
+ "all_studies": {"studies": 2794, "define_cti": 646, "processes_with_all_three_steps": 1067, "connected": 173, "claim_a_benefit": 1840, "of_which_evaluate_beyond_technical": 88},
+ "primary_studies": {"studies": 2513, "define_cti": 627},
+ "path_without_own_team_delivery": {"k": 142, "n": 1067},
+ "definitions_missed_by_routing": {"studies_not_coded_for_rq1": 1691, "pattern_hits": 139, "definitions_by_reading": 68, "of_which_in_reviews_excluded_by_rule": 64, "of_which_in_primary_studies": 4, "share_of_coded_definitions_matched_by_the_patterns": 0.69},
+ "review_decisions": {"gates": 15, "recorded": 53498, "set_by_the_first_author": 571}
+}

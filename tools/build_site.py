@@ -26,7 +26,7 @@ ARTICLE = ("What Makes Intelligence in Cyber Threat Intelligence? A Concept-Cent
            "and Field Evolution")
 csv.field_size_limit(10**9)
 esc = html.escape
-ASSET_V = "20261220c"  # bump when style.css or site.css change, so browsers do not keep an old copy
+ASSET_V = "20261221a"  # bump when style.css or site.css change, so browsers do not keep an old copy
 
 BRAND = ('<a class="brand" href="index.html#ladder"><svg width="35" height="37" viewBox="0 0 36 36" fill="none" '
          'stroke="#078979" stroke-linejoin="round" stroke-width="2.8" aria-hidden="true"><path d="M2 11 18 3l16 8-16 8z" '
@@ -56,7 +56,7 @@ def page(slug, title, description, body):
 BANNER = (f'<div class="banner"><div class="wrap"><span class="bl">Companion website to <i>{ARTICLE}</i> '
           '(Müller &amp; Pernul, submitted to <i>Computers &amp; Security</i>).</span>'
           '<span class="bs">Companion website to Müller &amp; Pernul, submitted to <i>Computers &amp; Security</i>.</span>'
-          '<span>Every count here is recomputed from the released data: <a href="reproduce.html">Reproduce</a></span></div></div>')
+          '<span>The counts are recomputed from the released data: <a href="reproduce.html">Reproduce</a></span></div></div>')
 FOOTER = (f'<footer class="wrap sitefoot"><span>CTIpedia · Universität Regensburg, Chair of Information Systems · '
           f'<a href="mailto:mathis.mueller@ur.de">mathis.mueller@ur.de</a></span>'
           f'<span><a href="https://github.com/{REPO}">GitHub repository</a> · Data CC BY 4.0 · Code MIT · '
@@ -101,7 +101,7 @@ PROTOCOL = [("protocol/CTIpedia_Codebook_v4_0.md", "Codebook (readable)"), ("pro
             ("protocol/Publication_Year_Eligibility_Policy.md", "Year eligibility policy"), ("protocol/Abstract_Enrichment_Policy.md", "Abstract enrichment policy"),
             ("protocol/Cross_Model_Second_Coder_Protocol.md", "Second-coder protocol"), ("protocol/Human_Validation_Protocol_v2.md", "Human validation protocol"),
             ("protocol/Human_Validation_Protocol_v2_Addendum_B8.md", "Human validation, addendum"), ("protocol/Citation_Chasing_Protocol_v1.md", "Citation chasing protocol"),
-            ("protocol/Model_Decisions_S500_2026-11-09.md", "Model decisions (pre-registered comparison)"),
+            ("protocol/Model_Decisions_S500_2026-11-09.md", "Model decisions (comparison with rules fixed in advance)"),
             ("protocol/L8_Copyright_TDM_Assessment.md", "Copyright and text-and-data-mining assessment")]
 
 
@@ -215,9 +215,11 @@ cd CTIpedia-data</code></pre></li>
 <li>Recompute the numbers:<pre><code>python analysis/reproduce_from_data.py</code></pre></li>
 <li>Compare the console table, or <a href="{BLOB}analysis/reproduced_numbers.json">analysis/reproduced_numbers.json</a>, with the article.
 The rules are documented in the script header (<a href="{BLOB}analysis/reproduce_from_data.py">reproduce_from_data.py</a>).</li>
+<li>Optional: <code>python analysis/path_sensitivity.py</code> repeats the path from creation through sharing to use with similar instead of identical names.</li>
 </ol>
 <h2>The numbers</h2>
-<p>Section refers to the article. Shares are rounded as in the article.</p></div>
+<p>Section refers to the article. Shares are rounded as in the article. A few counts need columns that are not released, such as the venue class;
+they are listed in <a href="{BLOB}analysis/run_aggregates.json">run_aggregates.json</a>.</p></div>
 <div class="tblwrap"><table class="tbl"><thead><tr><th>Section</th><th>What</th><th>Article</th><th>From the data</th><th></th></tr></thead><tbody>{trs}</tbody></table></div>
 <div class="doc">
 <h2>From a number to its evidence</h2>

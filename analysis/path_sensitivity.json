@@ -1,0 +1,15 @@
+{
+ "generated_by": "analysis/path_sensitivity.py",
+ "processes_with_all_three_steps": 1067,
+ "coded_by_the_run": 173,
+ "exact_names": {
+  "k": 173,
+  "pct": 16.2,
+  "same_as_run": 173
+ },
+ "similar_names": {
+  "k": 224,
+  "pct": 21.0,
+  "same_as_run": 173
+ }
+}

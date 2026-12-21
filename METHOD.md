@@ -2,7 +2,7 @@
 
 This document describes the method behind the review *What Makes Intelligence in Cyber Threat Intelligence?* (Müller and Pernul, submitted to *Computers & Security*) so that it can be applied to other reviews. The article reports what the literature says; its Supplementary Material documents how this particular review was carried out; this file explains how the pipeline works in general and which files of this package implement each step.
 
-**In one sentence:** language models apply one codebook to thousands of full texts, every coded value must cite the passage of the study it rests on, automated validators reject values that do not, and people decide at fixed review points.
+**In one sentence:** language models apply one codebook to thousands of full texts, every coded value must cite the passage of the study it rests on, automated validators reject values that do not, and the first author releases the decisions at fixed review points.
 
 What the method adds to established review practice:
 
@@ -12,7 +12,7 @@ What the method adds to established review practice:
 
 The method builds on the steps of a systematic review (Okoli, 2015), the concept-centric review (Webster and Watson, 2002), theoretical concept synthesis (Okoli, 2022), and PRISMA 2020 reporting (Page et al., 2021).
 
-![Phases of the evidence pipeline with human review points](protocol/pipeline_overview.png)
+![Phases of the evidence pipeline with review points](protocol/pipeline_overview.png)
 
 ## Steps and the files that implement them
 
@@ -27,7 +27,7 @@ Paths refer to `pipeline/` unless stated otherwise. The launchers (`RUN_CTIpedia
 | 5 Centrality and routing (Phase 2) | Full-text decision and routing to the research questions | `phase2_fulltext_gate_v2_budgeted.py`, `phase2_apply_fulltext_rescue.py`, `phase2_merge_auto_manual_master.py` |
 | 6 Passage-bound extraction (Phase 3) | One prompt per research question, structured output, validators | `phase3_extract_rq1_definitions.py`, `phase3_extract_rq2_process_instances.py`, `phase3_extract_rq3_field_evolution.py`, `phase3_rq_common.py`, `phase3_merge_codebook_master.py` |
 | 7 Deterministic synthesis (Phase 4) | Counts, cross-tabulations, links study by study | `phase4_*.py`, `analysis/cross_rq_alignment.py` |
-| 8 Human review points | Workbook per gate with evidence, decision, and reason | `slr_review.py`, `slr_apply_review.py`, `review_guides.py`, `human_guides.py` |
+| 8 Review points | Workbook per gate with evidence, decision, and reason | `slr_review.py`, `slr_apply_review.py`, `review_guides.py`, `human_guides.py` |
 | 9 Second model family | Byte-identical requests to another model family; agreement | `claude_second_coder.py`, `evaluate_cross_model_agreement.py`, `RUN_CLAUDE_SECOND_CODER.ps1`, `protocol/Cross_Model_Second_Coder_Protocol.md` |
 | 10 Data handling | Provider copies deleted after download; no full texts shared | `delete_provider_copies.py`, `protocol/L8_Copyright_TDM_Assessment.md` |
 | Human validation | Stratified sample, recall and precision weighted to the corpus | `build_validation_sample.py`, `evaluate_validation_agreement.py`, `protocol/Human_Validation_Protocol_v2.md` and its addendum |
@@ -39,7 +39,7 @@ Before any run, the research questions, eligibility criteria, and a codebook are
 
 - A value is marked by whether the defining sentence itself states it or only the surrounding text does (*stated* versus *context*).
 - A process is marked by whether it is the study's own or one it describes from other work; only own processes enter the synthesis.
-- Two steps of a process count as *connected* when the study relates them, and as appearing *together* when they merely occur in the same process.
+- A step of a process counts as *stated* when the study relates two elements, such as an actor who shares with a recipient, and as *followed* when the same item can also be traced by name into the next step. Counting every step by one rule matters: exact names often change within a study, so followed steps are lower bounds, and a missing link is not evidence that the activity is absent.
 
 Prompts, schemas, and the codebook carry version identifiers. A changed rule requires a new version and is reported as a deviation.
 
@@ -57,7 +57,7 @@ Phase 1 reads title, keywords, and abstract and asks whether a study concerns th
 
 ### Step 5: Centrality and routing on the full evidence (Phase 2)
 
-On the passages of a study, the model decides whether the topic is central to it and to which research questions it can contribute. Routing decides which extraction a study receives, not whether it counts: a study can inform the question on the development of the field without containing a definition or a process of its own. A second round rechecks the rows that the review requests. Exclusions and routes are reviewed at gates.
+On the passages of a study, the model decides whether the topic is central to it and to which research questions it can contribute. Routing decides which extraction a study receives, not whether it counts: a study can inform the question on the development of the field without containing a definition or a process of its own, and a literature review enters the question on definitions only with a definition of its own. A second round rechecks the rows that the review requests. Exclusions and routes are reviewed at gates.
 
 ### Step 6: Passage-bound extraction (Phase 3)
 
@@ -67,9 +67,9 @@ Each research question has its own extraction prompt under the common codebook a
 
 Scripts count, cross-tabulate, and link the coded values study by study; they add no judgement of their own. Shares carry Wilson 95% intervals. Cross-question indicators (for instance, whether a study whose definition claims decision relevance describes a decision in its own process) are computed on records, not on model output, and each script records the hashes of its inputs.
 
-### Step 8: Human review points
+### Step 8: Review points
 
-At each gate, the run writes a workbook with the decisions of the phase, their evidence, and fields for the reviewer's decision and reason. In the CTI review, an AI tool prepared each gate under a written brief and recommended decisions, and the first author approved or changed them; 53,498 decisions were recorded at 15 gates with their provenance. Overrides are applied by the pipeline, not by editing its output.
+At each gate, the run writes a workbook with the decisions of the phase, their evidence, and fields for the reviewer's decision and reason. In the CTI review, language models checked each gate under a written brief and prepared the decisions, and the first author released them; of the 53,498 decisions recorded at 15 gates with their provenance, he set 571 himself. Overrides are applied by the pipeline, not by editing its output.
 
 ### Step 9: Second model family
 
@@ -91,14 +91,14 @@ Full-text passages are sent to the model providers only through their APIs, with
 | Second coder | Anthropic claude-haiku-5-5 (Phase 1), claude-sonnet-5-5 (Phases 2–3), effort medium |
 | Synthesis | Python scripts, deterministic |
 
-The model ID returned with every response is logged. The choice of models rests on a pre-registered comparison (`protocol/Model_Decisions_S500_2026-11-09.md`).
+The model ID returned with every response is logged. The choice of models rests on a comparison with decision rules fixed in advance (`protocol/Model_Decisions_S500_2026-11-09.md`).
 
 ## Adapting the pipeline to another review
 
 1. Write the research questions, eligibility criteria, and codebook for your topic, and replace the domain terms in `term_lists.json` and the retrieval queries in `semantic_retrieval_config_v4.json`.
 2. Adapt the prompts and output schemas of Phases 1–3 to your codebook; keep the passage reference as a required field of every value and the explicit null result.
 3. Run the self-tests (`*_selftest.py`, `check_environment.py`) and a small smoke run before the full run, and fix the codebook version before the full run starts.
-4. Plan the human review points and the validation sample before the run, and decide in advance which rules would change a model or prompt.
+4. Plan the review points and the validation sample before the run, and decide in advance which rules would change a model or prompt.
 5. Check the legal basis for sending full texts to model providers; where none exists, use local models.
 
 ## Validation in the CTI review
@@ -108,11 +108,14 @@ From 16,379 exported records, 7,946 remained after deduplication, 6,030 were scr
 | Check | Result | Reading |
 |---|---|---|
 | Screening, second model (6,030 records) | κ 0.99 | selection model-independent |
-| Defines the concept, second model (250) | κ 0.80 | robust |
+| Defines the concept, among studies routed to the question, second model (250) | κ 0.80 | robust |
+| Definitions missed by routing, pattern search in 1,437 primary studies | 4 found; the patterns match 69% of the coded definitions | robust |
 | Own process, second model | κ 0.75 | robust |
 | AI involved; method family, second model | κ 0.91; 0.73 | robust |
-| Connections not supported, readings | 2/40 | robust |
-| Coded evaluation confirmed; contradicted, readings | 38/50; 0/50 | robust |
+| Followed steps not supported, passages read by a model | 2/40 | robust |
+| Path from creation through sharing to use, three readings | 13%, 16%, 21% of 1,067 processes | few in every reading |
+| Established venues only (1,735 studies) | main shares hardly differ | robust |
+| Coded evaluation confirmed; contradicted, passages read by a model | 38/50; 0/50 | robust |
 | Centrality, second model (150 full texts) | κ 0.47 | sensitive |
 | Unit splitting (definitions, processes, contributions) | F1 0.79, 0.38, 0.36 | sensitive |
 | Fine-grained categories; process path | κ 0.12–0.16; 0.37 | sensitive |
@@ -122,7 +125,7 @@ Decisions at the level of a study are robust. Sensitive are the boundary of cent
 ## Limitations
 
 - The method makes the coding traceable, not correct. Fine-grained categories and the splitting of studies into units depend on the model.
-- Extraction does not read figures, so process models shown only in diagrams are missed and connections are undercounted.
+- Extraction does not read figures, so process models shown only in diagrams are missed; together with the rule that an item must keep its name across steps, followed steps are undercounted.
 - For long documents, the evidence is a selection; in the CTI review, the 283 longest documents were covered at a median of 69%.
 - The human validation was carried out by one reviewer who had approved many of the gate decisions; prior exposure is recorded per row, but no reliability between two humans is estimated.
 - The method requires lawful access to full texts and a legal basis for sending passages to model providers.
